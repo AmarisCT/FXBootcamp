@@ -75,7 +75,7 @@ function viewLesson(cid,li){
   <div class="lesson"><aside class="side card flat"><div class="eyebrow">${esc(c.title)}</div><ol>${c.lessons.map((l,i)=>`<li><a href="#lesson-${c.id}-${i+1}"${i+1===li?' aria-current="page"':''}><span class="tick">${prog.l[lkey(c.id,i+1)]?'✓':''}</span><span>${i+1}. ${esc(l.t)}</span></a></li>`).join('')}</ol></aside>
   <article class="body"><div class="eyebrow">Lesson ${li} of ${c.lessons.length} · ${L.m} min</div><h2>${esc(L.t)}</h2><div class="prose">${md(L.body)}</div>
   ${L.qs&&L.qs.length?`<h3 style="margin-top:2em">Knowledge check</h3><div id="checks">${L.qs.map((q,i)=>qHTML(q,i)).join('')}</div>`:''}
-  <div class="row" style="margin-top:22px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:16px">
+  <div class="row" style="margin-top:22px;justify-content:space-between;border-top:var(--bw) solid var(--edge);padding-top:16px">
    ${li>1?`<a class="btn" href="#lesson-${c.id}-${li-1}">← Previous</a>`:`<a class="btn" href="#course-${c.id}">← Course</a>`}
    <button class="btn ${done?'':'primary'}" id="mark">${done?'✓ Completed':'Mark complete'}</button>
    ${li<c.lessons.length?`<a class="btn" href="#lesson-${c.id}-${li+1}">Next →</a>`:`<a class="btn primary" href="#exam-${c.id}">Take course exam →</a>`}</div></article></div>`;
@@ -252,3 +252,5 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+(function(){const sel=$('#themesel');if(!sel)return;sel.value=document.documentElement.getAttribute('data-theme')||'paper';
+  sel.addEventListener('change',()=>{document.documentElement.setAttribute('data-theme',sel.value);store.set('theme',sel.value)})})();

@@ -6,57 +6,72 @@
 <title>FX Boot Camp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Nunito:wght@700;800&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem('fxbc:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'paper';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','paper')}</script>
 <style>
 /* Direction: field manual meets chart paper. Condensed display type, mono numerals, signal-orange accent, candle green/red reserved for market meaning. */
+/* Themes: classic (field manual), paper (default), blue, warm, dark. Chosen with the switcher in the header. */
 :root{
-  --paper:#e7eaec; --panel:#f6f7f8; --panel2:#eceff1; --ink:#0e1820; --muted:#53626c; --line:#c8d0d5;
-  --accent:#d9480f; --accent-ink:#ffffff; --up:#0d7f58; --down:#c92a39; --warn:#9a6700; --grid:rgba(14,24,32,.07);
-  --f-display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --f-display:'Source Serif 4',Georgia,'Times New Roman',serif;
   --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --tt:none; --hw1:600; --hw2:600; --h1:clamp(2rem,4.6vw,3rem); --h2:clamp(1.55rem,3vw,2.05rem); --h3:1.3rem; --h4:1.05rem; --lh:1.15; --nav:.92rem; --navw:500;
+  --bw:1px; --edge:var(--line); --r:6px; --stat:2.1rem;
+  --paper:#faf7f0; --panel:#fffdf8; --panel2:#f1ece0; --ink:#26292e; --muted:#5b6068; --line:#ddd5c2;
+  --accent:#1f7a63; --accent-ink:#ffffff; --up:#16805f; --down:#c4443d; --warn:#946200; --grid:transparent; --c-lvl:#2a6fdb;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0b1116; --panel:#121b23; --panel2:#17232d; --ink:#e7eef2; --muted:#8fa0ab; --line:#26343e;
-    --accent:#ff7a3d; --accent-ink:#1a0c05; --up:#2fd08d; --down:#ff5c6b; --warn:#e8b04a; --grid:rgba(231,238,242,.06);
-    color-scheme:dark;
-  }
+:root[data-theme="blue"]{
+  --f-display:'Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --r:6px;
+  --paper:#f4f6fa; --panel:#ffffff; --panel2:#eef2f8; --ink:#1b2430; --muted:#566275; --line:#d8dfea;
+  --accent:#1d5fd1; --accent-ink:#ffffff; --up:#12805a; --down:#c9343f; --warn:#946200;
+}
+:root[data-theme="warm"]{
+  --f-display:'Nunito',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --hw1:800; --hw2:800; --r:12px;
+  --paper:#fff8f0; --panel:#fffdf9; --panel2:#fdeedd; --ink:#2b2622; --muted:#6a5d52; --line:#ecd9c3;
+  --accent:#c4441a; --accent-ink:#ffffff; --up:#1f8a58; --down:#c9343f; --warn:#946200;
 }
 :root[data-theme="dark"]{
-  --paper:#0b1116; --panel:#121b23; --panel2:#17232d; --ink:#e7eef2; --muted:#8fa0ab; --line:#26343e;
-  --accent:#ff7a3d; --accent-ink:#1a0c05; --up:#2fd08d; --down:#ff5c6b; --warn:#e8b04a; --grid:rgba(231,238,242,.06);
+  --f-display:'Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --r:8px;
+  --paper:#12161f; --panel:#1a2030; --panel2:#212a3d; --ink:#dfe4ee; --muted:#9aa4b8; --line:#2c3650;
+  --accent:#6fb7ff; --accent-ink:#0b1a2e; --up:#3ccf9b; --down:#ff6b78; --warn:#e8b04a; --c-lvl:#6aa5ff;
   color-scheme:dark;
+}
+:root[data-theme="classic"]{
+  --f-display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --tt:uppercase; --hw1:900; --hw2:800; --h1:clamp(2.4rem,6vw,4.4rem); --h2:clamp(1.8rem,3.6vw,2.7rem); --h3:1.5rem; --h4:1.15rem; --lh:1.02; --nav:.95rem; --navw:800;
+  --bw:2px; --edge:var(--ink); --r:0px; --stat:2.4rem;
+  --paper:#e7eaec; --panel:#f6f7f8; --panel2:#eceff1; --ink:#0e1820; --muted:#53626c; --line:#c8d0d5;
+  --accent:#d9480f; --accent-ink:#ffffff; --up:#0d7f58; --down:#c92a39; --warn:#9a6700; --grid:rgba(14,24,32,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 a{color:var(--accent)}
-h1,h2,h3,h4{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:900}
-h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800}
-h3{font-size:1.5rem;font-weight:800;margin-top:1.6em}
-h4{font-size:1.15rem;font-weight:800}
+h1,h2,h3,h4{font-family:var(--f-display);text-transform:var(--tt);letter-spacing:.005em;line-height:var(--lh);margin:0 0 .5em;text-wrap:balance}
+h1{font-size:var(--h1);font-weight:var(--hw1)}
+h2{font-size:var(--h2);font-weight:var(--hw2)}
+h3{font-size:var(--h3);font-weight:var(--hw2);margin-top:1.6em}
+h4{font-size:var(--h4);font-weight:var(--hw2)}
 p{margin:0 0 1em}
 .mono{font-family:var(--f-mono);font-size:.92em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:var(--bw) solid var(--edge)}
 header.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
-.brand{font-family:var(--f-display);font-weight:900;font-size:1.55rem;text-transform:uppercase;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand{font-family:var(--f-display);font-weight:var(--hw1);font-size:1.4rem;text-transform:var(--tt);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .brand b{color:var(--accent)}
 nav.main{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav.main a{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:.95rem;padding:6px 9px;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
+nav.main a{font-family:var(--f-display);font-weight:var(--navw);text-transform:var(--tt);font-size:var(--nav);padding:6px 9px;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
 nav.main a:hover{color:var(--ink)}
 nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 .rankchip{font-family:var(--f-mono);font-size:.78rem;border:1.5px solid var(--ink);padding:3px 8px;white-space:nowrap;background:var(--panel)}
 @media (max-width:520px){header.top .wrap{gap:8px}.brand{font-size:1.2rem}.rankchip{font-size:.66rem;padding:2px 5px}nav.main a{padding:6px 7px;font-size:.88rem}}
 main{padding:28px 0 64px;min-height:70vh}
-footer{border-top:2px solid var(--ink);padding:24px 0 40px;color:var(--muted);font-size:.85rem;background:var(--panel)}
+footer{border-top:var(--bw) solid var(--edge);padding:24px 0 40px;color:var(--muted);font-size:.85rem;background:var(--panel)}
 footer strong{color:var(--ink)}
-.btn{font:600 .95rem var(--f-body);border:2px solid var(--ink);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-radius:0;transition:transform .08s}
+.btn{font:600 .95rem var(--f-body);border:var(--bw) solid var(--edge);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .08s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--ink)}
 .btn.ghost{background:transparent}
@@ -67,29 +82,28 @@ footer strong{color:var(--ink)}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.card{background:var(--panel);border:2px solid var(--ink);padding:18px;min-width:0}
+.card{background:var(--panel);border:var(--bw) solid var(--edge);padding:18px;min-width:0}
 .card.flat{border-width:1px;border-color:var(--line)}
 .muted{color:var(--muted)}
 .eyebrow{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
 .pill{font-family:var(--f-mono);font-size:.72rem;border:1.5px solid currentColor;padding:1px 7px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.lvl-F{color:var(--up)}.lvl-C{color:#2a6fdb}.lvl-A{color:var(--warn)}.lvl-P{color:var(--down)}
-:root[data-theme="dark"] .lvl-C,:root:not([data-theme="light"]) .lvl-C{color:#6aa5ff}
+.lvl-F{color:var(--up)}.lvl-C{color:var(--c-lvl)}.lvl-A{color:var(--warn)}.lvl-P{color:var(--down)}
 .bar{height:8px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--accent)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:34px}
 .hero .lede{font-size:1.15rem;max-width:34em}
-.hero canvas{width:100%;height:340px;border:2px solid var(--ink);background:var(--panel);display:block}
+.hero canvas{width:100%;height:340px;border:var(--bw) solid var(--edge);background:var(--panel);display:block}
 .tape{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero canvas{height:240px}}
 .stat{display:flex;flex-direction:column}
-.stat b{font-family:var(--f-display);font-size:2.4rem;font-weight:900;line-height:1}
+.stat b{font-family:var(--f-display);font-size:var(--stat);font-weight:var(--hw1);line-height:1}
 .stat span{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);text-transform:uppercase}
 /* course cards */
 .course{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;position:relative}
 .course:hover{box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
 .course h3{margin:0;font-size:1.55rem}
-.course .num{font-family:var(--f-display);font-weight:900;font-size:3rem;line-height:.8;color:var(--accent)}
+.course .num{font-family:var(--f-display);font-weight:var(--hw1);font-size:3rem;line-height:.8;color:var(--accent)}
 .course .meta{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
 .chip{font:500 .85rem var(--f-mono);border:1.5px solid var(--ink);background:var(--panel);padding:4px 12px;cursor:pointer;color:var(--ink)}
@@ -102,7 +116,7 @@ footer strong{color:var(--ink)}
 .side li a[aria-current="page"]{border-left-color:var(--accent);background:var(--panel2);font-weight:600}
 .side li a .tick{font-family:var(--f-mono);color:var(--up);min-width:1.1em}
 @media(max-width:900px){.lesson{grid-template-columns:1fr}.side{display:none}}
-article.body{background:var(--panel);border:2px solid var(--ink);padding:clamp(18px,3vw,36px);min-width:0}
+article.body{background:var(--panel);border:var(--bw) solid var(--edge);padding:clamp(18px,3vw,36px);min-width:0}
 article.body .prose{max-width:74ch}
 article.body .prose h3{border-top:1px solid var(--line);padding-top:.7em}
 article.body li{margin:.25em 0}
@@ -144,8 +158,8 @@ canvas.plot{width:100%;height:280px;border:1.5px solid var(--ink);background:var
 /* misc */
 .crumbs{font-family:var(--f-mono);font-size:.78rem;margin-bottom:14px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:14px 0}
-.tabs button{font:800 1.05rem var(--f-display);text-transform:uppercase;padding:6px 14px;border:2px solid var(--ink);border-bottom:none;background:var(--panel2);color:var(--ink);cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:var(--bw) solid var(--edge);margin:14px 0}
+.tabs button{font:var(--hw2) 1rem var(--f-display);text-transform:var(--tt);padding:6px 14px;border:var(--bw) solid var(--edge);border-bottom:none;background:var(--panel2);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 .stagebar{display:flex;gap:0;margin:10px 0}
 .stagebar span{flex:1;font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;text-align:center;padding:6px 2px;border:1.5px solid var(--ink);margin-left:-1.5px;background:var(--panel2)}
@@ -155,16 +169,26 @@ canvas.plot{width:100%;height:280px;border:1.5px solid var(--ink);background:var
 .gate i{font-style:normal;font-family:var(--f-mono);min-width:3.6em;font-weight:600}
 .gate.ok i{color:var(--up)}.gate.no i{color:var(--down)}.gate.na i{color:var(--muted)}
 .rankbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.code{background:var(--ink);color:var(--paper);padding:14px;overflow-x:auto;font:.82rem/1.55 var(--f-mono);border:2px solid var(--ink);margin:0 0 1.2em}
+.code{background:var(--ink);color:var(--paper);padding:14px;overflow-x:auto;font:.82rem/1.55 var(--f-mono);border:var(--bw) solid var(--edge);margin:0 0 1.2em}
 .hbar{height:18px;background:var(--panel2);position:relative;border:1px solid var(--line)}
 .hbar>i{position:absolute;left:0;top:0;bottom:0;background:var(--down);opacity:.85}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.card,.widget,.btn,.chip,.tblwrap,.pill,.opt,.out div,input,select,textarea,.rankchip,.hbar,.bar{border-radius:var(--r)}
+.call{border-radius:0 var(--r) var(--r) 0}
+.bar i{border-radius:var(--r)}
+:root:not([data-theme="classic"]) .btn:hover{box-shadow:0 2px 8px rgba(0,0,0,.14);transform:none}
+:root:not([data-theme="classic"]) body{background-image:none}
+:root[data-theme="paper"] .btn.primary,:root:not([data-theme]) .btn.primary{border-color:var(--accent)}
+:root:not([data-theme="classic"]) .btn.primary{border-color:var(--accent)}
+.themesel{font:500 .8rem var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:130px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#home" aria-label="FX Boot Camp home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="8" width="6" height="12" fill="var(--up)"/><rect x="5.5" y="3" width="1" height="21" fill="var(--ink)"/><rect x="16" y="5" width="6" height="10" fill="var(--down)"/><rect x="18.5" y="2" width="1" height="20" fill="var(--ink)"/></svg>FX <b>Boot</b> Camp</a>
   <nav class="main" id="nav" aria-label="Primary"></nav>
+  <select class="themesel" id="themesel" aria-label="Theme"><option value="paper">Soft paper</option><option value="blue">Clean blue</option><option value="warm">Warm</option><option value="dark">Dark study</option><option value="classic">Field manual</option></select>
   <span class="rankchip" id="rankchip" title="Your rank"></span>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
@@ -3479,7 +3503,7 @@ TOOLS.tpcpractice=function(el){
   const kinds=['buy','sell','buy','sell','wait','notrade'];
   el.innerHTML=`<h4>Chart recognition trainer <span class="pill">tpc</span></h4>
   <p class="note" style="margin-top:0">Read the structure, then slide the scale on the right to <b>BUY</b>, <b>SELL</b>, <b>WAIT</b> or <b>NO TRADE</b>. For a buy or sell, drag the stop and target handles on the chart, then lock in. Future candles stay hidden until you commit. Synthetic data: not a market, not a signal.</p>
-  <div class="tvwrap" style="background:${TV.bg};border:2px solid var(--ink);color:${TV.ink}">
+  <div class="tvwrap" style="background:${TV.bg};border:var(--bw) solid var(--edge);color:${TV.ink}">
    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid ${TV.axis};font:600 12px 'IBM Plex Mono',monospace"><span>GBPUSD · 15 · SYNTHETIC</span><span><i style="color:${TV.e20}">━ EMA 20</i> &nbsp; <i style="color:${TV.e50}">━ EMA 50</i></span><span data-k="sc" style="color:${TV.txt}"></span></div>
    <div style="display:flex;align-items:stretch"><canvas data-k="cv" style="flex:1;min-width:0;height:340px;display:block;touch-action:none"></canvas>
    <div data-k="rail" style="width:74px;position:relative;border-left:1px solid ${TV.axis};user-select:none;touch-action:none;font:700 10px 'IBM Plex Mono',monospace">
@@ -3588,7 +3612,7 @@ TOOLS.tpcmk=function(el){
     const s={id:'s'+Date.now(),name:'TPC: Trend, Pullback & Confirmation',rules,trades:[],log:[],checks:{}};B.strats.push(s);B.active=s.id;store.set('bench',B);store.set('benchtab','rules');location.hash='bench'}};
 
 /* ---- figures ---- */
-const svgW=(inner,cap)=>`<svg viewBox="0 0 420 200" role="img" aria-label="${cap}" style="width:100%;max-width:460px;height:auto;background:${TV.bg};border:2px solid var(--ink)">${inner}</svg>`;
+const svgW=(inner,cap)=>`<svg viewBox="0 0 420 200" role="img" aria-label="${cap}" style="width:100%;max-width:460px;height:auto;background:${TV.bg};border:var(--bw) solid var(--edge)">${inner}</svg>`;
 FIG.tpcbull=()=>`<h4>Bullish TPC setup <span class="pill">figure</span></h4><p class="note" style="margin-top:0">Buy the pullback after bullish confirmation.</p>`+svgW(`<polyline points="10,170 60,140 90,150 140,100 175,115 230,60 262,78 290,70 320,45" fill="none" stroke="#d1d4dc" stroke-width="2.5"/><polyline points="320,45 360,25 405,12" fill="none" stroke="#d1d4dc" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="10,165 100,140 200,95 300,62 410,35" fill="none" stroke="${TV.e20}" stroke-width="2"/><polyline points="10,172 120,150 230,118 330,88 410,64" fill="none" stroke="${TV.e50}" stroke-width="2"/><circle cx="262" cy="78" r="5" fill="${TV.up}"/><text x="196" y="100" fill="#d1d4dc" font-size="10">pullback</text><text x="276" y="96" fill="${TV.up}" font-size="10">confirmation</text>`,'Bullish setup diagram')+`<p class="note">━ Price action ━ 20 EMA ━ 50 EMA. Illustrative market structure diagram, not actual GBP/USD data. Dashed movement is hypothetical continuation.</p>`;
 FIG.tpcbear=()=>`<h4>Bearish TPC setup <span class="pill">figure</span></h4><p class="note" style="margin-top:0">Sell the rally after bearish confirmation.</p>`+svgW(`<polyline points="10,30 60,60 90,50 140,100 175,85 230,140 262,122 290,130 320,155" fill="none" stroke="#d1d4dc" stroke-width="2.5"/><polyline points="320,155 360,175 405,188" fill="none" stroke="#d1d4dc" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="10,35 100,60 200,105 300,138 410,165" fill="none" stroke="${TV.e20}" stroke-width="2"/><polyline points="10,28 120,50 230,82 330,112 410,136" fill="none" stroke="${TV.e50}" stroke-width="2"/><circle cx="262" cy="122" r="5" fill="${TV.dn}"/><text x="196" y="100" fill="#d1d4dc" font-size="10">rally</text><text x="276" y="112" fill="${TV.dn}" font-size="10">confirmation</text>`,'Bearish setup diagram')+`<p class="note">Illustrative diagram, not actual GBP/USD data. Dashed movement is hypothetical continuation.</p>`;
 FIG.tpcsweep=()=>`<h4>Example of a liquidity sweep <span class="pill">figure</span></h4>`+svgW(`<line x1="20" y1="60" x2="400" y2="60" stroke="#787b86" stroke-dasharray="4 4"/><text x="24" y="52" fill="#787b86" font-size="10">equal highs: resting buy-side liquidity</text><polyline points="20,130 70,90 110,100 160,62 200,80 250,60 290,40 320,75 360,120 400,150" fill="none" stroke="#d1d4dc" stroke-width="2.5"/><circle cx="290" cy="40" r="5" fill="${TV.dn}"/><text x="236" y="30" fill="${TV.dn}" font-size="10">sweep above the highs</text>`,'Liquidity sweep diagram')+`<p class="note">Illustrative example. A sweep does not guarantee reversal or continuation.</p>`;
@@ -4267,7 +4291,7 @@ function discScenarioView(){
   const NOTCH=[['buy','BUY'],['wait','WAIT'],['notrade','NO TRADE'],['sell','SELL']];
   APP().innerHTML=`<div class="crumbs">WHAT'S YOUR STRATEGY · CHART ${DISC.i+1} OF ${DISC.order.length}</div><div class="bar" style="margin:6px 0 14px"><i style="width:${DISC.i/DISC.order.length*100}%"></i></div>
   <p class="muted" style="margin:0 0 10px">Trade this chart the way you naturally would. Slide the scale on the right: <b>BUY</b>, <b>WAIT</b>, <b>NO TRADE</b> or <b>SELL</b>. Drag the green and red handles to place your target and stop.</p>
-  <div style="background:${TV.bg};border:2px solid var(--ink);color:${TV.ink}"><div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid ${TV.axis};font:600 12px 'IBM Plex Mono',monospace"><span>GBPUSD · 15 · SYNTHETIC</span><span><i style="color:${TV.e20}">━ EMA 20</i> &nbsp; <i style="color:${TV.e50}">━ EMA 50</i></span></div>
+  <div style="background:${TV.bg};border:var(--bw) solid var(--edge);color:${TV.ink}"><div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid ${TV.axis};font:600 12px 'IBM Plex Mono',monospace"><span>GBPUSD · 15 · SYNTHETIC</span><span><i style="color:${TV.e20}">━ EMA 20</i> &nbsp; <i style="color:${TV.e50}">━ EMA 50</i></span></div>
   <div style="display:flex"><canvas id="dc" style="flex:1;min-width:0;height:360px;display:block;touch-action:none"></canvas>
   <div id="rail" style="width:74px;position:relative;border-left:1px solid ${TV.axis};user-select:none;touch-action:none;font:700 10px 'IBM Plex Mono',monospace"><div style="position:absolute;left:50%;top:22px;bottom:22px;width:6px;margin-left:-3px;background:linear-gradient(${TV.up},#3a3f4d 45%,#3a3f4d 55%,${TV.dn});border-radius:3px"></div>${NOTCH.map((n,i)=>`<span style="position:absolute;left:0;right:0;text-align:center;top:calc(22px + (100% - 44px) * ${i/3} - 6px);color:${i===0?TV.up:i===3?TV.dn:TV.txt}">${n[1]}</span>`).join('')}<div id="thumb" role="slider" aria-label="Decision scale" tabindex="0" style="position:absolute;left:8px;right:8px;height:26px;border-radius:4px;background:#2a2e39;border:2px solid ${TV.ink};cursor:grab;display:flex;align-items:center;justify-content:center;font-size:9px;z-index:2">≡</div></div></div></div>
   <div class="card flat" style="margin-top:12px"><div class="eyebrow" id="whyl">Why? Pick the main reason</div><div class="filters" id="tags" style="margin:8px 0"></div><div class="row"><button class="btn primary" id="lock" disabled>Lock in</button><span class="muted" id="hint" style="font-size:.88rem"></span></div></div><div id="after"></div>`;
@@ -4423,7 +4447,7 @@ function viewLesson(cid,li){
   <div class="lesson"><aside class="side card flat"><div class="eyebrow">${esc(c.title)}</div><ol>${c.lessons.map((l,i)=>`<li><a href="#lesson-${c.id}-${i+1}"${i+1===li?' aria-current="page"':''}><span class="tick">${prog.l[lkey(c.id,i+1)]?'✓':''}</span><span>${i+1}. ${esc(l.t)}</span></a></li>`).join('')}</ol></aside>
   <article class="body"><div class="eyebrow">Lesson ${li} of ${c.lessons.length} · ${L.m} min</div><h2>${esc(L.t)}</h2><div class="prose">${md(L.body)}</div>
   ${L.qs&&L.qs.length?`<h3 style="margin-top:2em">Knowledge check</h3><div id="checks">${L.qs.map((q,i)=>qHTML(q,i)).join('')}</div>`:''}
-  <div class="row" style="margin-top:22px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:16px">
+  <div class="row" style="margin-top:22px;justify-content:space-between;border-top:var(--bw) solid var(--edge);padding-top:16px">
    ${li>1?`<a class="btn" href="#lesson-${c.id}-${li-1}">← Previous</a>`:`<a class="btn" href="#course-${c.id}">← Course</a>`}
    <button class="btn ${done?'':'primary'}" id="mark">${done?'✓ Completed':'Mark complete'}</button>
    ${li<c.lessons.length?`<a class="btn" href="#lesson-${c.id}-${li+1}">Next →</a>`:`<a class="btn primary" href="#exam-${c.id}">Take course exam →</a>`}</div></article></div>`;
@@ -4600,6 +4624,8 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+(function(){const sel=$('#themesel');if(!sel)return;sel.value=document.documentElement.getAttribute('data-theme')||'paper';
+  sel.addEventListener('change',()=>{document.documentElement.setAttribute('data-theme',sel.value);store.set('theme',sel.value)})})();
 COURSES.sort((a,b)=>a.id-b.id);
 route();
 </script>

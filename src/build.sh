@@ -8,6 +8,6 @@ for f in $(ls c-*.js | sort); do cat "$f" >> "$OUT"; echo >> "$OUT"; done
 cat p4-app.js tail.html >> "$OUT"
 python3 - <<'PY'
 s=open('../index.html').read()
-open('/tmp/fx.js','w').write(s[s.index('<script>')+8:s.rindex('</script>')])
+open('/tmp/fx.js','w').write(s[s.rindex('<script>')+8:s.rindex('</script>')])
 PY
 node --check /tmp/fx.js && echo "syntax ok"
