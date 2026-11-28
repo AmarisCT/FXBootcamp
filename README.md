@@ -1,6 +1,6 @@
 # FX Boot Camp
 
-A free, interactive forex education site: 16 courses, a chart trainer, a strategy Workbench with real statistics, 14 calculators, a personal strategy page (TPC) and a "What's your strategy?" discovery that builds a personalized course.
+A free, interactive forex education site: a chart trainer, a strategy Workbench with real statistics, 14 calculators, a personal strategy page (TPC) and a "What's your strategy?" discovery that builds a personalized course.
 
 Educational only. Not financial advice. Leveraged trading carries a high risk of loss.
 
