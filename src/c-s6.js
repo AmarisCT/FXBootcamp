@@ -23,7 +23,7 @@ function viewRewards(){
   <div id="newcode"></div>
   ${codes.length?`<h2 style="margin-top:24px">Your codes</h2><div class="clist">${codes.map(c=>`<div class="crow"><b style="font-family:var(--f-mono)">${c.code}</b><span class="muted">${c.pct}% off · ${c.date}</span></div>`).join('')}</div>`:''}
   <h2 style="margin-top:24px">Where you can use them</h2>
-  <p class="muted">Advanced and Professional courses are part of the paid plan. Paid plan checkout is not open yet, so your codes will be kept for when it opens.</p>
+  <p class="muted">Advanced and Professional courses are part of the paid plan. Membership is not open yet, so your codes will be kept for when it opens. <a href="#membership">See what membership includes</a>.</p>
   <div class="clist">${paid.map(c=>`<a class="crow" href="#course-${c.id}"><span>${esc(c.title)}</span><span class="muted">${c.level==='P'?'Professional':'Advanced'}</span></a>`).join('')||'<div class="muted">Paid courses will appear here.</div>'}</div>`;
   $('#redeem').onclick=()=>{const b=coinBalance(),p=Math.min(COIN.cap,Math.floor(b/COIN.rate)*COIN.per);if(!p)return;const spend=p/COIN.per*COIN.rate,date=new Date().toISOString().slice(0,10),code='FXBC-'+p+'-'+coinSig(p+date+coinsSpent()+Math.random());
     store.set('coinspent',coinsSpent()+spend);store.set('coincodes',codes.concat([{code,pct:p,date,spent:spend}]));coinChip();viewRewards();

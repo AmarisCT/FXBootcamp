@@ -68,6 +68,7 @@ nav.main a:hover{color:var(--ink)}
 nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 .cointoast{position:fixed;right:18px;bottom:22px;background:var(--ink);color:var(--paper);padding:10px 16px;font:700 1rem var(--f-mono);border-radius:var(--r);z-index:99;animation:ctp .4s ease-out}@keyframes ctp{from{transform:translateY(14px);opacity:0}}
 .coinhero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.coinbig{font:700 2.4rem var(--f-mono);color:var(--accent)}.coinhero .btn{margin-left:auto}
+.protag{font:700 .62rem var(--f-mono);border:1.5px solid var(--accent);color:var(--accent);padding:1px 5px;border-radius:var(--r);vertical-align:middle;margin-left:4px}
 a.rankchip{text-decoration:none;color:var(--ink)}
 .rankchip{font-family:var(--f-mono);font-size:.78rem;border:1.5px solid var(--ink);padding:3px 8px;white-space:nowrap;background:var(--panel)}
 @media (max-width:520px){header.top .wrap{gap:8px}.brand{font-size:1.2rem}.rankchip{font-size:.66rem;padding:2px 5px}nav.main a{padding:6px 7px;font-size:.88rem}}
@@ -4702,11 +4703,22 @@ function viewRewards(){
   <div id="newcode"></div>
   ${codes.length?`<h2 style="margin-top:24px">Your codes</h2><div class="clist">${codes.map(c=>`<div class="crow"><b style="font-family:var(--f-mono)">${c.code}</b><span class="muted">${c.pct}% off · ${c.date}</span></div>`).join('')}</div>`:''}
   <h2 style="margin-top:24px">Where you can use them</h2>
-  <p class="muted">Advanced and Professional courses are part of the paid plan. Paid plan checkout is not open yet, so your codes will be kept for when it opens.</p>
+  <p class="muted">Advanced and Professional courses are part of the paid plan. Membership is not open yet, so your codes will be kept for when it opens. <a href="#membership">See what membership includes</a>.</p>
   <div class="clist">${paid.map(c=>`<a class="crow" href="#course-${c.id}"><span>${esc(c.title)}</span><span class="muted">${c.level==='P'?'Professional':'Advanced'}</span></a>`).join('')||'<div class="muted">Paid courses will appear here.</div>'}</div>`;
   $('#redeem').onclick=()=>{const b=coinBalance(),p=Math.min(COIN.cap,Math.floor(b/COIN.rate)*COIN.per);if(!p)return;const spend=p/COIN.per*COIN.rate,date=new Date().toISOString().slice(0,10),code='FXBC-'+p+'-'+coinSig(p+date+coinsSpent()+Math.random());
     store.set('coinspent',coinsSpent()+spend);store.set('coincodes',codes.concat([{code,pct:p,date,spent:spend}]));coinChip();viewRewards();
     $('#newcode').innerHTML=`<div class="call Rule"><b class="lab">Your code</b><span style="font-family:var(--f-mono);font-size:1.2rem">${code}</span> · ${p}% off. It cost ${spend} coins and is saved below.</div>`}}
+
+/* ---- Membership page (informational: no prices, no gating yet. See ROADMAP.md "Coins and paid membership") ---- */
+function viewMembership(){
+  const paid=COURSES.filter(c=>PAID_LEVELS.includes(c.level));
+  APP().innerHTML=`<div class="crumbs">MEMBERSHIP</div><h1>Free to learn. Membership to go deeper.</h1>
+  <p class="lede" style="max-width:58ch">The basics, the practice tools and the strategy check are free and stay free. Membership is for the Advanced and Professional courses.</p>
+  <div class="grid g2"><div class="card"><div class="eyebrow">Free</div><h3>Everything you need to start</h3><ul class="plain"><li>Start here and Build your toolkit courses</li><li>Paper trading and the automatic journal</li><li>The strategy check and your personal plan</li><li>Chart trainer and calculators</li><li>First lesson of every Pro course</li></ul></div>
+  <div class="card" style="border-left:6px solid var(--accent)"><div class="eyebrow">Member <span class="protag">PRO</span></div><h3>Go deeper</h3><ul class="plain"><li>All Go deeper and Advanced courses</li><li>New courses every week</li><li>Certificates of completion</li><li>Use your coins for a discount</li></ul></div></div>
+  <div class="call Rule" style="margin-top:18px"><b class="lab">Opening soon</b>Membership is not open yet, so nothing is locked and there is nothing to buy. Keep learning and collecting <a href="#rewards">coins</a>: they will count toward a discount when it opens.</div>
+  <h2 style="margin-top:24px">Courses in membership</h2><div class="clist">${paid.map(courseRow).join('')||'<div class="muted">Coming soon.</div>'}</div>
+  <p class="muted small" style="margin-top:18px">Education only, not financial advice. Learning does not promise profit.</p>`}
 
 /* ================= app: progress, views, router ================= */
 let prog=store.get('prog',{l:{},c:{},x:{}});
@@ -4761,7 +4773,7 @@ function viewPractice(){
 
 /* ---- COURSES list ---- */
 function courseRow(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]).length,p=Math.round(done/c.lessons.length*100);
-  return `<a class="crow" href="#course-${c.id}"><span class="cn">${c.id}</span><span class="ct"><b>${esc(c.title)}</b><small>${c.lessons.length} lessons · about ${c.hours} h</small></span><span class="cp">${p===100?'✓ Done':p?p+'%':'Not started'}</span></a>`}
+  return `<a class="crow" href="#course-${c.id}"><span class="cn">${c.id}</span><span class="ct"><b>${esc(c.title)}${typeof PAID_LEVELS!=='undefined'&&PAID_LEVELS.includes(c.level)?' <span class="protag">PRO</span>':''}</b><small>${c.lessons.length} lessons · about ${c.hours} h</small></span><span class="cp">${p===100?'✓ Done':p?p+'%':'Not started'}</span></a>`}
 function viewCourses(){
   const groups=[['F','1. Start here'],['C','2. Build your toolkit'],['A','3. Go deeper'],['P','4. Advanced']],nx=nextLesson();
   APP().innerHTML=`<div class="crumbs">COURSES</div><h1>Courses</h1><p class="lede muted" style="max-width:56ch">Go in order, top to bottom. Each lesson takes about 15 minutes and ends with a quick check.</p>
@@ -4949,7 +4961,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   switch(name){
     case 'courses':viewCourses();break;
@@ -4965,6 +4977,7 @@ function route(){
     case 'paper':viewPaper();break;
     case 'journal':viewJournal();break;
     case 'rewards':viewRewards();break;
+    case 'membership':viewMembership();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;

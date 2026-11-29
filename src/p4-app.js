@@ -51,7 +51,7 @@ function viewPractice(){
 
 /* ---- COURSES list ---- */
 function courseRow(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]).length,p=Math.round(done/c.lessons.length*100);
-  return `<a class="crow" href="#course-${c.id}"><span class="cn">${c.id}</span><span class="ct"><b>${esc(c.title)}</b><small>${c.lessons.length} lessons · about ${c.hours} h</small></span><span class="cp">${p===100?'✓ Done':p?p+'%':'Not started'}</span></a>`}
+  return `<a class="crow" href="#course-${c.id}"><span class="cn">${c.id}</span><span class="ct"><b>${esc(c.title)}${typeof PAID_LEVELS!=='undefined'&&PAID_LEVELS.includes(c.level)?' <span class="protag">PRO</span>':''}</b><small>${c.lessons.length} lessons · about ${c.hours} h</small></span><span class="cp">${p===100?'✓ Done':p?p+'%':'Not started'}</span></a>`}
 function viewCourses(){
   const groups=[['F','1. Start here'],['C','2. Build your toolkit'],['A','3. Go deeper'],['P','4. Advanced']],nx=nextLesson();
   APP().innerHTML=`<div class="crumbs">COURSES</div><h1>Courses</h1><p class="lede muted" style="max-width:56ch">Go in order, top to bottom. Each lesson takes about 15 minutes and ends with a quick check.</p>
@@ -239,7 +239,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   switch(name){
     case 'courses':viewCourses();break;
@@ -255,6 +255,7 @@ function route(){
     case 'paper':viewPaper();break;
     case 'journal':viewJournal();break;
     case 'rewards':viewRewards();break;
+    case 'membership':viewMembership();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;
