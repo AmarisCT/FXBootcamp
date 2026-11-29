@@ -12,6 +12,7 @@ This file is the instruction set for the scheduled weekly release and weekly mai
 6. **Date everything volatile.** Courses marked VOLATILE get `reviewed:'YYYY-MM-DD'` and `volatile:true` in the course object (shown on the course page), and every changeable fact in the lesson text says "as of Month YYYY".
 7. **Protect what works.** Never delete or rename existing routes, store keys (`fxbc:*`) or course ids. Never change the meaning of saved user data. New data goes under new keys.
 8. **Do not publish if tests fail.** Fix the problem or skip the release and record why in CHANGELOG.md.
+9. **Money changes need the owner.** Scheduled sessions never create payment or hosting accounts, never handle API keys or secrets (never commit them), never set prices, and never turn on paywalls or change what is free. Build and test behind a flag, then record what is ready in CHANGELOG.md for the owner to approve.
 
 ## Course standard (every new course)
 
@@ -112,6 +113,27 @@ Run weekly, separate from the release task:
 | 2027-08-09 | 51 | Capstone: the 100-Trade Challenge | A | Build a challenge tracker on top of paper trading and the journal (100 closed trades, final journal review) |
 | 2027-08-16 | - | Certificate feature | - | Printable completion certificate (client-side, no backend) |
 | 2027-08-23 | 52 | Final Review and Certification Path | A | Last planned course. Then switch to maintenance-only and propose a year-two plan to the owner |
+
+## Coins and paid membership
+
+**Model (like DataCamp):** a generous free tier that teaches real skills, plus a paid membership for the advanced material. Free learners should always be able to learn something complete and useful. Membership is for depth, not for locking basics.
+
+**Built already:** coins (`src/c-s6.js`, page `#rewards`). Learners earn coins for lessons and exams; coins convert to a discount code for paid courses. Constants are in one `COIN` object (placeholder numbers, owner to confirm). Coins come from progress, so they cannot double count. Codes are client-side only and are not valid for real money until a server checks them.
+
+**What is free and what is paid (proposed, owner to confirm):** levels F and C (Start here, Build your toolkit) free forever, plus all practice tools, paper trading, journal and the strategy check. Levels A and P (Go deeper, Advanced) are the membership. Free learners can read the first lesson of each paid course as a preview.
+
+| When | Step | Notes |
+|---|---|---|
+| Dec 2026 | Owner decisions | Price points (monthly, annual), free trial or not, coin rate and cap, refund policy. Record the answers here. |
+| Dec 2026 to Jan 2027 | Pricing and Membership page (`#membership`) | Plain comparison of Free vs Member. No prices shown until the owner sets them. "Pro" badge on A and P courses. Still no gating. |
+| Jan 2027 | Legal pages | Terms, Privacy, Refunds, and a clear education-only disclaimer. Draft from official templates and ask the owner to review. Not legal advice. |
+| Feb 2027 | Backend plan | Pick the simplest option (Stripe Payment Links or Checkout plus a small serverless function). The owner creates the Stripe account and adds secrets in the host dashboard. Claude writes the code, never holds keys. |
+| Mar 1 2027 (launch week) | Membership soft launch | Sign-in by email link, Stripe Checkout, webhook sets "member". Server verifies coin codes and applies the discount, so codes cannot be forged. Behind a flag first, then owner turns it on. |
+| Apr 2027 | Preview gating | Paid-level lessons after the first lesson require membership. Existing progress and coins are kept. |
+| Aug 2027 | Certificates for members | Ties into the certificate feature already scheduled. |
+| After | Annual plan, gift codes, team seats | Only if the owner wants them. |
+
+**Rules for coins and money copy:** never promise profit from learning or from membership. Say what is included, the price, and how to cancel. Coins are a learning reward, not a currency or an investment, and have no cash value.
 
 ## After the last course
 
