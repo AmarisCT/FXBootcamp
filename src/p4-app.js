@@ -23,7 +23,7 @@ function wireCheck(box,q,key){
 }
 
 /* ---- header / nav ---- */
-const NAV=[['home','Home'],['discover','My Strategy'],['courses','Courses'],['strategies','Strategies'],['lab','Chart Lab'],['tools','Tools'],['bench','Workbench'],['glossary','Glossary']];
+const NAV=[['home','Home'],['discover','My Strategy'],['courses','Courses'],['strategies','Strategies'],['lab','Chart Lab'],['paper','Paper Trading'],['journal','Journal'],['tools','Tools'],['bench','Workbench'],['glossary','Glossary']];
 function drawNav(active){const items=store.get('profile',null)?NAV.slice(0,2).concat([['plan','My Plan']],NAV.slice(2)):NAV;$('#nav').innerHTML=items.map(n=>`<a href="#${n[0]}"${n[0]===active?' aria-current="page"':''}>${n[1]}</a>`).join('');
   const t=totals();$('#rankchip').textContent=`${rank()} · ${t.pct}%`}
 
@@ -40,6 +40,7 @@ function viewHome(){
   <div class="card"><div class="eyebrow">Lessons · exams</div><div class="stat"><b>${t.dl}/${t.tl} · ${t.de}/${t.te}</b><span>completed · passed</span></div></div>
   <div class="card"><div class="eyebrow">Your work</div><div class="stat"><b>${bench.strats.length} strateg${bench.strats.length===1?'y':'ies'}</b><span>in the workbench</span></div></div></section>
   ${discCard()}
+  ${ptCard()}
   <section class="card" style="margin-bottom:28px;background:var(--ink);color:var(--paper)"><div class="eyebrow" style="color:var(--paper);opacity:.7">The honest part</div><h2 style="margin-bottom:8px">Most retail traders lose. Here is why this academy is built the way it is.</h2><p style="max-width:70ch;margin:0">Edge is small, costs are certain, leverage amplifies errors, and emotions sabotage rules. So the curriculum puts <strong>risk and statistics before strategies</strong>, uses a workbench that grades your results with confidence intervals instead of vibes, and gates each stage (backtest, robustness, forward test, small live pilot) behind evidence. No course can promise profit; this one is designed to show you quickly whether you have one.</p></section>
   <section><div class="row" style="justify-content:space-between"><h2>Course catalog</h2></div><div class="filters" role="group" aria-label="Filter by level">${['All','F','C','A','P'].map((k,i)=>`<button class="chip" data-f="${k}" aria-pressed="${i===0}">${k==='All'?'All levels':LV[k]}</button>`).join('')}</div><div class="grid g3" id="catalog">${COURSES.map(courseCard).join('')}</div></section>`;
   $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#catalog .course').forEach(c=>c.style.display=(b.dataset.f==='All'||c.dataset.lv===b.dataset.f)?'':'none')}));
@@ -232,7 +233,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',strategies:'strategies',strategy:'strategies',lab:'lab',tools:'tools',bench:'bench',glossary:'glossary'}[name]||'home';
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',strategies:'strategies',strategy:'strategies',lab:'lab',paper:'paper',journal:'journal',tools:'tools',bench:'bench',glossary:'glossary'}[name]||'home';
   drawNav(act);
   switch(name){
     case 'courses':viewCourses();break;
@@ -244,6 +245,8 @@ function route(){
     case 'strategies':viewStrategies();break;
     case 'strategy':viewStrategy(p[1]);break;
     case 'lab':viewLab();break;
+    case 'paper':viewPaper();break;
+    case 'journal':viewJournal();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;

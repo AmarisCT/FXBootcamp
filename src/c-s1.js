@@ -96,15 +96,15 @@ TOOLS.tpcpractice=function(el){
   const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   q('lock').addEventListener('click',()=>{if(!S||locked)return;const k=selKind(),ok=k===S.kind;locked=true;let msg=`<b class="lab">${ok?'Correct decision':'Different decision'}</b>`;
     const names={buy:'BUY',sell:'SELL',wait:'WAIT',notrade:'NO TRADE'};msg+=`Your choice: <b>${names[k]}</b>. Rule-based answer: <b>${names[S.kind]}</b>. ${S.info}`;
-    let rres=null;
+    let rres=null,pl={choice:k,answer:S.kind,ok};
     if(pos){const P=pos,B=S.bars,risk=Math.abs(P.entry-P.sl);let out=null,exit=B[B.length-1].c;
       for(let i=S.n;i<B.length;i++){const b=B[i],hitS=P.dir>0?b.l<=P.sl:b.h>=P.sl,hitT=P.dir>0?b.h>=P.tp:b.l<=P.tp;if(hitS){out='stop';exit=P.sl;break}if(hitT){out='target';exit=P.tp;break}}
-      rres=((exit-P.entry)*P.dir-1e-4)/risk;
-      const recent=S.bars.slice(S.n-14,S.n),inv=P.dir>0?Math.min(...recent.map(b=>b.l)):Math.max(...recent.map(b=>b.h)),sOK=P.dir>0?P.sl<inv:P.sl>inv,rr=(Math.abs(P.entry-P.tp)-1e-4)/(Math.abs(P.entry-P.sl)+1e-4);
+      rres=((exit-P.entry)*P.dir-1e-4)/risk;pl.r=rres;
+      const recent=S.bars.slice(S.n-14,S.n),inv=P.dir>0?Math.min(...recent.map(b=>b.l)):Math.max(...recent.map(b=>b.h)),sOK=P.dir>0?P.sl<inv:P.sl>inv,rr=(Math.abs(P.entry-P.tp)-1e-4)/(Math.abs(P.entry-P.sl)+1e-4);pl.sOK=sOK;pl.rr=+rr.toFixed(2);
       msg+=`<br><br><b>Your trade:</b> ${out==='target'?'target hit':out==='stop'?'stopped out':'still open after 16 bars, closed at market'}, <b>${sgn(rres,2)}R</b> after a 1 pip cost. When stop and target are both inside one candle the stop is counted first (conservative rule).<br><b>Stop placement:</b> ${sOK?'beyond the recent swing, so the structure is what invalidates the trade.':'inside the recent swing: normal noise can stop you out while the structure is still intact.'}<br><b>Reward:</b> ${rr.toFixed(2)}R after costs ${rr>=1.5?'(adequate, 1.5R or better)':'(below 1.5R: poor reward for the risk)'}.`;
       if(S.kind===k)msg+=`<br><br>${rres>0?'This one worked.':'This one lost even though the decision was right. That is a valid losing trade, not a mistake. Over many trades only the expectancy matters.'}`}
     else if(S.kind==='buy'||S.kind==='sell'){const f=S.bars[S.bars.length-1].c-S.bars[S.n-1].c;msg+=`<br><br>Over the next 16 bars price moved ${f>0?'+':''}${(f/1e-4).toFixed(1)} pips. Skipping is never a loss, but a valid setup should be learned to be recognised.`}
-    sc.n++;if(ok)sc.ok++;if(rres!=null)sc.r.push(rres);store.set('tpcprac',sc);stats();
+    sc.n++;if(ok)sc.ok++;if(rres!=null)sc.r.push(rres);store.set('tpcprac',sc);ptLogPractice(pl);stats();
     const fb=q('fb');fb.hidden=false;fb.className='call '+(ok?'Rule':'Warning');fb.innerHTML=msg;q('lock').hidden=true;q('next').hidden=false;thumb.style.opacity=.5;paint()});
   q('next').addEventListener('click',()=>{thumb.style.opacity=1;newS()});
   q('reset').addEventListener('click',()=>{sc={n:0,ok:0,r:[]};store.set('tpcprac',sc);stats()});

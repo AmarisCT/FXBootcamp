@@ -182,6 +182,10 @@ canvas.plot{width:100%;height:280px;border:1.5px solid var(--ink);background:var
 :root[data-theme="paper"] .btn.primary,:root:not([data-theme]) .btn.primary{border-color:var(--accent)}
 :root:not([data-theme="classic"]) .btn.primary{border-color:var(--accent)}
 .themesel{font:500 .8rem var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:130px}
+.ptstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.ptstats .stat b{font-size:1.5rem}
+.btn.ghost{background:transparent}
+@media (max-width:1380px){header.top .wrap{flex-wrap:wrap;row-gap:0}nav.main{order:3;flex:1 1 100%;padding-bottom:4px}}
 </style>
 </head>
 <body>
