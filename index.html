@@ -4707,6 +4707,7 @@ function viewCourse(id){
   const nx=c.lessons.findIndex((_,i)=>!prog.l[lkey(c.id,i+1)]);
   APP().innerHTML=`<div class="crumbs"><a href="#courses">COURSES</a> / ${String(c.id).padStart(2,'0')}</div>
   <h1 style="margin-top:6px">${esc(c.title)}</h1><p class="lede muted" style="max-width:62ch">${esc(c.blurb)}</p>
+  ${c.reviewed?`<p class="muted small" style="margin:-6px 0 14px">Last reviewed ${esc(c.reviewed)}.${c.volatile?' Rules, prices and terms in this course change often, so check official sources before acting.':''}</p>`:''}
   <div class="row" style="margin:6px 0 22px"><a class="btn primary big" href="#lesson-${c.id}-${nx<0?1:nx+1}">${nx<0?'Review course':nx===0?'Start course':'Continue'} →</a><span class="muted">${c.lessons.length} lessons · about ${c.hours} hours</span></div>
   <h2 style="font-size:1.3rem">Lessons</h2><div class="clist">${c.lessons.map((l,i)=>`<a class="crow" href="#lesson-${c.id}-${i+1}"><span class="cn">${prog.l[lkey(c.id,i+1)]?'✓':i+1}</span><span class="ct"><b>${esc(l.t)}</b><small>${l.m} min</small></span></a>`).join('')}</div>
   <div class="row" style="margin:16px 0 26px"><a class="btn" href="#exam-${c.id}">Course exam${examPassed(c.id)?' ✓':''}</a><small class="muted">Take it after the lessons. 70% to pass.</small></div>
