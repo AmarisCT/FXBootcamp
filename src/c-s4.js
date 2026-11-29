@@ -51,7 +51,7 @@ function ptSub(){const A=PT.a;let bar=false;
     if(hitS)ptClose(p,p.sl,'stop');else if(hitT)ptClose(p,p.tp,'target')});
   return bar}
 
-function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=null,posKey='';
+function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=null,posKey='',poff=0;
   const sizeNow=()=>{const sym=$('#pt-sym').value,rp=parseFloat($('#pt-risk').value),sp=parseFloat($('#pt-stop').value),tp=parseFloat($('#pt-tp').value);
     const lots=Math.floor(A.bal*rp/100/(sp*10)*100)/100;return {sym,rp,sp,tp,lots}};
   APP().innerHTML=`<div class="crumbs">PAPER TRADING</div><h1>Paper trading</h1>
@@ -63,8 +63,8 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
    <button class="btn sm ghost" id="pt-reset" style="margin-left:auto">Reset account</button></div>
   <div class="tvwrap" style="background:${TV.bg};border:var(--bw) solid var(--edge);color:${TV.ink}">
    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid ${TV.axis};font:600 12px 'IBM Plex Mono',monospace"><span id="pt-title">SIMULATED</span><span id="pt-q"></span><span><i style="color:${TV.e20}">━</i> EMA 20 &nbsp;<i style="color:${TV.e50}">━</i> EMA 50</span></div>
-   <canvas id="pt-cv" style="width:100%;height:380px;display:block;touch-action:none"></canvas></div>
-  <p class="note">Tip: drag the red stop or green target line on the chart to move it.</p>
+   <canvas id="pt-cv" style="width:100%;height:380px;display:block;touch-action:none"></canvas><div style="padding:6px 12px;border-top:1px solid ${TV.axis}">${panBar()}</div></div>
+  <p class="note">Tip: drag the red stop or green target line to move it, and drag the chart sideways to look back.</p>
   <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Order ticket</h3>
    <div class="form"><label>Risk % of balance<input id="pt-risk" value="1" inputmode="decimal"></label><label>Stop (pips)<input id="pt-stop" value="15" inputmode="decimal"></label><label>Target (pips)<input id="pt-tp" value="30" inputmode="decimal"></label>
     </div>
@@ -83,8 +83,8 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
     $('#pt-note').innerHTML=`<div class="card" style="border-left:5px solid ${t.r>=0?'var(--up)':'var(--down)'}"><div class="eyebrow">Auto journal note · ${t.sym} ${t.dir>0?'buy':'sell'} · ${sgn(t.r,2)}R</div><p style="margin:.2em 0"><b>Process grade ${n.grade}</b> (${n.score}/100). ${esc(n.verdict)}</p>${jnFlagHtml(n.flags.slice(0,4))}<p style="margin:.6em 0 0"><a href="#journal">Open the full journal →</a></p></div>`};
   const posTable=()=>{const key=A.open.map(p=>p.id).join(',');if(key===posKey)return;posKey=key;
     $('#pt-pos').innerHTML=A.open.length?`<div class="tblwrap"><table><thead><tr><th>Pair</th><th>Side</th><th class="n">Lots</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Target</th><th class="n">P&amp;L</th><th></th></tr></thead><tbody>${A.open.map(p=>`<tr><td>${p.sym}</td><td>${p.dir>0?'Buy':'Sell'}</td><td class="n">${p.lots.toFixed(2)}</td><td class="n mono">${p.entry.toFixed(5)}</td><td class="n mono" data-sl="${p.id}"></td><td class="n mono" data-tp="${p.id}"></td><td class="n" data-pl="${p.id}"></td><td><button class="btn sm" data-be="${p.id}">Stop to entry</button> <button class="btn sm" data-cl="${p.id}">Close</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No open positions.</p>'};
-  const paint=()=>{const s=$('#pt-sym').value;PT.sym=s;const B=ptBars(s),sl=B.slice(-100),cl=B.map(b=>b.c),e20=emaArr(cl,20).slice(-100),e50=emaArr(cl,50).slice(-100);
-    geo=drawTV(cv,{bars:sl,n:sl.length,slots:112,e20,e50});if(geo){const g=cv.getContext('2d');
+  const paint=()=>{const s=$('#pt-sym').value;PT.sym=s;const B=ptBars(s),cl=B.map(b=>b.c),e20=emaArr(cl,20),e50=emaArr(cl,50);
+    geo=drawTV(cv,{bars:B,n:B.length,win:100,off:poff,e20,e50});if(geo){const g=cv.getContext('2d');
       A.open.filter(p=>p.sym===s).forEach(p=>{[['entry',p.entry,'#b2b5be',1],['sl',p.sl,TV.dn,0],['tp',p.tp,TV.up,0]].forEach(l=>{const y=Math.max(geo.padT+8,Math.min(geo.h-geo.padB-8,geo.Y(l[1])));
         g.setLineDash(l[3]?[4,3]:[]);g.strokeStyle=l[2];g.lineWidth=1.5;g.beginPath();g.moveTo(0,y);g.lineTo(geo.w-geo.padR,y);g.stroke();g.setLineDash([]);
         g.fillStyle=l[2];g.fillRect(geo.w-geo.padR,y-9,geo.padR,18);g.fillStyle='#fff';g.font='11px IBM Plex Mono, monospace';g.fillText(l[1].toFixed(5),geo.w-geo.padR+4,y+4);
@@ -94,7 +94,7 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
       const a=$(`[data-sl="${p.id}"]`);if(a)a.textContent=p.sl.toFixed(5);const b=$(`[data-tp="${p.id}"]`);if(b)b.textContent=p.tp.toFixed(5)});
     $('#pt-bal').textContent='$'+fmt(A.bal,0);$('#pt-eq').textContent='$'+fmt(A.bal+fl,0);const f=$('#pt-fl');f.textContent=jusd(fl);f.className=fl>=0?'pos':'neg';$('#pt-n').textContent=A.closed.length;
     const cp=A.open.length+':'+A.closed.length;if(paint.cp!==cp){paint.cp=cp;posTable();histRows();if(PT.lastClosed&&A.closed.length&&PT.lastClosed===A.closed[A.closed.length-1])showNote(PT.lastClosed)}};
-  const tick=()=>{if(PT.speed){for(let i=0;i<PT.speed;i++)ptSub();if(PT.dirty&&Date.now()-PT.saved>4000)ptSave()}paint()};
+  const tick=()=>{if(PT.speed){for(let i=0;i<PT.speed;i++){if(ptSub()&&poff>0)poff++}if(PT.dirty&&Date.now()-PT.saved>4000)ptSave()}paint()};
   /* events */
   $('#pt-sym').onchange=()=>{fixDefaults();paint()};
   $('#pt-speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PT.speed=+b.dataset.s;$$('#pt-speed button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -116,4 +116,5 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
       if(drag.k==='sl')p.sl=p.dir>0?Math.min(px,cx-m):Math.max(px,cx+m);else p.tp=p.dir>0?Math.max(px,cx+m):Math.min(px,cx-m);paint()}else cv.style.cursor=hit(e)?'ns-resize':'default'});
   const end=()=>{if(drag){const p=drag.p;if(drag.k==='sl'){const ne=Math.abs(p.entry-p.sl),oe=Math.abs(p.entry-drag.old);if(ne>oe+1e-5)p.mods.wide++;else if(ne<oe-1e-5)p.mods.tight++}ptSave()}drag=null};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  tvPan(cv,{get:()=>poff,set:v=>{poff=v;paint()},geo:()=>geo,skip:hit});panWire($('#app'),{get:()=>poff,set:v=>{poff=v;paint()},geo:()=>geo});
   onRedraw(paint);fixDefaults();posKey='x';paint.cp=null;paint();showNote(null);timers.push(setInterval(tick,250))}

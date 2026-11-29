@@ -22,12 +22,13 @@ function discScenario(kind){
   const push=(o,c,wh,wl)=>{bars.push({o,c,h:Math.max(o,c)+wh,l:Math.min(o,c)-wl});p=c};
   const ph=(d,n,m=1)=>{for(let k=0;k<n;k++){const o=p;push(o,o+d+gauss(r)*sig*m,Math.abs(gauss(r))*sig*.4,Math.abs(gauss(r))*sig*.4)}};
   const rangeBars=(n,anchor)=>{for(let k=0;k<n;k++){const o=p;push(o,o+(anchor-o)*.14+gauss(r)*sig*1.1,Math.abs(gauss(r))*sig*.45,Math.abs(gauss(r))*sig*.45)}};
+  for(let k=0;k<3;k++)ph((r()<.5?1:-1)*.00012,26,1.2);const pre=bars.length;
   const d=r()<.5?1:-1;let dir=0,pos=.5,cont=r()<.6;
   const hiLo=k=>{const s=bars.slice(-k);return [Math.max(...s.map(b=>b.h)),Math.min(...s.map(b=>b.l))]};
   if(kind==='buy'||kind==='sell'){dir=kind==='buy'?1:-1;ph(dir*.00025,20);ph(dir*.00045,30);ph(-dir*.0004,9);ph(dir*.0006,3,.5)}
   else if(kind==='unconf'){dir=d;ph(d*.00025,20);ph(d*.00045,30);ph(-d*.0004,6);const o=p;push(o,o-d*.0006,Math.abs(gauss(r))*sig*.3,Math.abs(gauss(r))*sig*.3)}
   else if(kind==='ext'){dir=d;ph(d*.00025,15);ph(d*.0007,45)}
-  else if(kind==='range'){const a=p;let tries=0;do{bars.length=0;p=a;rangeBars(62,a);const [h,l]=hiLo(40);pos=(p-l)/(h-l);tries++}while(tries<30&&!(pos>.78||pos<.22)&&r()<.7)}
+  else if(kind==='range'){const a=p;let tries=0;do{bars.length=pre;p=a;rangeBars(62,a);const [h,l]=hiLo(40);pos=(p-l)/(h-l);tries++}while(tries<30&&!(pos>.78||pos<.22)&&r()<.7)}
   else if(kind==='breakout'){const a=p;rangeBars(45,a);const [h,l]=hiLo(40);dir=d;let k=0;do{ph(d*.0009,1,.3);k++}while(k<4&&(d>0?p<h+.00015:p>l-.00015))}
   else if(kind==='sweep'){const a=p;rangeBars(46,a);const [h,l]=hiLo(40),A=atr(bars,bars.length-1);dir=d;const edge=d>0?h:l;
     let o=p;push(o,edge+d*.1*A,Math.abs(gauss(r))*sig*.2,Math.abs(gauss(r))*sig*.2);o=p;const ext=edge+d*.7*A,cl=edge-d*.25*A;bars.push({o,c:cl,h:d>0?ext:Math.max(o,cl)+sig*.2,l:d>0?Math.min(o,cl)-sig*.2:ext});p=cl}
@@ -84,31 +85,34 @@ function viewDiscover(fresh){
   discScenarioView()}
 function discIntro(){
   APP().innerHTML=`<div class="crumbs">WHAT'S YOUR STRATEGY</div><h1>What's your strategy?</h1>
-  <p class="lede" style="max-width:66ch">You probably already have one. This takes about 8 minutes: ten synthetic charts, and you trade each one the way your gut says. We then read what you actually did and name your natural style, then build a course around it.</p>
-  <div class="grid g3"><div class="card"><div class="eyebrow">1 · Trade ten charts</div><p style="margin:0">Slide the scale to buy, sell, wait or no trade. Drag your stop and target. Tell us what you saw.</p></div><div class="card"><div class="eyebrow">2 · We read your behaviour</div><p style="margin:0">What you chose, when you entered, where your stops went, what you skipped and how fast you decided.</p></div><div class="card"><div class="eyebrow">3 · Get your plan</div><p style="margin:0">A personalized course: lessons for your style, fixes for your leaks, and a path from rules to a tested strategy.</p></div></div>
-  <div class="call Rule" style="margin-top:20px"><b class="lab">No right answers</b>There is no score and no coaching during the ten charts. Wait and no trade are real choices. Trade as you would with real money on the line, not as you think you should.</div>
-  <div class="call Warning"><b class="lab">What this is and is not</b>Ten charts reveal tendencies, not an edge. The charts are synthetic, so nothing here is a signal or a prediction. A profitable strategy is something you prove with data; the plan shows you how.</div>
-  <div class="row"><button class="btn primary" id="go">Start the ten charts →</button><button class="btn ghost" id="skip">Skip for now</button></div>`;
+  <p class="lede" style="max-width:56ch">Trade ten practice charts the way your gut says. We name your natural style and build a course around it. It takes about 8 minutes.</p>
+  <div class="grid g3 steps"><div class="card"><span class="stepn">1</span><h3>Trade ten charts</h3><p class="muted" style="margin:0">Choose buy, sell, wait or no trade. There are no right answers.</p></div>
+  <div class="card"><span class="stepn">2</span><h3>We read your style</h3><p class="muted" style="margin:0">What you chose, where you put stops, and what you skipped.</p></div>
+  <div class="card"><span class="stepn">3</span><h3>Get your plan</h3><p class="muted" style="margin:0">A personal course to turn your style into a tested strategy.</p></div></div>
+  <div class="row" style="margin-top:22px"><button class="btn primary big" id="go">Start the first chart →</button><button class="btn ghost" id="skip">Skip for now</button></div>
+  <p class="muted small" style="margin-top:18px;max-width:60ch">The charts are made up and show tendencies, not a trading edge.</p>`;
   $('#go').onclick=()=>{DISC.i=0;route()};$('#skip').onclick=()=>{store.set('skipdisc',true);location.hash='home'}}
 
 function discScenarioView(){
   const kind=DISC.order[DISC.i],S=discScenario(kind),t0=Date.now();
-  let sel=1,pos=null,geo=null,drag=null,tag=null,adjusted=false,done=false;
+  let sel=1,pos=null,geo=null,drag=null,tag=null,adjusted=false,done=false,off=0;
   const NOTCH=[['buy','BUY'],['wait','WAIT'],['notrade','NO TRADE'],['sell','SELL']];
   APP().innerHTML=`<div class="crumbs">WHAT'S YOUR STRATEGY · CHART ${DISC.i+1} OF ${DISC.order.length}</div><div class="bar" style="margin:6px 0 14px"><i style="width:${DISC.i/DISC.order.length*100}%"></i></div>
-  <p class="muted" style="margin:0 0 10px">Trade this chart the way you naturally would. Slide the scale on the right: <b>BUY</b>, <b>WAIT</b>, <b>NO TRADE</b> or <b>SELL</b>. Drag the green and red handles to place your target and stop.</p>
+  <div class="steps3"><span><b>1</b> Look at the chart. Drag it sideways to see earlier candles.</span><span><b>2</b> Choose Buy, Sell, Wait or No trade.</span><span><b>3</b> Pick your reason and lock in.</span></div>
   <div style="background:${TV.bg};border:var(--bw) solid var(--edge);color:${TV.ink}"><div style="display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid ${TV.axis};font:600 12px 'IBM Plex Mono',monospace"><span>GBPUSD · 15 · SYNTHETIC</span><span><i style="color:${TV.e20}">━ EMA 20</i> &nbsp; <i style="color:${TV.e50}">━ EMA 50</i></span></div>
   <div style="display:flex"><canvas id="dc" style="flex:1;min-width:0;height:360px;display:block;touch-action:none"></canvas>
-  <div id="rail" style="width:74px;position:relative;border-left:1px solid ${TV.axis};user-select:none;touch-action:none;font:700 10px 'IBM Plex Mono',monospace"><div style="position:absolute;left:50%;top:22px;bottom:22px;width:6px;margin-left:-3px;background:linear-gradient(${TV.up},#3a3f4d 45%,#3a3f4d 55%,${TV.dn});border-radius:3px"></div>${NOTCH.map((n,i)=>`<span style="position:absolute;left:0;right:0;text-align:center;top:calc(22px + (100% - 44px) * ${i/3} - 6px);color:${i===0?TV.up:i===3?TV.dn:TV.txt}">${n[1]}</span>`).join('')}<div id="thumb" role="slider" aria-label="Decision scale" tabindex="0" style="position:absolute;left:8px;right:8px;height:26px;border-radius:4px;background:#2a2e39;border:2px solid ${TV.ink};cursor:grab;display:flex;align-items:center;justify-content:center;font-size:9px;z-index:2">≡</div></div></div></div>
+  <div id="rail" style="width:74px;position:relative;border-left:1px solid ${TV.axis};user-select:none;touch-action:none;font:700 10px 'IBM Plex Mono',monospace"><div style="position:absolute;left:50%;top:22px;bottom:22px;width:6px;margin-left:-3px;background:linear-gradient(${TV.up},#3a3f4d 45%,#3a3f4d 55%,${TV.dn});border-radius:3px"></div>${NOTCH.map((n,i)=>`<span style="position:absolute;left:0;right:0;text-align:center;top:calc(22px + (100% - 44px) * ${i/3} - 6px);color:${i===0?TV.up:i===3?TV.dn:TV.txt}">${n[1]}</span>`).join('')}<div id="thumb" role="slider" aria-label="Decision scale" tabindex="0" style="position:absolute;left:8px;right:8px;height:26px;border-radius:4px;background:#2a2e39;border:2px solid ${TV.ink};cursor:grab;display:flex;align-items:center;justify-content:center;font-size:9px;z-index:2">≡</div></div></div><div style="padding:6px 12px;border-top:1px solid ${TV.axis}">${panBar()}</div></div>
+  <div class="seg" id="seg" role="group" aria-label="Your decision">${NOTCH.map((n,i)=>`<button class="${n[0]==='buy'?'b':n[0]==='sell'?'s':''}" data-i="${i}" aria-pressed="false">${n[1]}</button>`).join('')}</div>
   <div class="card flat" style="margin-top:12px"><div class="eyebrow" id="whyl">Why? Pick the main reason</div><div class="filters" id="tags" style="margin:8px 0"></div><div class="row"><button class="btn primary" id="lock" disabled>Lock in</button><span class="muted" id="hint" style="font-size:.88rem"></span></div></div><div id="after"></div>`;
   const cv=$('#dc'),rail=$('#rail'),thumb=$('#thumb');
   const place=i=>{thumb.style.top=(22+(rail.clientHeight-44)*i/3-13)+'px'};
   const kind2=()=>NOTCH[sel][0];
   const mkPos=()=>{const k=kind2();if(k!=='buy'&&k!=='sell'){pos=null;return}const e=S.bars[S.n-1].c,a=atr(S.bars,S.n-1),d=k==='buy'?1:-1;pos={dir:d,entry:e,sl:e-d*1.2*a,tp:e+d*1.2*a,a0:[e-d*1.2*a,e+d*1.2*a]}};
-  const paint=()=>{geo=drawTV(cv,{bars:S.bars,n:S.n,slots:S.n+22,e20:S.e20,e50:S.e50,pos,reveal:done})};
-  const drawTags=()=>{const w=kind2()==='wait'||kind2()==='notrade',L=w?DISC_TAGS_WAIT:DISC_TAGS_TRADE;if(tag&&!L.includes(tag))tag=null;$('#whyl').textContent=w?'Why are you staying out?':'Why this trade? Pick the main reason';
+  const paint=()=>{geo=drawTV(cv,{bars:S.bars,n:S.n,win:80,off,e20:S.e20,e50:S.e50,pos,reveal:done})};
+  const syncSeg=()=>$$('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
+  const drawTags=()=>{syncSeg();const w=kind2()==='wait'||kind2()==='notrade',L=w?DISC_TAGS_WAIT:DISC_TAGS_TRADE;if(tag&&!L.includes(tag))tag=null;$('#whyl').textContent=w?'Why are you staying out?':'Why this trade? Pick the main reason';
     $('#tags').innerHTML=L.map(x=>`<button class="chip" data-t="${esc(x)}" aria-pressed="${x===tag}">${x}</button>`).join('');$$('#tags .chip').forEach(b=>b.onclick=()=>{tag=b.dataset.t;drawTags()});$('#lock').disabled=!tag;
-    $('#hint').textContent=pos?'Drag the green target and red stop on the chart if you want to change them.':''};
+    $('#hint').textContent=!tag?'Pick a reason to continue.':pos?'Optional: drag the green target and red stop to adjust them.':''};
   const setSel=i=>{sel=i;place(i);mkPos();paint();drawTags()};
   thumb.onpointerdown=e=>{if(done)return;thumb.setPointerCapture(e.pointerId);thumb.dataset.d=1;thumb.style.cursor='grabbing'};
   thumb.onpointermove=e=>{if(!thumb.dataset.d)return;const r=rail.getBoundingClientRect(),y=Math.max(22,Math.min(r.height-22,e.clientY-r.top));thumb.style.top=(y-13)+'px';const i=Math.round((y-22)/(r.height-44)*3);if(i!==sel){sel=i;mkPos();paint();drawTags()}};
@@ -118,6 +122,8 @@ function discScenarioView(){
   cv.onpointerdown=e=>{const t=near(e);if(t){drag=t;cv.setPointerCapture(e.pointerId)}};
   cv.onpointermove=e=>{if(drag&&geo){const y=e.clientY-cv.getBoundingClientRect().top,p=geo.hi-(y-geo.padT)/(geo.h-geo.padT-geo.padB)*(geo.hi-geo.lo),m=.00008;if(drag==='tp')pos.tp=pos.dir>0?Math.max(pos.entry+m,p):Math.min(pos.entry-m,p);else pos.sl=pos.dir>0?Math.min(pos.entry-m,p):Math.max(pos.entry+m,p);adjusted=true;paint()}else cv.style.cursor=near(e)?'ns-resize':'default'};
   cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+  tvPan(cv,{get:()=>off,set:v=>{off=v;paint()},geo:()=>geo,skip:near});panWire($('#app'),{get:()=>off,set:v=>{off=v;paint()},geo:()=>geo});
+  $$('#seg button').forEach(b=>b.onclick=()=>{if(!done)setSel(+b.dataset.i)});
   $('#lock').onclick=()=>{if(!tag||done)return;done=true;const k=kind2(),w=k==='wait'||k==='notrade',B=S.bars,a=atr(B,S.n-1);
     const a1={kind,dir:S.dir,pos:S.pos,dec:k,tag,ms:Date.now()-t0,dirTrade:w?0:pos.dir,R:0,adjusted:false};
     let msg='';

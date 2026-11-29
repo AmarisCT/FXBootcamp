@@ -10,10 +10,14 @@ function drawTV(cv,st){
   const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
   g.fillStyle=TV.bg;g.fillRect(0,0,w,h);
+  let ni=st.n-1,maxOff=0,rv=st.reveal;
+  if(st.win){const v0=st.reveal?st.bars.length:st.n,off=Math.max(0,Math.min(st.off||0,v0-st.win)),end=v0-off,start=Math.max(0,end-st.win);maxOff=Math.max(0,v0-st.win);rv=st.reveal;ni=st.n-1-start;
+    st=Object.assign({},st,{bars:st.bars.slice(start,end),e20:st.e20.slice(start,end),e50:st.e50.slice(start,end),reveal:false,n:end-start,slots:st.win+(rv||off?5:22)})}
+  const showPos=!!st.pos&&ni>=0&&ni<=st.bars.length-1;
   const vis=st.reveal?st.bars.length:st.n,B=st.bars.slice(0,vis),padR=62,padT=14,padB=22,slots=st.slots;
   let lo=Math.min(...B.map(b=>b.l)),hi=Math.max(...B.map(b=>b.h));
-  if(!st.reveal){const s=hi-lo;lo-=s*.28;hi+=s*.28}
-  if(st.pos){lo=Math.min(lo,st.pos.sl,st.pos.tp);hi=Math.max(hi,st.pos.sl,st.pos.tp)}
+  if(!rv){const s=hi-lo;lo-=s*.28;hi+=s*.28}
+  if(showPos){lo=Math.min(lo,st.pos.sl,st.pos.tp);hi=Math.max(hi,st.pos.sl,st.pos.tp)}
   const sp=hi-lo;lo-=sp*.05;hi+=sp*.05;
   const Y=p=>padT+(hi-p)/(hi-lo)*(h-padT-padB),cw=(w-padR-6)/slots,X=i=>6+(i+.5)*cw;
   g.font='11px IBM Plex Mono, monospace';
@@ -23,11 +27,11 @@ function drawTV(cv,st){
   [[st.e20,TV.e20],[st.e50,TV.e50]].forEach(m=>{g.strokeStyle=m[1];g.lineWidth=1.5;g.beginPath();for(let i=0;i<vis;i++){const x=X(i),y=Y(m[0][i]);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
   g.lineWidth=1;
   B.forEach((b,i)=>{const x=X(i),col=b.c>=b.o?TV.up:TV.dn;g.strokeStyle=col;g.fillStyle=col;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));g.fillRect(x-cw*.36,y1,cw*.72,Math.max(1,y2-y1))});
-  if(st.reveal){g.strokeStyle='#5d606b';g.setLineDash([3,4]);const x=X(st.n-1)+cw/2;g.beginPath();g.moveTo(x,0);g.lineTo(x,h-padB);g.stroke();g.setLineDash([]);g.fillStyle=TV.txt;g.fillText('decision point',x+4,padT+8)}
+  if(rv&&ni>=0){g.strokeStyle='#5d606b';g.setLineDash([3,4]);const x=X(ni)+cw/2;g.beginPath();g.moveTo(x,0);g.lineTo(x,h-padB);g.stroke();g.setLineDash([]);g.fillStyle=TV.txt;g.fillText('decision point',x+4,padT+8)}
   const last=B[B.length-1],lc=last.c>=last.o?TV.up:TV.dn,ly=Y(last.c);
   g.setLineDash([2,3]);g.strokeStyle=lc;g.beginPath();g.moveTo(0,ly);g.lineTo(w-padR,ly);g.stroke();g.setLineDash([]);g.fillStyle=lc;g.fillRect(w-padR,ly-9,padR,18);g.fillStyle='#fff';g.fillText(last.c.toFixed(5),w-padR+4,ly+4);
-  const geo={Y,X,lo,hi,cw,padR,w,h,padT,padB};
-  if(st.pos){const P=st.pos,x0=X(st.n-1),x1=Math.min(w-padR-4,x0+cw*16),yE=Y(P.entry),yS=Y(P.sl),yT=Y(P.tp);
+  const geo={Y,X,lo,hi,cw,padR,w,h,padT,padB,maxOff};
+  if(showPos){const P=st.pos,x0=X(ni),x1=Math.min(w-padR-4,x0+cw*16),yE=Y(P.entry),yS=Y(P.sl),yT=Y(P.tp);
     g.fillStyle='rgba(38,166,154,.22)';g.fillRect(x0,Math.min(yE,yT),x1-x0,Math.abs(yT-yE));g.fillStyle='rgba(239,83,80,.22)';g.fillRect(x0,Math.min(yE,yS),x1-x0,Math.abs(yS-yE));
     const line=(y,c,dash)=>{g.strokeStyle=c;g.lineWidth=1.5;g.setLineDash(dash?[4,3]:[]);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.setLineDash([])};
     line(yT,TV.up);line(yS,TV.dn);line(yE,'#b2b5be',true);
@@ -40,10 +44,20 @@ function drawTV(cv,st){
     geo.yS=yS;geo.yT=yT;geo.x1=x1;geo.x0=x0}
   return geo}
 
+/* ---- sideways panning, like TradingView: drag the chart, use the wheel with Shift, or the buttons ---- */
+function tvPan(cv,o){let sx=null,so=0;
+  cv.addEventListener('pointerdown',e=>{if(o.skip&&o.skip(e))return;sx=e.clientX;so=o.get();try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',e=>{if(sx===null)return;const g=o.geo();if(!g)return;o.set(Math.max(0,Math.min(g.maxOff,so+Math.round((e.clientX-sx)/g.cw))))});
+  const end=()=>{sx=null;cv.style.cursor=''};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{const g=o.geo();if(!g||!g.maxOff)return;const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!dx)return;e.preventDefault();o.set(Math.max(0,Math.min(g.maxOff,o.get()+Math.round(dx/20))))},{passive:false})}
+const panBar=()=>`<div class="panbar"><button class="btn sm" data-pan="12" aria-label="Look back">◀ Earlier</button><button class="btn sm" data-pan="-12" aria-label="Look forward">Later ▶</button><button class="btn sm" data-pan="latest">Latest</button><span>Drag the chart sideways to look back</span></div>`;
+function panWire(root,o){root.querySelectorAll('[data-pan]').forEach(b=>b.onclick=()=>{const g=o.geo(),mx=g?g.maxOff:0,v=b.dataset.pan==='latest'?0:o.get()+parseInt(b.dataset.pan);o.set(Math.max(0,Math.min(mx,v)))})}
+
 /* ---- scenario generator ---- */
 function tpcScenario(kind){
   const r=rng(Math.floor(Math.random()*1e9)),sig=.00048;let p=1.2700;const bars=[];
   const ph=(d,n,m=1)=>{for(let k=0;k<n;k++){const o=p,c=o+d+gauss(r)*sig*m;bars.push({o,c,h:Math.max(o,c)+Math.abs(gauss(r))*sig*.4,l:Math.min(o,c)-Math.abs(gauss(r))*sig*.4});p=c}};
+  for(let k=0;k<3;k++)ph((r()<.5?1:-1)*.00012,26,1.2);
   const dirSign=kind==='sell'?-1:1;let info='';
   if(kind==='buy'||kind==='sell'){ph(dirSign*.00025,20);ph(dirSign*.00045,30);ph(-dirSign*.0004,9);ph(dirSign*.0006,3,.5);
     info=kind==='buy'?'Higher highs and higher lows on the 1H, a shallow pullback toward the 20/50 EMA zone that held, then two strong bullish candles back in the trend direction.':'Lower highs and lower lows, a rally into the 20/50 EMA zone that failed, then strong bearish candles back in the trend direction.'}
@@ -57,7 +71,7 @@ function tpcScenario(kind){
 
 TOOLS.tpcpractice=function(el){
   const NOTCH=[['buy','BUY'],['wait','WAIT'],['notrade','NO TRADE'],['sell','SELL']];
-  let sc=store.get('tpcprac',{n:0,ok:0,r:[]}),S=null,sel=1,pos=null,locked=false,geo=null,drag=null,cv,seq=0;
+  let sc=store.get('tpcprac',{n:0,ok:0,r:[]}),S=null,sel=1,pos=null,locked=false,geo=null,drag=null,cv,seq=0,off=0;
   const kinds=['buy','sell','buy','sell','wait','notrade'];
   el.innerHTML=`<h4>Chart recognition trainer <span class="pill">tpc</span></h4>
   <p class="note" style="margin-top:0">Read the structure, then slide the scale on the right to <b>BUY</b>, <b>SELL</b>, <b>WAIT</b> or <b>NO TRADE</b>. For a buy or sell, drag the stop and target handles on the chart, then lock in. Future candles stay hidden until you commit. Synthetic data: not a market, not a signal.</p>
@@ -69,6 +83,7 @@ TOOLS.tpcpractice=function(el){
      ${NOTCH.map((n,i)=>`<span style="position:absolute;left:0;right:0;text-align:center;top:calc(22px + (100% - 44px) * ${i/3} - 6px);color:${i===0?TV.up:i===3?TV.dn:TV.txt}">${n[1]}</span>`).join('')}
      <div data-k="thumb" role="slider" aria-label="Decision scale" tabindex="0" style="position:absolute;left:8px;right:8px;height:26px;border-radius:4px;background:#2a2e39;border:2px solid ${TV.ink};cursor:grab;display:flex;align-items:center;justify-content:center;font-size:9px;color:${TV.ink};z-index:2">≡</div>
    </div></div>
+   <div style="padding:6px 12px;border-top:1px solid ${TV.axis}">${panBar()}</div>
    <div style="padding:10px 12px;border-top:1px solid ${TV.axis};display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn primary sm" data-k="lock">Lock in decision</button><button class="btn sm" data-k="next" hidden>Next scenario →</button><button class="btn ghost sm" data-k="reset" style="color:${TV.ink};border-color:${TV.txt}">Reset score</button><span data-k="hint" style="font-size:12px;color:${TV.txt}"></span></div></div>
   <div class="call" data-k="fb" hidden style="margin-top:12px"></div>`;
   const q=k=>el.querySelector(`[data-k="${k}"]`);cv=q('cv');
@@ -78,11 +93,11 @@ TOOLS.tpcpractice=function(el){
   const selKind=()=>NOTCH[sel][0];
   const mkPos=()=>{if(!S)return;const k=selKind();if(k!=='buy'&&k!=='sell'){pos=null;return}const entry=S.bars[S.n-1].c,a=atr(S.bars,S.n-1),d=k==='buy'?1:-1;
     pos={dir:d,entry,sl:entry-d*1.6*a,tp:entry+d*3.4*a}}
-  const paint=()=>{if(!S)return;geo=drawTV(cv,{bars:S.bars,n:S.n,slots:S.n+22,e20:S.e20,e50:S.e50,pos,reveal:locked})};
+  const paint=()=>{if(!S)return;geo=drawTV(cv,{bars:S.bars,n:S.n,win:80,off,e20:S.e20,e50:S.e50,pos,reveal:locked})};
   const hint=()=>{q('hint').textContent=locked?'':(pos?'Drag the green target and red stop handles on the chart.':'Slide the scale to choose. WAIT = structure is fine but no valid entry yet. NO TRADE = no directional structure.')};
   const stats=()=>{const R=sc.r,sum=R.reduce((a,b)=>a+b,0);q('sc').textContent=`${sc.ok}/${sc.n} correct decisions`+(R.length?` · practice trades ${sgn(sum,2)}R (${R.length})`:'')};
   const setSel=i=>{sel=i;place(i);mkPos();paint();hint()};
-  const newS=()=>{S=tpcScenario(kinds[Math.floor(Math.random()*kinds.length)]);locked=false;pos=null;q('fb').hidden=true;q('next').hidden=true;q('lock').hidden=false;setSel(1);stats()};
+  const newS=()=>{off=0;S=tpcScenario(kinds[Math.floor(Math.random()*kinds.length)]);locked=false;pos=null;q('fb').hidden=true;q('next').hidden=true;q('lock').hidden=false;setSel(1);stats()};
   thumb.addEventListener('pointerdown',e=>{if(locked)return;thumb.setPointerCapture(e.pointerId);thumb.dataset.d=1;thumb.style.transition='none';thumb.style.cursor='grabbing'});
   thumb.addEventListener('pointermove',e=>{if(!thumb.dataset.d)return;const r=rail.getBoundingClientRect();const y=Math.max(22,Math.min(r.height-22,e.clientY-r.top));thumb.style.top=(y-13)+'px';const i=Math.round((y-22)/(r.height-44)*3);if(i!==sel){sel=i;mkPos();paint();hint()}});
   const up=()=>{if(!thumb.dataset.d)return;delete thumb.dataset.d;thumb.style.cursor='grab';place(sel)};
@@ -94,6 +109,7 @@ TOOLS.tpcpractice=function(el){
       if(drag==='tp')pos.tp=pos.dir>0?Math.max(pos.entry+m,p):Math.min(pos.entry-m,p);else pos.sl=pos.dir>0?Math.min(pos.entry-m,p):Math.max(pos.entry+m,p);paint()}
     else cv.style.cursor=near(e)?'ns-resize':'default'});
   const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  tvPan(cv,{get:()=>off,set:v=>{off=v;paint()},geo:()=>geo,skip:near});panWire(el,{get:()=>off,set:v=>{off=v;paint()},geo:()=>geo});
   q('lock').addEventListener('click',()=>{if(!S||locked)return;const k=selKind(),ok=k===S.kind;locked=true;let msg=`<b class="lab">${ok?'Correct decision':'Different decision'}</b>`;
     const names={buy:'BUY',sell:'SELL',wait:'WAIT',notrade:'NO TRADE'};msg+=`Your choice: <b>${names[k]}</b>. Rule-based answer: <b>${names[S.kind]}</b>. ${S.info}`;
     let rres=null,pl={choice:k,answer:S.kind,ok};
