@@ -23,30 +23,30 @@ function wireCheck(box,q,key){
 }
 
 /* ---- header / nav ---- */
-const NAV=[['home','Home'],['discover','My Strategy'],['courses','Courses'],['strategies','Strategies'],['lab','Chart Lab'],['paper','Paper Trading'],['journal','Journal'],['tools','Tools'],['bench','Workbench'],['glossary','Glossary']];
-function drawNav(active){const items=store.get('profile',null)?NAV.slice(0,2).concat([['plan','My Plan']],NAV.slice(2)):NAV;$('#nav').innerHTML=items.map(n=>`<a href="#${n[0]}"${n[0]===active?' aria-current="page"':''}>${n[1]}</a>`).join('');
+const NAV=[['home','Home'],['courses','Courses'],['practice','Practice'],['journal','Journal'],['discover','My Strategy']];
+function drawNav(active){const items=store.get('profile',null)?NAV.concat([['plan','My Plan']]):NAV;$('#nav').innerHTML=items.map(n=>`<a href="#${n[0]}"${n[0]===active?' aria-current="page"':''}>${n[1]}</a>`).join('');
   const t=totals();$('#rankchip').textContent=`${rank()} · ${t.pct}%`}
 
 /* ---- HOME ---- */
 function courseCard(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]).length,p=Math.round(done/c.lessons.length*100);
   return `<a class="card course" href="#course-${c.id}" data-lv="${c.level}"><div class="row" style="justify-content:space-between"><span class="num">${String(c.id).padStart(2,'0')}</span><span class="pill lvl-${c.level}">${LV[c.level]}</span></div><h3>${esc(c.title)}</h3><p class="muted" style="margin:0">${esc(c.blurb)}</p><div class="bar" aria-label="${p}% complete"><i style="width:${p}%"></i></div><div class="meta"><span>${c.lessons.length} lessons</span><span>~${c.hours} h</span>${examPassed(c.id)?'<span class="pos">exam passed</span>':''}${c.flagship?'<span style="color:var(--accent)">flagship</span>':''}</div></a>`}
 function viewHome(){
-  const t=totals(),nx=nextLesson(),bench=store.get('bench',{strats:[]});
-  APP().innerHTML=`<section class="hero"><div><div class="eyebrow">Free forex education · new courses weekly</div><h1>From zero to a tested trading edge.</h1>
-  <p class="lede">A structured academy covering market structure, technical and macro analysis, risk, psychology, execution, options, quant methods and crisis case studies, with a workbench that takes your own strategy from idea to live pilot using real statistics.</p>
-  <div class="row"><a class="btn primary" href="#${nx?`lesson-${nx.c}-${nx.l}`:'courses'}">${t.dl?'Continue training':'Start course 1'} →</a><a class="btn" href="#strategy-tpc">My TPC strategy</a><a class="btn" href="#bench">Open the Workbench</a><a class="btn ghost" href="#lab">Chart Lab</a></div></div>
-  <div><canvas id="hero" aria-label="Animated synthetic candlestick chart"></canvas><div class="tape"><span>SYNTHETIC DATA · EUR/USD-style · regime-switching random walk</span><span>No real market. No edge.</span></div></div></section>
-  <section class="grid g3" style="margin-bottom:28px"><div class="card"><div class="eyebrow">Rank</div><div class="stat"><b>${rank()}</b><span>${t.pct}% of the curriculum</span></div><div class="bar" style="margin-top:10px"><i style="width:${t.pct}%"></i></div></div>
-  <div class="card"><div class="eyebrow">Lessons · exams</div><div class="stat"><b>${t.dl}/${t.tl} · ${t.de}/${t.te}</b><span>completed · passed</span></div></div>
-  <div class="card"><div class="eyebrow">Your work</div><div class="stat"><b>${bench.strats.length} strateg${bench.strats.length===1?'y':'ies'}</b><span>in the workbench</span></div></div></section>
-  ${discCard()}
-  ${ptCard()}
-  <section class="card" style="margin-bottom:28px;background:var(--ink);color:var(--paper)"><div class="eyebrow" style="color:var(--paper);opacity:.7">The honest part</div><h2 style="margin-bottom:8px">Most retail traders lose. Here is why this academy is built the way it is.</h2><p style="max-width:70ch;margin:0">Edge is small, costs are certain, leverage amplifies errors, and emotions sabotage rules. So the curriculum puts <strong>risk and statistics before strategies</strong>, uses a workbench that grades your results with confidence intervals instead of vibes, and gates each stage (backtest, robustness, forward test, small live pilot) behind evidence. No course can promise profit; this one is designed to show you quickly whether you have one.</p></section>
-  <section><div class="row" style="justify-content:space-between"><h2>Course catalog</h2></div><div class="filters" role="group" aria-label="Filter by level">${['All','F','C','A','P'].map((k,i)=>`<button class="chip" data-f="${k}" aria-pressed="${i===0}">${k==='All'?'All levels':LV[k]}</button>`).join('')}</div><div class="grid g3" id="catalog">${COURSES.map(courseCard).join('')}</div></section>`;
-  $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#catalog .course').forEach(c=>c.style.display=(b.dataset.f==='All'||c.dataset.lv===b.dataset.f)?'':'none')}));
-  const cv=$('#hero'),all=genSeries(900,Math.floor(Math.random()*1e6),1.085,.0006);let end=140;
-  const paint=()=>drawCandles(cv,all.slice(end-72,end),{axis:false,slots:72});paint();onRedraw(paint);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timers.push(setInterval(()=>{end=end>=all.length-1?140:end+1;paint()},650));
+  const t=totals(),nx=nextLesson();
+  APP().innerHTML=`<section class="simple-hero"><div class="eyebrow">Free forex education</div><h1>Learn forex trading, step by step.</h1>
+  <p class="lede">Start from zero. Learn the basics, practise on simulated charts, and build a strategy you can test.</p>
+  <div class="row"><a class="btn primary big" href="#${nx?`lesson-${nx.c}-${nx.l}`:'courses'}">${t.dl?'Continue learning':'Start learning'} →</a><a class="btn ghost big" href="#discover">Not sure? Find your strategy</a></div></section>
+  <section class="grid g3 steps"><a class="card step" href="#courses"><span class="stepn">1</span><h3>Learn</h3><p>Short lessons with quick checks. New courses every week.</p><span class="go">Open courses →</span></a>
+  <a class="card step" href="#practice"><span class="stepn">2</span><h3>Practise</h3><p>Trade on a simulated market with stops and targets. No real money.</p><span class="go">Start practising →</span></a>
+  <a class="card step" href="#journal"><span class="stepn">3</span><h3>Review</h3><p>Your journal analyses every trade and shows what to fix next.</p><span class="go">Open journal →</span></a></section>
+  ${t.dl?`<p class="muted" style="margin:22px 0 0">Your progress: ${rank()} · ${t.dl} of ${t.tl} lessons done</p><div class="bar" style="margin-top:8px;max-width:420px"><i style="width:${t.pct}%"></i></div>`:''}
+  <p class="muted small" style="margin-top:34px;max-width:62ch">Education only, not financial advice. Most retail traders lose money, so this site teaches risk control first.</p>`;
+}
+function viewPractice(){
+  const G=[['Trade on a simulated market',[['paper','Paper trading','Place trades with stops and targets. $10,000 of pretend money.','Open paper trading'],['lab','Chart Lab','Practise reading charts and making decisions.','Open Chart Lab'],['strategy-tpc','Chart trainer','Slide to buy, wait or sell on practice charts.','Open the trainer']]],
+   ['Build your own strategy',[['bench','Workbench','Write your rules and test them with real statistics.','Open Workbench'],['strategies','Strategies','Ready-made strategy pages, starting with TPC.','See strategies']]],
+   ['Reference',[['tools','Tools','Calculators for position size, pips and risk.','Open tools'],['glossary','Glossary','Plain-English definitions of trading terms.','Open glossary']]]];
+  APP().innerHTML=`<div class="crumbs">PRACTICE</div><h1>Practice</h1><p class="lede muted" style="max-width:56ch">Pick one. Everything here uses simulated data, so you can make mistakes for free.</p>`+
+  G.map(g=>`<h2 style="margin-top:30px">${g[0]}</h2><div class="grid g3">${g[1].map(x=>`<a class="card step" href="#${x[0]}"><h3>${x[1]}</h3><p>${x[2]}</p><span class="go">${x[3]} →</span></a>`).join('')}</div>`).join('');
 }
 
 /* ---- COURSES list ---- */
@@ -233,7 +233,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',strategies:'strategies',strategy:'strategies',lab:'lab',paper:'paper',journal:'journal',tools:'tools',bench:'bench',glossary:'glossary'}[name]||'home';
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   switch(name){
     case 'courses':viewCourses();break;
@@ -245,6 +245,7 @@ function route(){
     case 'strategies':viewStrategies();break;
     case 'strategy':viewStrategy(p[1]);break;
     case 'lab':viewLab();break;
+    case 'practice':viewPractice();break;
     case 'paper':viewPaper();break;
     case 'journal':viewJournal();break;
     case 'tools':viewTools();break;

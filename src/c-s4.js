@@ -55,8 +55,8 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
   const sizeNow=()=>{const sym=$('#pt-sym').value,rp=parseFloat($('#pt-risk').value),sp=parseFloat($('#pt-stop').value),tp=parseFloat($('#pt-tp').value);
     const lots=Math.floor(A.bal*rp/100/(sp*10)*100)/100;return {sym,rp,sp,tp,lots}};
   APP().innerHTML=`<div class="crumbs">PAPER TRADING</div><h1>Paper trading</h1>
-  <p class="muted" style="max-width:72ch">Practice with $10,000 of pretend money on a simulated market with trends, ranges and spreads. Every trade you close is analysed automatically and written into your <a href="#journal">Trading Journal</a>.</p>
-  <div class="call Warning"><b class="lab">Simulated market</b>Prices are generated, not real, and only move while this page is open. Fills use a bid and ask spread but no slippage, so real results will be worse. This trains execution and discipline. It is not a prediction of real profit.</div>
+  <p class="muted" style="max-width:60ch">Trade $10,000 of pretend money. Every closed trade is analysed and saved in your <a href="#journal">journal</a>.</p>
+  <p class="note">Simulated prices, not real. The market only moves while this page is open, and real trading has costs this does not.</p>
   <div class="ptstats"><div class="card"><div class="stat"><b id="pt-bal">—</b><span>Balance</span></div></div><div class="card"><div class="stat"><b id="pt-eq">—</b><span>Equity</span></div></div><div class="card"><div class="stat"><b id="pt-fl">—</b><span>Open P&amp;L</span></div></div><div class="card"><div class="stat"><b id="pt-n">—</b><span>Closed trades</span></div></div></div>
   <div class="row" style="margin:14px 0"><label>Pair<select id="pt-sym">${Object.keys(PT_SYMS).map(s=>`<option${s===PT.sym?' selected':''}>${s}</option>`).join('')}</select></label>
    <div class="row" id="pt-speed" role="group" aria-label="Speed">${[[0,'Pause'],[1,'1×'],[4,'4×'],[16,'16×']].map(x=>`<button class="btn sm" data-s="${x[0]}" aria-pressed="${PT.speed===x[0]}">${x[1]}</button>`).join('')}</div>
@@ -64,11 +64,12 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
   <div class="tvwrap" style="background:${TV.bg};border:var(--bw) solid var(--edge);color:${TV.ink}">
    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid ${TV.axis};font:600 12px 'IBM Plex Mono',monospace"><span id="pt-title">SIMULATED</span><span id="pt-q"></span><span><i style="color:${TV.e20}">━</i> EMA 20 &nbsp;<i style="color:${TV.e50}">━</i> EMA 50</span></div>
    <canvas id="pt-cv" style="width:100%;height:380px;display:block;touch-action:none"></canvas></div>
-  <p class="note">Drag the green target or red stop line on the chart to move them. Moving a stop further away is logged in your journal as a rule break.</p>
+  <p class="note">Tip: drag the red stop or green target line on the chart to move it.</p>
   <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Order ticket</h3>
    <div class="form"><label>Risk % of balance<input id="pt-risk" value="1" inputmode="decimal"></label><label>Stop (pips)<input id="pt-stop" value="15" inputmode="decimal"></label><label>Target (pips)<input id="pt-tp" value="30" inputmode="decimal"></label>
-    <label>Setup<select id="pt-tag">${PT_TAGS.map(x=>`<option>${x}</option>`).join('')}</select></label><label>How do you feel?<select id="pt-emo">${PT_EMO.map(x=>`<option>${x}</option>`).join('')}</select></label></div>
-   <label style="display:block;margin-top:10px">Why this trade? (one line, helps the journal)<input id="pt-why" placeholder="e.g. pulled back to EMA 20 in an uptrend, rejection candle"></label>
+    </div>
+   <details style="margin-top:12px"><summary style="cursor:pointer">Add notes for your journal (optional)</summary><div class="form" style="margin-top:10px"><label>Setup<select id="pt-tag">${PT_TAGS.map(x=>`<option>${x}</option>`).join('')}</select></label><label>How do you feel?<select id="pt-emo">${PT_EMO.map(x=>`<option>${x}</option>`).join('')}</select></label></div>
+   <label style="display:block;margin-top:10px">Why this trade?<input id="pt-why" placeholder="e.g. pulled back to EMA 20 in an uptrend"></label></details>
    <p class="note" id="pt-calc" style="margin:10px 0"></p><div class="row"><button class="btn" id="pt-sell" style="background:var(--down);border-color:var(--down);color:#fff">SELL</button><button class="btn" id="pt-buy" style="background:var(--up);border-color:var(--up);color:#fff">BUY</button><span id="pt-msg" class="note" role="status"></span></div></div>
   <h3>Open positions</h3><div id="pt-pos"></div>
   <div id="pt-note"></div>
