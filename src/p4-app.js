@@ -241,6 +241,7 @@ function route(){
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
   const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
+  {const TT={home:'Home',courses:'Courses',course:'Course',lesson:'Lesson',exam:'Exam',practice:'Practice',paper:'Paper trading',journal:'Journal',discover:"What's your strategy?",plan:'My plan',rewards:'Coins',membership:'Membership',strategies:'Strategies',strategy:'Strategy',lab:'Lab',tools:'Tools',bench:'Workbench',glossary:'Glossary'};let t=TT[name]||'';if(name==='course'||name==='lesson'||name==='exam'){const c=courseById(+p[1]);if(c)t=c.title+(name==='lesson'?', lesson '+p[2]:name==='exam'?' exam':'')}document.title=(t&&name!=='home'?t+' | ':'')+'FX Boot Camp'}
   switch(name){
     case 'courses':viewCourses();break;
     case 'course':viewCourse(+p[1]);break;

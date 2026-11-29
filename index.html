@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FX Boot Camp</title>
+<title>FX Boot Camp: learn forex trading, free</title>
+<meta name="description" content="Free, interactive forex education: practice charts, paper trading, an automatic journal and new courses every week. Education only, not financial advice.">
+<link rel="canonical" href="https://amarisct.github.io/FXBootcamp/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FX Boot Camp">
+<meta property="og:title" content="FX Boot Camp: learn forex trading, free"><meta property="og:description" content="Free, interactive forex education: practice charts, paper trading, an automatic journal and new courses every week. Education only, not financial advice.">
+<meta property="og:url" content="https://amarisct.github.io/FXBootcamp/"><meta property="og:image" content="https://amarisct.github.io/FXBootcamp/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://amarisct.github.io/FXBootcamp/og.png">
+<meta name="theme-color" content="#14161d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"FX Boot Camp","url":"https://amarisct.github.io/FXBootcamp/","description":"Free interactive forex education. Not financial advice."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Nunito:wght@700;800&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
@@ -4963,6 +4971,7 @@ function route(){
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
   const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
+  {const TT={home:'Home',courses:'Courses',course:'Course',lesson:'Lesson',exam:'Exam',practice:'Practice',paper:'Paper trading',journal:'Journal',discover:"What's your strategy?",plan:'My plan',rewards:'Coins',membership:'Membership',strategies:'Strategies',strategy:'Strategy',lab:'Lab',tools:'Tools',bench:'Workbench',glossary:'Glossary'};let t=TT[name]||'';if(name==='course'||name==='lesson'||name==='exam'){const c=courseById(+p[1]);if(c)t=c.title+(name==='lesson'?', lesson '+p[2]:name==='exam'?' exam':'')}document.title=(t&&name!=='home'?t+' | ':'')+'FX Boot Camp'}
   switch(name){
     case 'courses':viewCourses();break;
     case 'course':viewCourse(+p[1]);break;
