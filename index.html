@@ -187,6 +187,18 @@ canvas.plot{width:100%;height:280px;border:1.5px solid var(--ink);background:var
 .btn.ghost{background:transparent}
 @media (max-width:760px){header.top .wrap{flex-wrap:wrap;row-gap:0;gap:8px}nav.main{order:3;flex:1 1 100%;padding-bottom:4px}.brand{margin-right:auto}}
 body{line-height:1.65}
+.clist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.crow{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.crow:last-child{border-bottom:0}.crow:hover{background:var(--panel2)}
+.crow .cn{font-family:var(--f-mono);min-width:1.6em;color:var(--accent);font-weight:600}
+.crow .ct{flex:1;display:flex;flex-direction:column}.crow .ct small{color:var(--muted)}
+.crow .cp{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.outline{background:var(--panel2);padding:10px 14px;border-radius:var(--r);margin:0 0 18px;font-size:.92rem;display:flex;flex-direction:column;gap:2px}
+.outline b{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.recap{margin-top:1.6em;border-left:5px solid var(--up)}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem}
+.prose{font-size:1.05rem}
+
 .simple-hero{padding:34px 0 30px;max-width:44rem}
 .simple-hero .lede{font-size:1.2rem;color:var(--muted);margin:.4em 0 1.4em}
 .btn.big{padding:12px 20px;font-size:1.05rem}
@@ -4680,40 +4692,45 @@ function viewPractice(){
 }
 
 /* ---- COURSES list ---- */
+function courseRow(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]).length,p=Math.round(done/c.lessons.length*100);
+  return `<a class="crow" href="#course-${c.id}"><span class="cn">${c.id}</span><span class="ct"><b>${esc(c.title)}</b><small>${c.lessons.length} lessons · about ${c.hours} h</small></span><span class="cp">${p===100?'✓ Done':p?p+'%':'Not started'}</span></a>`}
 function viewCourses(){
-  const groups=[['F','Start here'],['C','Build your toolkit'],['A','Go deeper'],['P','Institutional level']];
-  APP().innerHTML=`<div class="crumbs">COURSES</div><h1>Courses</h1><p class="lede muted" style="max-width:62ch">Take them in order, or jump to what you need. Each lesson ends with knowledge checks, and each course ends with an exam pooled from those checks (70% to pass).</p>`+
-  groups.map(g=>{const cs=COURSES.filter(c=>c.level===g[0]);return cs.length?`<h2 style="margin-top:28px">${g[1]}</h2><div class="grid g3">${cs.map(courseCard).join('')}</div>`:''}).join('');
+  const groups=[['F','1. Start here'],['C','2. Build your toolkit'],['A','3. Go deeper'],['P','4. Advanced']],nx=nextLesson();
+  APP().innerHTML=`<div class="crumbs">COURSES</div><h1>Courses</h1><p class="lede muted" style="max-width:56ch">Go in order, top to bottom. Each lesson takes about 15 minutes and ends with a quick check.</p>
+  ${nx?`<a class="card step" href="#lesson-${nx.c}-${nx.l}" style="border-left:6px solid var(--accent);margin:18px 0"><span class="stepn">NEXT UP</span><h3>${esc(courseById(nx.c).title)}</h3><p>Lesson ${nx.l}: ${esc(courseById(nx.c).lessons[nx.l-1].t)}</p><span class="go">${totals().dl?'Continue':'Start'} →</span></a>`:''}`+
+  groups.map(g=>{const cs=COURSES.filter(c=>c.level===g[0]);return cs.length?`<h2 style="margin-top:26px;font-size:1.3rem">${g[1]}</h2><div class="clist">${cs.map(courseRow).join('')}</div>`:''}).join('');
 }
 
 /* ---- single COURSE ---- */
 function viewCourse(id){
   const c=courseById(id);if(!c)return viewCourses();
   const nx=c.lessons.findIndex((_,i)=>!prog.l[lkey(c.id,i+1)]);
-  const tl=toolsIn(c);
   APP().innerHTML=`<div class="crumbs"><a href="#courses">COURSES</a> / ${String(c.id).padStart(2,'0')}</div>
-  <div class="row"><span class="pill lvl-${c.level}">${LV[c.level]}</span><span class="pill">~${c.hours} hours</span>${c.flagship?'<span class="pill" style="color:var(--accent)">flagship</span>':''}</div>
-  <h1 style="margin-top:10px">${esc(c.title)}</h1><p class="lede" style="max-width:66ch">${esc(c.blurb)}</p>
-  <div class="grid g2"><div class="card"><h4>What you will be able to do</h4><ul style="padding-left:1.2em;margin:0">${c.outcomes.map(o=>`<li>${inline(o)}</li>`).join('')}</ul>${tl.length?`<p class="note" style="margin-top:10px">Interactive tools in this course: ${tl.join(', ')}</p>`:''}</div>
-  <div class="card"><h4>Lessons</h4><ol style="list-style:none;margin:0;padding:0">${c.lessons.map((l,i)=>`<li><a href="#lesson-${c.id}-${i+1}" style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)"><span class="mono pos" style="min-width:1.2em">${prog.l[lkey(c.id,i+1)]?'✓':''}</span><span style="flex:1">${i+1}. ${esc(l.t)}</span><span class="mono muted">${l.m} min</span></a></li>`).join('')}</ol>
-  <div class="row" style="margin-top:14px"><a class="btn primary" href="#lesson-${c.id}-${nx<0?1:nx+1}">${nx<0?'Review course':nx===0?'Start course':'Continue'} →</a><a class="btn" href="#exam-${c.id}">Course exam${examPassed(c.id)?' ✓':''}</a></div></div></div>`;
+  <h1 style="margin-top:6px">${esc(c.title)}</h1><p class="lede muted" style="max-width:62ch">${esc(c.blurb)}</p>
+  <div class="row" style="margin:6px 0 22px"><a class="btn primary big" href="#lesson-${c.id}-${nx<0?1:nx+1}">${nx<0?'Review course':nx===0?'Start course':'Continue'} →</a><span class="muted">${c.lessons.length} lessons · about ${c.hours} hours</span></div>
+  <h2 style="font-size:1.3rem">Lessons</h2><div class="clist">${c.lessons.map((l,i)=>`<a class="crow" href="#lesson-${c.id}-${i+1}"><span class="cn">${prog.l[lkey(c.id,i+1)]?'✓':i+1}</span><span class="ct"><b>${esc(l.t)}</b><small>${l.m} min</small></span></a>`).join('')}</div>
+  <div class="row" style="margin:16px 0 26px"><a class="btn" href="#exam-${c.id}">Course exam${examPassed(c.id)?' ✓':''}</a><small class="muted">Take it after the lessons. 70% to pass.</small></div>
+  <details class="card flat"><summary style="cursor:pointer;font-weight:600">What you will be able to do</summary><ul style="padding-left:1.2em;margin:10px 0 0">${c.outcomes.map(o=>`<li>${inline(o)}</li>`).join('')}</ul></details>`;
 }
 
 /* ---- LESSON ---- */
+function outline(b){const H=(b.match(/^## .+$/gm)||[]).map(x=>x.slice(3).trim());return H.length>1?`<div class="outline"><b>In this lesson</b><span>${H.map(esc).join(' · ')}</span></div>`:''}
+function recap(b){const K=(b.match(/^> (?:Key idea|Rule):.+$/gm)||[]).map(x=>x.replace(/^> (?:Key idea|Rule):\s*/,''));return K.length?`<div class="card flat recap"><h3 style="margin-top:0">Remember</h3><ul style="margin:0;padding-left:1.2em">${K.map(k=>`<li>${inline(k)}</li>`).join('')}</ul></div>`:''}
 function viewLesson(cid,li){
   const c=courseById(cid);if(!c||!c.lessons[li-1])return viewCourses();const L=c.lessons[li-1],key=lkey(cid,li),done=!!prog.l[key];
   APP().innerHTML=`<div class="crumbs"><a href="#courses">COURSES</a> / <a href="#course-${c.id}">${esc(c.title.toUpperCase())}</a> / LESSON ${li}</div>
   <div class="lesson"><aside class="side card flat"><div class="eyebrow">${esc(c.title)}</div><ol>${c.lessons.map((l,i)=>`<li><a href="#lesson-${c.id}-${i+1}"${i+1===li?' aria-current="page"':''}><span class="tick">${prog.l[lkey(c.id,i+1)]?'✓':''}</span><span>${i+1}. ${esc(l.t)}</span></a></li>`).join('')}</ol></aside>
-  <article class="body"><div class="eyebrow">Lesson ${li} of ${c.lessons.length} · ${L.m} min</div><h2>${esc(L.t)}</h2><div class="prose">${md(L.body)}</div>
+  <article class="body"><div class="eyebrow">Lesson ${li} of ${c.lessons.length} · ${L.m} min</div><div class="bar" style="margin:6px 0 14px;height:6px"><i style="width:${Math.round(li/c.lessons.length*100)}%"></i></div><h2>${esc(L.t)}</h2>
+  ${outline(L.body)}<div class="prose">${md(L.body)}</div>${recap(L.body)}
   ${L.qs&&L.qs.length?`<h3 style="margin-top:2em">Knowledge check</h3><div id="checks">${L.qs.map((q,i)=>qHTML(q,i)).join('')}</div>`:''}
-  <div class="row" style="margin-top:22px;justify-content:space-between;border-top:var(--bw) solid var(--edge);padding-top:16px">
-   ${li>1?`<a class="btn" href="#lesson-${c.id}-${li-1}">← Previous</a>`:`<a class="btn" href="#course-${c.id}">← Course</a>`}
-   <button class="btn ${done?'':'primary'}" id="mark">${done?'✓ Completed':'Mark complete'}</button>
-   ${li<c.lessons.length?`<a class="btn" href="#lesson-${c.id}-${li+1}">Next →</a>`:`<a class="btn primary" href="#exam-${c.id}">Take course exam →</a>`}</div></article></div>`;
+  <div class="row" style="margin-top:26px;justify-content:space-between;border-top:var(--bw) solid var(--edge);padding-top:16px">
+   ${li>1?`<a class="btn" href="#lesson-${c.id}-${li-1}">← Back</a>`:`<a class="btn" href="#course-${c.id}">← Course</a>`}
+   <button class="btn primary big" id="mark">${li<c.lessons.length?(done?'Next lesson →':'Done, next lesson →'):(done?'Take the course exam →':'Done, take the exam →')}</button></div>
+   ${done?'<p style="text-align:right;margin:8px 0 0"><button class="linkbtn" id="undo">Mark as not done</button></p>':''}</article></div>`;
   mountWidgets($('article.body'));
   $$('#checks .q').forEach((b,i)=>wireCheck(b,L.qs[i],key+'-'+i));
-  $('#mark').addEventListener('click',e=>{prog.l[key]=!prog.l[key];saveProg();e.target.textContent=prog.l[key]?'✓ Completed':'Mark complete';e.target.classList.toggle('primary',!prog.l[key]);drawNav('courses');
-    if(prog.l[key]&&li<c.lessons.length)setTimeout(()=>{location.hash='lesson-'+c.id+'-'+(li+1)},350)});
+  $('#mark').addEventListener('click',()=>{prog.l[key]=true;saveProg();drawNav('courses');location.hash=li<c.lessons.length?'lesson-'+c.id+'-'+(li+1):'exam-'+c.id});
+  const u=$('#undo');if(u)u.addEventListener('click',()=>{prog.l[key]=false;saveProg();viewLesson(cid,li)});
 }
 
 /* ---- EXAM ---- */
