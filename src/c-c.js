@@ -31,7 +31,7 @@ The rule is a benchmark, not a prediction. The useful question is: **given incom
 ## How markets price expectations
 Overnight index swaps (OIS), fed funds futures and SOFR futures imply the expected path of policy rates. FX responds to **changes in these implied paths**, especially the front end (2-year yields). A central bank can hike and the currency can fall if the hike was less than priced.
 
-> Key idea: "Buy the rumour, sell the news" exists because FX trades the **difference between actual and expected**. You need to know what is already in the price.
+> Key idea: "Buy the rumor, sell the news" exists because FX trades the **difference between actual and expected**. You need to know what is already in the price.
 
 > Try it: Before each central bank meeting, write down (1) the market-implied probability of each outcome, (2) what the statement must say to be hawkish or dovish versus pricing, (3) your scenario and size. Compare afterwards.
 `,qs:[{q:'A central bank hikes by 25bp, but markets expected 50bp. The currency most likely:',o:['Rises because rates rose','Falls because the move was dovish relative to expectations','Is unchanged','Rises because of inflation'],a:1,e:'FX reacts to the surprise versus pricing. A smaller-than-expected hike is dovish relative to expectations.'},{q:'The Taylor rule is best viewed as:',o:['A forecast of the exchange rate','A benchmark for where policy rates might be given inflation and output','A legal requirement','A measure of volatility'],a:1,e:'It is a rule-of-thumb benchmark, not a prediction or a law.'}]},
@@ -67,19 +67,19 @@ Stephen Jen's "dollar smile": USD tends to strengthen in two regimes, a global r
 
 {t:'Economic data and the surprise framework',m:18,body:`
 ## Level vs surprise
-Markets price consensus forecasts before release. The **surprise** is actual minus consensus, often standardised by historical forecast error. FX moves on surprises, and on how those change expected policy.
+Markets price consensus forecasts before release. The **surprise** is actual minus consensus, often standardized by historical forecast error. FX moves on surprises, and on how those change expected policy.
 
 ## The core releases
 | Release | Frequency | Why it matters |
 |---|---|---|
-| Non-farm payrolls (US) | Monthly, first Friday | Labour strength, wage growth, Fed path |
+| Non-farm payrolls (US) | Monthly, first Friday | Labor strength, wage growth, Fed path |
 | CPI / core CPI, PCE | Monthly | Inflation vs target: the central driver of rate expectations |
 | Central bank decisions | 6 to 12 per year | The direct policy signal |
 | PMIs (manufacturing, services) | Monthly (flash mid-month) | Early read on growth |
 | Retail sales | Monthly | Consumer demand |
 | GDP | Quarterly | Broad growth, usually lagging |
 | Trade balance, current account | Monthly/quarterly | External flows, terms of trade |
-| Jobless claims | Weekly (US) | High-frequency labour |
+| Jobless claims | Weekly (US) | High-frequency labor |
 
 ## Which data matters now depends on the regime
 When inflation is the central bank's focus, CPI and wage data dominate. When growth fears dominate, payrolls and PMIs matter more. One way to find out: after each release, see which asset (2-year yield, equities, USD) moved most. The market is telling you what it cares about.
@@ -102,10 +102,10 @@ Every cross-border transaction is recorded. In simplified form: **current accoun
 
 - **Terms of trade** (export prices ÷ import prices) matter for commodity exporters such as AUD, NZD, CAD, NOK.
 - **Portfolio and FDI flows** can overwhelm trade flows in the short run. Equity inflows into the US, for example, often support USD.
-- **Reserve status**: the USD makes up just under 60% of allocated global reserves (IMF COFER), EUR about 20%, with JPY, GBP and others the remainder. That demand for dollar assets lowers US funding cost and creates safe-haven behaviour.
+- **Reserve status**: the USD makes up just under 60% of allocated global reserves (IMF COFER), EUR about 20%, with JPY, GBP and others the remainder. That demand for dollar assets lowers US funding cost and creates safe-haven behavior.
 
 ## Valuation: slow, noisy and still useful
-**Purchasing power parity (PPP)** says exchange rates should equalise price levels. It fails in the short run but works over long horizons: Rogoff (1996) estimated deviations from PPP have a half-life of **3 to 5 years**. *The Economist*'s Big Mac Index illustrates the idea with a single good. **Real effective exchange rates (REER)** compare a currency with a trade-weighted basket, adjusted for inflation.
+**Purchasing power parity (PPP)** says exchange rates should equalize price levels. It fails in the short run but works over long horizons: Rogoff (1996) estimated deviations from PPP have a half-life of **3 to 5 years**. *The Economist*'s Big Mac Index illustrates the idea with a single good. **Real effective exchange rates (REER)** compare a currency with a trade-weighted basket, adjusted for inflation.
 
 Meese and Rogoff (1983) found that fundamentals-based models could not beat a random walk at 1-to-12-month horizons. Consequence: valuation tells you **where the pull is in years**, not what happens next month. Use it as a *bias* for position direction in swing and position trading, never as a timing tool.
 
@@ -177,7 +177,7 @@ Specify mutually exclusive scenarios with probabilities and expected market reac
 An honest tree shows when a trade has thin edge before you take it, and prevents you from taking a trade whose upside is already in the price.
 
 ## Combine macro and technical
-Macro tells you *what* to expect and *which side* to prefer. Technicals tell you *where* to enter and *where* you are wrong. A macro view without a price-based stop is an opinion, not a trade. Equally, price must **confirm**: if a macro thesis is right but price refuses to move in your favour, respect the stop.
+Macro tells you *what* to expect and *which side* to prefer. Technicals tell you *where* to enter and *where* you are wrong. A macro view without a price-based stop is an opinion, not a trade. Equally, price must **confirm**: if a macro thesis is right but price refuses to move in your favor, respect the stop.
 
 ## Sunday preparation template
 - Week's tier-1 events with times (convert to your timezone), consensus, my plan for each
@@ -218,7 +218,7 @@ Spot FX has no consolidated order book. Retail platforms may show a "depth of ma
 Interbank EUR/USD may quote at 0.1 to 0.3 pips for size. Retail spreads of 0.6 to 1.5 pips reflect markup, smaller clip size, credit and operational costs. On raw accounts you pay a commission instead.
 
 > Key idea: Execution is part of your strategy. The best idea with poor execution can be a loser; a modest idea with excellent execution may not be.
-`,qs:[{q:'Why do market makers skew their quotes?',o:['To confuse clients','To manage inventory risk','Regulation','Clock speed'],a:1,e:'Skewing quotes attracts offsetting flow and keeps inventory within limits.'},{q:'Spot FX lacks a consolidated order book because:',o:['It is regulated','It is OTC and decentralised','It trades only at night','Brokers hide it'],a:1,e:'OTC trading means liquidity is fragmented across venues and counterparties.'}]},
+`,qs:[{q:'Why do market makers skew their quotes?',o:['To confuse clients','To manage inventory risk','Regulation','Clock speed'],a:1,e:'Skewing quotes attracts offsetting flow and keeps inventory within limits.'},{q:'Spot FX lacks a consolidated order book because:',o:['It is regulated','It is OTC and decentralized','It trades only at night','Brokers hide it'],a:1,e:'OTC trading means liquidity is fragmented across venues and counterparties.'}]},
 
 {t:'Order types and execution mechanics',m:16,body:`
 ## The toolkit
@@ -250,7 +250,7 @@ Practical responses:
 - Know whether your platform fills **at market** or **requotes**.
 - Trade liquid hours. Avoid market orders during the rollover or immediately after news.
 - Keep a log of intended vs actual fill price for each trade (slippage in pips). The [[Workbench|#bench]] R-values should reflect the real fill.
-`,qs:[{q:'A stop-loss order, once triggered, is typically:',o:['A guaranteed price','A market order','A limit order','Cancelled'],a:1,e:'Standard stop orders convert to market orders, so fills can slip, especially during gaps.'},{q:'Which order would you use to buy a pullback to support?',o:['Buy stop above price','Buy limit at support','Market order now','Trailing stop'],a:1,e:'A buy limit at your price rests below the market and fills if price reaches support.'}]},
+`,qs:[{q:'A stop-loss order, once triggered, is typically:',o:['A guaranteed price','A market order','A limit order','Canceled'],a:1,e:'Standard stop orders convert to market orders, so fills can slip, especially during gaps.'},{q:'Which order would you use to buy a pullback to support?',o:['Buy stop above price','Buy limit at support','Market order now','Trailing stop'],a:1,e:'A buy limit at your price rests below the market and fills if price reaches support.'}]},
 
 {t:'Spreads, depth, timing and benchmark flows',m:16,body:`
 ## What drives the spread
@@ -319,7 +319,7 @@ Institutions compute **implementation shortfall**: the gap between the price whe
 | **Outright forward** | Exchange at a fixed rate on a future date | Corporates, funds hedging |
 | **FX swap** | Spot (or near) leg plus an opposite forward leg | Banks rolling positions, funding |
 | **NDF** (non-deliverable forward) | Cash-settled forward on a restricted currency (e.g. INR, KRW, BRL) | Offshore investors |
-| **FX futures** (CME 6E, 6J, 6B...) | Exchange-traded standardised contracts with central clearing and published volume | Funds, retail futures traders |
+| **FX futures** (CME 6E, 6J, 6B...) | Exchange-traded standardized contracts with central clearing and published volume | Funds, retail futures traders |
 | **Options** | Right but not obligation to exchange at strike | Hedgers, volatility traders |
 | **CFDs / spread bets** | Broker contracts that track price | Retail (CFDs restricted in the US) |
 
@@ -332,7 +332,7 @@ At 5 pm New York, your open spot position's value date is rolled forward via a *
 {{tool:fwd}}
 
 ## Futures vs spot
-FX futures give **centralised volume and open interest** data, standard contract sizes and clearing-house protection, but have expiry dates and margin rules. Many technical traders use futures volume as a guide to spot activity, which is why you see tools plotting 6E volume.
+FX futures give **centralized volume and open interest** data, standard contract sizes and clearing-house protection, but have expiry dates and margin rules. Many technical traders use futures volume as a guide to spot activity, which is why you see tools plotting 6E volume.
 
 ## US retail forex
 In the US, retail off-exchange forex is regulated by the CFTC and the NFA (with maximum leverage and FIFO/no-hedging rules at many brokers). Check which products your account allows.

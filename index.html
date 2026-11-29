@@ -498,7 +498,7 @@ validator(el,opt={}){const K=kit(el);
 
 gap(el){const K=kit(el);
   el.innerHTML=`<h4>Gap and slippage risk <span class="pill">tool</span></h4><div class="form">${K.F('r','Planned risk %',1)}${K.F('s','Stop distance (pips)',30)}${K.F('g','Price gaps beyond stop by (pips)',60)}${K.F('acct','Account (USD)',10000)}</div>
-  <div class="out">${K.O('R','Realised loss in R')}${K.O('loss','Realised loss, % equity')}${K.O('usd','Realised loss, USD')}</div><p class="note">A stop-loss is a request, not a guarantee. Over weekends, central-bank surprises or thin liquidity, fills can land far past your level. The 2015 SNB shock is the textbook case: stops were filled many hundreds of pips away, and some retail accounts went negative. Size so that a 3R to 5R gap is survivable.</p>`;
+  <div class="out">${K.O('R','Realized loss in R')}${K.O('loss','Realized loss, % equity')}${K.O('usd','Realized loss, USD')}</div><p class="note">A stop-loss is a request, not a guarantee. Over weekends, central-bank surprises or thin liquidity, fills can land far past your level. The 2015 SNB shock is the textbook case: stops were filled many hundreds of pips away, and some retail accounts went negative. Size so that a 3R to 5R gap is survivable.</p>`;
   K.bind(()=>{const r=K.v('r'),s=K.v('s'),g=K.v('g'),a=K.v('acct');if(!(r>0&&s>0&&g>=0))return;const R=(s+g)/s;K.set('R','−'+fmt(R,2)+' R','neg');K.set('loss','−'+fmt(r*R,2)+'%','neg');K.set('usd','−$'+fmt(a*r*R/100),'neg')})},
 
 levels(el){const K=kit(el);
@@ -525,7 +525,7 @@ function renderStats(el,a){
   if(!a){el.innerHTML='<p class="note">Enter at least 2 results to see statistics.</p>';return}
   const o=(l,v,c)=>`<div><small>${l}</small><b class="${c||''}">${v}</b></div>`;
   const G=(ok,t)=>`<div class="gate ${ok?'ok':'no'}"><i>${ok?'PASS':'FAIL'}</i><span>${t}</span></div>`;
-  el.innerHTML=`<div class="out">${o('Trades',a.n)}${o('Expectancy',sgn(a.mean,3)+' R',a.mean>0?'pos':'neg')}${o('95% CI',sgn(a.lo,2)+' to '+sgn(a.hi,2))}${o('t-statistic',fmt(a.t,2))}${o('Win rate',fmt(a.win*100,1)+'%')}${o('Avg win / loss',fmt(a.avgW,2)+' / '+fmt(a.avgL,2))}${o('Profit factor',Number.isFinite(a.pf)?fmt(a.pf,2):'∞')}${o('Total',sgn(a.total,1)+' R',a.total>0?'pos':'neg')}${o('Max drawdown',fmt(a.mdd,1)+' R')}${o('Longest loss streak',a.ms)}${o('Bootstrap P(mean>0)',fmt(a.pBoot*100,1)+'%')}${o('Bootstrap DD median / 95th',fmt(a.ddMed,1)+' / '+fmt(a.dd95,1)+' R')}${o('Excl. top 5% of trades',sgn(a.trim,3)+' R',a.trim>0?'pos':'neg')}${o('Sharpe (annualised)',fmt(a.sharpe,2))}</div>
+  el.innerHTML=`<div class="out">${o('Trades',a.n)}${o('Expectancy',sgn(a.mean,3)+' R',a.mean>0?'pos':'neg')}${o('95% CI',sgn(a.lo,2)+' to '+sgn(a.hi,2))}${o('t-statistic',fmt(a.t,2))}${o('Win rate',fmt(a.win*100,1)+'%')}${o('Avg win / loss',fmt(a.avgW,2)+' / '+fmt(a.avgL,2))}${o('Profit factor',Number.isFinite(a.pf)?fmt(a.pf,2):'∞')}${o('Total',sgn(a.total,1)+' R',a.total>0?'pos':'neg')}${o('Max drawdown',fmt(a.mdd,1)+' R')}${o('Longest loss streak',a.ms)}${o('Bootstrap P(mean>0)',fmt(a.pBoot*100,1)+'%')}${o('Bootstrap DD median / 95th',fmt(a.ddMed,1)+' / '+fmt(a.dd95,1)+' R')}${o('Excl. top 5% of trades',sgn(a.trim,3)+' R',a.trim>0?'pos':'neg')}${o('Sharpe (annualized)',fmt(a.sharpe,2))}</div>
   <canvas class="plot" style="height:200px" aria-label="Cumulative R curve"></canvas>
   ${G(a.n>=100,`Sample size ${a.n} (want ≥ 100, ideally 200+)`)}${G(a.lo>0,`95% confidence interval for expectancy excludes zero (low end ${sgn(a.lo,2)}R)`)}${G(a.t>=2,`t-statistic ≥ 2 (${fmt(a.t,2)}); stricter after many variants tested`)}${G(a.pf>=1.3,`Profit factor ≥ 1.3 (${Number.isFinite(a.pf)?fmt(a.pf,2):'∞'})`)}${G(a.trim>0,'Still profitable after removing the best 5% of trades (not reliant on a few outliers)')}${G(a.pBoot>=.95,`Bootstrap probability of positive expectancy ≥ 95% (${fmt(a.pBoot*100,1)}%)`)}
   <p class="note">The confidence interval uses the t-distribution. Standard error = σ/√n: expectancy estimates are noisy, and 30 trades tell you almost nothing. Bootstrap resamples your own trades 1,500 times to estimate how lucky or unlucky the sequence could have been, including drawdown.</p>`;
@@ -602,7 +602,7 @@ Dealers price most crosses synthetically through the dollar.
 {{tool:cross}}
 
 ## Why this matters for risk
-Every pair has a different pip value and volatility. A 20-pip stop on EUR/USD and a 20-pip stop on GBP/JPY are completely different risks: GBP/JPY routinely moves two to three times as many pips. Course 3 shows how to normalise this with ATR and R-multiples.
+Every pair has a different pip value and volatility. A 20-pip stop on EUR/USD and a 20-pip stop on GBP/JPY are completely different risks: GBP/JPY routinely moves two to three times as many pips. Course 3 shows how to normalize this with ATR and R-multiples.
 `,qs:[{q:'EUR/USD is 1.0850. You buy one standard lot. What are you doing?',o:['Buying 100,000 USD and selling EUR','Buying 100,000 EUR and selling USD','Buying 1,000 EUR','Selling both currencies'],a:1,e:'The first currency is the base. Buying the pair buys 100,000 of the base (EUR) and sells the quote (USD).'},{q:'EUR/USD = 1.0850 and GBP/USD = 1.2700. What is EUR/GBP?',o:['1.1705','0.8543','1.3779','0.9216'],a:1,e:'EUR/GBP = EUR/USD ÷ GBP/USD = 1.0850 / 1.2700 ≈ 0.8543.'},{q:'Approximate pip value of one standard lot of USD/JPY at 150.00, in USD?',o:['$10','$6.67','$0.67','$15'],a:1,e:'100,000 × 0.01 = ¥1,000 per pip; ¥1,000 / 150 ≈ $6.67.'}]},
 
 {t:'The real costs of trading',m:14,body:`
@@ -717,7 +717,7 @@ A demo account is the right place for your first 100+ trades, but it flatters yo
 - The [[Chart Lab|#lab]] for mechanics practice
 
 > Warning: Brokers in many regions must publish the percentage of retail accounts that lose money, often 65 to 80%. Read your broker's disclosure. It is the base rate you are fighting.
-`,qs:[{q:'What is the most important practical test before funding a broker account heavily?',o:['Their marketing','A small deposit and withdrawal test plus regulatory check','Highest advertised leverage','Free bonus offers'],a:1,e:'Verify regulation and prove you can withdraw before scaling deposits.'},{q:'Why does demo trading flatter results?',o:['Demo has no spreads','Fills are cleaner and emotions are absent','Demo prices are random','Demo has higher leverage'],a:1,e:'Demo fills tend to be idealised and there is no emotional pressure, so live results are usually worse.'}]}
+`,qs:[{q:'What is the most important practical test before funding a broker account heavily?',o:['Their marketing','A small deposit and withdrawal test plus regulatory check','Highest advertised leverage','Free bonus offers'],a:1,e:'Verify regulation and prove you can withdraw before scaling deposits.'},{q:'Why does demo trading flatter results?',o:['Demo has no spreads','Fills are cleaner and emotions are absent','Demo prices are random','Demo has higher leverage'],a:1,e:'Demo fills tend to be idealized and there is no emotional pressure, so live results are usually worse.'}]}
 ]});
 
 COURSES.push({id:2,level:'C',title:'Reading Price: Technical Analysis',hours:6,
@@ -727,7 +727,7 @@ lessons:[
 {t:'Candlesticks and timeframes',m:14,body:`
 {{fig:candle}}
 ## Four numbers per bar
-Each candle summarises a period with its open, high, low and close (OHLC). The **close** is the most informative price because it is where the period's battle ended and where most traders compute signals.
+Each candle summarizes a period with its open, high, low and close (OHLC). The **close** is the most informative price because it is where the period's battle ended and where most traders compute signals.
 
 ## Reading shape
 - **Long body, small wicks** (marubozu): one side dominated.
@@ -772,7 +772,7 @@ A **swing high** is a bar with lower highs on both sides; a **swing low** has hi
 ## Phases
 Markets cycle through accumulation (range), markup (trend), distribution (range), markdown (trend). Trends and ranges demand different tactics: trend-following strategies earn in trends and bleed in ranges, mean-reversion strategies do the reverse. Knowing which regime you are in is the first decision in any trade.
 
-> Warning: Beginners impose trends on random noise. On Chart Lab data, regimes are random: practise labelling the current regime and check how often the label is stable.
+> Warning: Beginners impose trends on random noise. On Chart Lab data, regimes are random: practice labeling the current regime and check how often the label is stable.
 `,qs:[{q:'In an uptrend, what is the first structural warning sign?',o:['Price touches a moving average','A close below the most recent higher low','A doji candle','Rising ADX'],a:1,e:'Breaking the last higher low on a closing basis violates the pattern of higher lows.'},{q:'Which strategy type typically suffers in range-bound markets?',o:['Mean reversion','Trend following','Both equally','Neither'],a:1,e:'Trend-following gets whipsawed by false breakouts and reversals in ranges.'}]},
 
 {t:'Support, resistance and levels',m:16,body:`
@@ -784,7 +784,7 @@ Levels work because many participants act at the same prices: resting limit orde
 1. Work from the higher timeframe down.
 2. Mark **zones**: from the wick extreme to the body edge of the turning candles.
 3. Prefer levels with multiple, well-spaced touches and sharp reactions (a large move away).
-4. Prioritise **recent** levels. Old levels can still matter if they were major turning points.
+4. Prioritize **recent** levels. Old levels can still matter if they were major turning points.
 5. **Role reversal**: broken resistance often becomes support on a retest, and vice versa.
 
 ## Reference levels traders watch
@@ -804,7 +804,7 @@ Give each level a point for each: (1) three or more touches, (2) strong reaction
 
 {t:'Indicators, formulas and honest limits',m:20,body:`
 ## What indicators are
-Every indicator is a function of past price (and sometimes volume). None contains information that price did not already contain. Their value is summarising: smoothing trend, normalising momentum or measuring volatility. Because they are computed from the past, they **lag**.
+Every indicator is a function of past price (and sometimes volume). None contains information that price did not already contain. Their value is summarizing: smoothing trend, normalizing momentum or measuring volatility. Because they are computed from the past, they **lag**.
 
 ## The core five
 | Indicator | Class | Calculation | Typical use | Fails when |
@@ -825,7 +825,7 @@ Every indicator is a function of past price (and sometimes volume). None contain
 1. Use **two or three at most**, from different classes (trend, momentum, volatility). RSI, stochastic and CCI all measure the same thing.
 2. Know why each is on the chart and which decision it informs.
 3. An indicator signal should be a **filter or confirmation**, not a trade on its own.
-4. Never optimise parameters until the equity curve looks perfect. That is overfitting, covered in Course 11.
+4. Never optimize parameters until the equity curve looks perfect. That is overfitting, covered in Course 11.
 
 > Key idea: Indicators answer "what has price been doing?" Structure and levels answer "where might price react?" Risk management answers "what if I'm wrong?" You need all three.
 `,qs:[{q:'RSI is 78 in a strong uptrend. The best reading is:',o:['Sell immediately','Momentum is strong; it can remain overbought, so look for structure before any reversal view','Ignore RSI forever','Price must fall within a day'],a:1,e:'RSI can stay in the upper range for long periods of an uptrend. Overbought alone is not a reversal signal.'},{q:'Which combination gives three different information types?',o:['RSI, Stochastic, CCI','EMA 50, RSI, ATR','MACD, RSI, Stochastic','EMA 20, EMA 50, EMA 200'],a:1,e:'EMA (trend), RSI (momentum) and ATR (volatility) are different classes. The other sets are redundant.'},{q:'What is ATR primarily used for?',o:['Predicting direction','Measuring volatility for stops and sizing','Counting volume','Spotting divergence'],a:1,e:'ATR measures average range and helps set stops and position size.'}]},
@@ -854,7 +854,7 @@ A leg of equal length projected from a pullback low ("1:1 extension") or 127.2% 
 Score 1 point each: trend alignment on higher TF, level, pattern/trigger, indicator filter agreement, session timing. Define your minimum score and **write it down**. This turns subjective feelings into a repeatable checklist.
 
 > Warning: More confluence does not mean certainty, it means fewer, better trades. Keep checking with data. The [[Workbench|#bench]] can compare expectancy across your own scores.
-`,qs:[{q:'What makes a pin bar worth trading?',o:['Its shape alone','Its location at a meaningful level in context','The colour of the candle','The time of day only'],a:1,e:'Pattern shape has weak standalone value. Location at a relevant level and trend context give it edge.'},{q:'Why do Fibonacci levels often show reactions?',o:['They are natural laws of markets','Many traders watch the same levels','They predict exact turning points','Central banks use them'],a:1,e:'They are widely followed reference zones, so reactions are partially self-fulfilling.'}]},
+`,qs:[{q:'What makes a pin bar worth trading?',o:['Its shape alone','Its location at a meaningful level in context','The color of the candle','The time of day only'],a:1,e:'Pattern shape has weak standalone value. Location at a relevant level and trend context give it edge.'},{q:'Why do Fibonacci levels often show reactions?',o:['They are natural laws of markets','Many traders watch the same levels','They predict exact turning points','Central banks use them'],a:1,e:'They are widely followed reference zones, so reactions are partially self-fulfilling.'}]},
 
 {t:'Multi-timeframe workflow and the trade plan',m:18,body:`
 ## The three-screen method
@@ -865,7 +865,7 @@ Use three timeframes with a ratio of about 4 to 6 between each:
 | Setup | H4 | H1 | Is price at an area of interest? |
 | Trigger | H1 | M15 | Is there a defined entry signal now? |
 
-Always analyse top-down: bias first, setup second, trigger last. Skipping straight to the trigger timeframe is how traders find a beautiful long entry in a D1 downtrend.
+Always analyze top-down: bias first, setup second, trigger last. Skipping straight to the trigger timeframe is how traders find a beautiful long entry in a D1 downtrend.
 
 ## The pre-trade checklist
 1. **Regime**: trend, range, or transition on bias TF?
@@ -1097,22 +1097,22 @@ Put this at the top of your [[Workbench|#bench]] Rules tab (risk field). Print i
 ]});
 
 COURSES.push({id:4,level:'C',title:'Trading Psychology and Performance',hours:4,
-blurb:'The behavioural science behind most trading failure, and the systems (checklists, loss limits, journals, reviews) that turn a plan into executed behaviour.',
+blurb:'The behavioral science behind most trading failure, and the systems (checklists, loss limits, journals, reviews) that turn a plan into executed behavior.',
 outcomes:['Name the cognitive biases that cost traders money and counter each with a rule','Judge decisions by process quality instead of single outcomes','Run a tilt protocol and a pre-trade routine','Journal in a way that produces data you can act on','Conduct a weekly and monthly performance review'],
 lessons:[
 {t:'How your brain sabotages trading',m:14,body:`
 ## Prospect theory
 Kahneman and Tversky showed that people weigh losses roughly **twice** as heavily as equal gains (their 1992 estimate of the loss-aversion coefficient was about 2.25). For traders this produces three characteristic errors:
 1. **Cutting winners early**: locking in a gain to relieve the anxiety of giving it back.
-2. **Holding losers**: avoiding the pain of realising a loss (the *disposition effect* documented by Shefrin and Statman, 1985).
+2. **Holding losers**: avoiding the pain of realizing a loss (the *disposition effect* documented by Shefrin and Statman, 1985).
 3. **Moving stops** away "just a little".
 
 Combine them and you get small wins and large losses: a negative payoff structure created by psychology, not by the market.
 
-## The catalogue
+## The catalog
 | Bias | What it looks like | Counter-rule |
 |---|---|---|
-| Loss aversion | Widening or removing stops | Stops are placed at entry and only moved in your favour |
+| Loss aversion | Widening or removing stops | Stops are placed at entry and only moved in your favor |
 | Overconfidence | Larger size after a few wins | Risk is fixed and changes only by written scale-up rule |
 | Recency | Believing the last 3 trades define the system | Judge only on 30+ trade blocks |
 | Confirmation bias | Seeking charts that support your view | Write the invalidation before entry |
@@ -1123,7 +1123,7 @@ Combine them and you get small wins and large losses: a negative payoff structur
 | Anchoring | Fixating on entry price | Evaluate trades against current structure |
 
 > Key idea: You cannot remove biases. You can only build rules that bind you before the bias arrives.
-`,qs:[{q:'Loss aversion most directly leads a trader to:',o:['Take profits too late','Move stops further away to avoid realising a loss','Use ATR','Trade the news'],a:1,e:'Realising a loss is painful, so traders avoid it by widening or removing stops.'},{q:'Which counter-rule fits revenge trading best?',o:['Increase size to recover','Stop trading after a defined number of losses and review','Switch pairs immediately','Remove the stop'],a:1,e:'A predefined stop-for-the-day rule removes the in-the-moment decision.'}]},
+`,qs:[{q:'Loss aversion most directly leads a trader to:',o:['Take profits too late','Move stops further away to avoid realizing a loss','Use ATR','Trade the news'],a:1,e:'Realizing a loss is painful, so traders avoid it by widening or removing stops.'},{q:'Which counter-rule fits revenge trading best?',o:['Increase size to recover','Stop trading after a defined number of losses and review','Switch pairs immediately','Remove the stop'],a:1,e:'A predefined stop-for-the-day rule removes the in-the-moment decision.'}]},
 
 {t:'Process over outcome',m:12,body:`
 ## Decision quality vs result quality
@@ -1133,7 +1133,7 @@ In an uncertain game the outcome of a single decision is dominated by luck. Poke
 | **Followed plan** | Deserved win | Acceptable loss (cost of business) |
 | **Broke plan** | Dumb luck (dangerous: it reinforces rule-breaking) | Deserved loss |
 
-Your performance goal is to maximise the **followed-plan** share, not the P&L of the week. P&L is the lagging result of a long run of correctly executed expectancy.
+Your performance goal is to maximize the **followed-plan** share, not the P&L of the week. P&L is the lagging result of a long run of correctly executed expectancy.
 
 ## Variance is large
 With a 45% win rate, the probability of at least one run of 5 consecutive losses in 100 trades is high, and so is the chance a profitable system shows a negative month. Over 20 trades the 95% confidence interval for your expectancy spans most of the range from clearly good to clearly bad. Judging in small samples is the main way good strategies get abandoned.
@@ -1155,7 +1155,7 @@ The Workbench Verdict tab computes the last two for you.
 Tilt is an emotionally driven deviation from your plan, usually after a loss or a missed move. Typical signs: increasing size, shortening analysis, entering without a trigger, moving stops, trading outside your session.
 
 ## The tilt protocol
-1. **Name it**: "I'm tilting" (labelling reduces intensity).
+1. **Name it**: "I'm tilting" (labeling reduces intensity).
 2. **Hard stop**: after 2 to 3 consecutive losses or −2R, you stop. This is automatic.
 3. **Physical reset**: stand up, walk, water, 10 slow breaths.
 4. **Journal** what you felt and what triggered it.
@@ -1178,7 +1178,7 @@ Sleep, caffeine, hunger and stress change risk preferences. Trade when rested; d
 5. Set the day's loss limit alarm.
 
 > Rule: The trade is not the decision. The decision is whether you are in a state to follow the plan. Skip sessions where you are not.
-`,qs:[{q:'An if-then plan is useful because:',o:['It predicts the market','It pre-commits behaviour so you need less willpower in the moment','It increases leverage','It reduces spreads'],a:1,e:'Pre-commitment shifts decisions to a calm moment before emotions arrive.'},{q:'The best response to three consecutive losses is:',o:['Increase size to recover','Stop for the day and review','Switch strategy immediately','Remove stops'],a:1,e:'A hard stop prevents revenge trading and gives a chance to examine whether the losses were normal variance or rule-breaking.'}]},
+`,qs:[{q:'An if-then plan is useful because:',o:['It predicts the market','It pre-commits behavior so you need less willpower in the moment','It increases leverage','It reduces spreads'],a:1,e:'Pre-commitment shifts decisions to a calm moment before emotions arrive.'},{q:'The best response to three consecutive losses is:',o:['Increase size to recover','Stop for the day and review','Switch strategy immediately','Remove stops'],a:1,e:'A hard stop prevents revenge trading and gives a chance to examine whether the losses were normal variance or rule-breaking.'}]},
 
 {t:'Journaling and performance review',m:14,body:`
 ## What to record on every trade
@@ -1196,7 +1196,7 @@ Date and time, pair, direction, setup name, entry, stop, target, size, risk in d
 - Update the risk plan if scale-up or scale-down criteria are met.
 
 ## MAE and MFE analysis
-Record **maximum adverse excursion** (the worst floating loss before exit) and **maximum favourable excursion** (the best floating profit). Plot them: if winners almost never go more than 0.5R against you, a tighter stop would cut losses without hurting winners. If many stop-outs later hit your target, the stop may be inside normal noise. This turns "feel" into evidence.
+Record **maximum adverse excursion** (the worst floating loss before exit) and **maximum favorable excursion** (the best floating profit). Plot them: if winners almost never go more than 0.5R against you, a tighter stop would cut losses without hurting winners. If many stop-outs later hit your target, the stop may be inside normal noise. This turns "feel" into evidence.
 
 ## Metrics worth watching
 | Metric | Why |
@@ -1208,11 +1208,11 @@ Record **maximum adverse excursion** (the worst floating loss before exit) and *
 | Max drawdown vs bootstrap 95th pct | Is current pain normal? |
 
 Use [[the Workbench|#bench]] for logging, segmentation and the Verdict tab.
-`,qs:[{q:'MFE analysis helps you determine:',o:['Spread cost','How much unrealised profit trades typically reach, informing targets and exits','Win probability','Broker quality'],a:1,e:'Maximum favourable excursion shows how far trades tend to go in your favour before exit.'},{q:'A good weekly review change is:',o:['Change strategy rules every week','One concrete process improvement','Increase risk','Stop journaling when winning'],a:1,e:'Small, specific process fixes accumulate, while constant strategy changes destroy the sample.'}]},
+`,qs:[{q:'MFE analysis helps you determine:',o:['Spread cost','How much unrealized profit trades typically reach, informing targets and exits','Win probability','Broker quality'],a:1,e:'Maximum favorable excursion shows how far trades tend to go in your favor before exit.'},{q:'A good weekly review change is:',o:['Change strategy rules every week','One concrete process improvement','Increase risk','Stop journaling when winning'],a:1,e:'Small, specific process fixes accumulate, while constant strategy changes destroy the sample.'}]},
 
 {t:'Building discipline and a professional routine',m:12,body:`
 ## Rules over willpower
-Willpower is a depletable resource. Systems are not. The more of your behaviour you turn into a checklist, an alarm, a limit or a written rule, the less you rely on mood.
+Willpower is a depletable resource. Systems are not. The more of your behavior you turn into a checklist, an alarm, a limit or a written rule, the less you rely on mood.
 
 ## The professional day
 - **Before**: calendar, bias, levels, state check, risk plan.
@@ -1269,7 +1269,7 @@ The rule is a benchmark, not a prediction. The useful question is: **given incom
 ## How markets price expectations
 Overnight index swaps (OIS), fed funds futures and SOFR futures imply the expected path of policy rates. FX responds to **changes in these implied paths**, especially the front end (2-year yields). A central bank can hike and the currency can fall if the hike was less than priced.
 
-> Key idea: "Buy the rumour, sell the news" exists because FX trades the **difference between actual and expected**. You need to know what is already in the price.
+> Key idea: "Buy the rumor, sell the news" exists because FX trades the **difference between actual and expected**. You need to know what is already in the price.
 
 > Try it: Before each central bank meeting, write down (1) the market-implied probability of each outcome, (2) what the statement must say to be hawkish or dovish versus pricing, (3) your scenario and size. Compare afterwards.
 `,qs:[{q:'A central bank hikes by 25bp, but markets expected 50bp. The currency most likely:',o:['Rises because rates rose','Falls because the move was dovish relative to expectations','Is unchanged','Rises because of inflation'],a:1,e:'FX reacts to the surprise versus pricing. A smaller-than-expected hike is dovish relative to expectations.'},{q:'The Taylor rule is best viewed as:',o:['A forecast of the exchange rate','A benchmark for where policy rates might be given inflation and output','A legal requirement','A measure of volatility'],a:1,e:'It is a rule-of-thumb benchmark, not a prediction or a law.'}]},
@@ -1305,19 +1305,19 @@ Stephen Jen's "dollar smile": USD tends to strengthen in two regimes, a global r
 
 {t:'Economic data and the surprise framework',m:18,body:`
 ## Level vs surprise
-Markets price consensus forecasts before release. The **surprise** is actual minus consensus, often standardised by historical forecast error. FX moves on surprises, and on how those change expected policy.
+Markets price consensus forecasts before release. The **surprise** is actual minus consensus, often standardized by historical forecast error. FX moves on surprises, and on how those change expected policy.
 
 ## The core releases
 | Release | Frequency | Why it matters |
 |---|---|---|
-| Non-farm payrolls (US) | Monthly, first Friday | Labour strength, wage growth, Fed path |
+| Non-farm payrolls (US) | Monthly, first Friday | Labor strength, wage growth, Fed path |
 | CPI / core CPI, PCE | Monthly | Inflation vs target: the central driver of rate expectations |
 | Central bank decisions | 6 to 12 per year | The direct policy signal |
 | PMIs (manufacturing, services) | Monthly (flash mid-month) | Early read on growth |
 | Retail sales | Monthly | Consumer demand |
 | GDP | Quarterly | Broad growth, usually lagging |
 | Trade balance, current account | Monthly/quarterly | External flows, terms of trade |
-| Jobless claims | Weekly (US) | High-frequency labour |
+| Jobless claims | Weekly (US) | High-frequency labor |
 
 ## Which data matters now depends on the regime
 When inflation is the central bank's focus, CPI and wage data dominate. When growth fears dominate, payrolls and PMIs matter more. One way to find out: after each release, see which asset (2-year yield, equities, USD) moved most. The market is telling you what it cares about.
@@ -1340,10 +1340,10 @@ Every cross-border transaction is recorded. In simplified form: **current accoun
 
 - **Terms of trade** (export prices ÷ import prices) matter for commodity exporters such as AUD, NZD, CAD, NOK.
 - **Portfolio and FDI flows** can overwhelm trade flows in the short run. Equity inflows into the US, for example, often support USD.
-- **Reserve status**: the USD makes up just under 60% of allocated global reserves (IMF COFER), EUR about 20%, with JPY, GBP and others the remainder. That demand for dollar assets lowers US funding cost and creates safe-haven behaviour.
+- **Reserve status**: the USD makes up just under 60% of allocated global reserves (IMF COFER), EUR about 20%, with JPY, GBP and others the remainder. That demand for dollar assets lowers US funding cost and creates safe-haven behavior.
 
 ## Valuation: slow, noisy and still useful
-**Purchasing power parity (PPP)** says exchange rates should equalise price levels. It fails in the short run but works over long horizons: Rogoff (1996) estimated deviations from PPP have a half-life of **3 to 5 years**. *The Economist*'s Big Mac Index illustrates the idea with a single good. **Real effective exchange rates (REER)** compare a currency with a trade-weighted basket, adjusted for inflation.
+**Purchasing power parity (PPP)** says exchange rates should equalize price levels. It fails in the short run but works over long horizons: Rogoff (1996) estimated deviations from PPP have a half-life of **3 to 5 years**. *The Economist*'s Big Mac Index illustrates the idea with a single good. **Real effective exchange rates (REER)** compare a currency with a trade-weighted basket, adjusted for inflation.
 
 Meese and Rogoff (1983) found that fundamentals-based models could not beat a random walk at 1-to-12-month horizons. Consequence: valuation tells you **where the pull is in years**, not what happens next month. Use it as a *bias* for position direction in swing and position trading, never as a timing tool.
 
@@ -1415,7 +1415,7 @@ Specify mutually exclusive scenarios with probabilities and expected market reac
 An honest tree shows when a trade has thin edge before you take it, and prevents you from taking a trade whose upside is already in the price.
 
 ## Combine macro and technical
-Macro tells you *what* to expect and *which side* to prefer. Technicals tell you *where* to enter and *where* you are wrong. A macro view without a price-based stop is an opinion, not a trade. Equally, price must **confirm**: if a macro thesis is right but price refuses to move in your favour, respect the stop.
+Macro tells you *what* to expect and *which side* to prefer. Technicals tell you *where* to enter and *where* you are wrong. A macro view without a price-based stop is an opinion, not a trade. Equally, price must **confirm**: if a macro thesis is right but price refuses to move in your favor, respect the stop.
 
 ## Sunday preparation template
 - Week's tier-1 events with times (convert to your timezone), consensus, my plan for each
@@ -1456,7 +1456,7 @@ Spot FX has no consolidated order book. Retail platforms may show a "depth of ma
 Interbank EUR/USD may quote at 0.1 to 0.3 pips for size. Retail spreads of 0.6 to 1.5 pips reflect markup, smaller clip size, credit and operational costs. On raw accounts you pay a commission instead.
 
 > Key idea: Execution is part of your strategy. The best idea with poor execution can be a loser; a modest idea with excellent execution may not be.
-`,qs:[{q:'Why do market makers skew their quotes?',o:['To confuse clients','To manage inventory risk','Regulation','Clock speed'],a:1,e:'Skewing quotes attracts offsetting flow and keeps inventory within limits.'},{q:'Spot FX lacks a consolidated order book because:',o:['It is regulated','It is OTC and decentralised','It trades only at night','Brokers hide it'],a:1,e:'OTC trading means liquidity is fragmented across venues and counterparties.'}]},
+`,qs:[{q:'Why do market makers skew their quotes?',o:['To confuse clients','To manage inventory risk','Regulation','Clock speed'],a:1,e:'Skewing quotes attracts offsetting flow and keeps inventory within limits.'},{q:'Spot FX lacks a consolidated order book because:',o:['It is regulated','It is OTC and decentralized','It trades only at night','Brokers hide it'],a:1,e:'OTC trading means liquidity is fragmented across venues and counterparties.'}]},
 
 {t:'Order types and execution mechanics',m:16,body:`
 ## The toolkit
@@ -1488,7 +1488,7 @@ Practical responses:
 - Know whether your platform fills **at market** or **requotes**.
 - Trade liquid hours. Avoid market orders during the rollover or immediately after news.
 - Keep a log of intended vs actual fill price for each trade (slippage in pips). The [[Workbench|#bench]] R-values should reflect the real fill.
-`,qs:[{q:'A stop-loss order, once triggered, is typically:',o:['A guaranteed price','A market order','A limit order','Cancelled'],a:1,e:'Standard stop orders convert to market orders, so fills can slip, especially during gaps.'},{q:'Which order would you use to buy a pullback to support?',o:['Buy stop above price','Buy limit at support','Market order now','Trailing stop'],a:1,e:'A buy limit at your price rests below the market and fills if price reaches support.'}]},
+`,qs:[{q:'A stop-loss order, once triggered, is typically:',o:['A guaranteed price','A market order','A limit order','Canceled'],a:1,e:'Standard stop orders convert to market orders, so fills can slip, especially during gaps.'},{q:'Which order would you use to buy a pullback to support?',o:['Buy stop above price','Buy limit at support','Market order now','Trailing stop'],a:1,e:'A buy limit at your price rests below the market and fills if price reaches support.'}]},
 
 {t:'Spreads, depth, timing and benchmark flows',m:16,body:`
 ## What drives the spread
@@ -1557,7 +1557,7 @@ Institutions compute **implementation shortfall**: the gap between the price whe
 | **Outright forward** | Exchange at a fixed rate on a future date | Corporates, funds hedging |
 | **FX swap** | Spot (or near) leg plus an opposite forward leg | Banks rolling positions, funding |
 | **NDF** (non-deliverable forward) | Cash-settled forward on a restricted currency (e.g. INR, KRW, BRL) | Offshore investors |
-| **FX futures** (CME 6E, 6J, 6B...) | Exchange-traded standardised contracts with central clearing and published volume | Funds, retail futures traders |
+| **FX futures** (CME 6E, 6J, 6B...) | Exchange-traded standardized contracts with central clearing and published volume | Funds, retail futures traders |
 | **Options** | Right but not obligation to exchange at strike | Hedgers, volatility traders |
 | **CFDs / spread bets** | Broker contracts that track price | Retail (CFDs restricted in the US) |
 
@@ -1570,7 +1570,7 @@ At 5 pm New York, your open spot position's value date is rolled forward via a *
 {{tool:fwd}}
 
 ## Futures vs spot
-FX futures give **centralised volume and open interest** data, standard contract sizes and clearing-house protection, but have expiry dates and margin rules. Many technical traders use futures volume as a guide to spot activity, which is why you see tools plotting 6E volume.
+FX futures give **centralized volume and open interest** data, standard contract sizes and clearing-house protection, but have expiry dates and margin rules. Many technical traders use futures volume as a guide to spot activity, which is why you see tools plotting 6E volume.
 
 ## US retail forex
 In the US, retail off-exchange forex is regulated by the CFTC and the NFA (with maximum leverage and FIFO/no-hedging rules at many brokers). Check which products your account allows.
@@ -1587,8 +1587,8 @@ lessons:[
 {t:'The research cycle and strategy lifecycle',m:16,body:`
 ## Trading is applied research
 Professional systematic firms treat each strategy as a hypothesis tested against data. The cycle:
-1. **Observe** something in price, flows or behaviour.
-2. **Hypothesise**: why would this exist, and who is on the other side losing?
+1. **Observe** something in price, flows or behavior.
+2. **Hypothesize**: why would this exist, and who is on the other side losing?
 3. **Specify** exact rules.
 4. **Test** on data you have not fitted.
 5. **Stress** under changed conditions and costs.
@@ -1599,7 +1599,7 @@ Your [[Workbench|#bench]] mirrors this as six stages: Hypothesis → Rules → B
 ## The edge thesis template
 Write four sentences before touching a chart:
 - **Counterparty**: who systematically loses to me, and why do they accept it? (hedgers needing a fixed rate, trend-chasing retail, forced sellers, slow-moving institutions)
-- **Mechanism**: what causes the price pattern? (flows, risk premium, behavioural bias, information delay)
+- **Mechanism**: what causes the price pattern? (flows, risk premium, behavioral bias, information delay)
 - **Persistence**: why hasn't it been arbitraged away? (capacity limits, risk, cost, complexity)
 - **Failure mode**: under what conditions does it stop working?
 
@@ -1612,12 +1612,12 @@ A hypothesis must be able to fail. "Price tends to bounce at support" cannot fai
 Positive expectancy after realistic costs that is statistically distinguishable from zero in out-of-sample data. Everything else is a story.
 
 > Key idea: Most ideas fail. That is the point of the process: killing bad ideas cheaply, on paper, rather than expensively, with money.
-`,qs:[{q:'A good hypothesis must be:',o:['Complicated','Falsifiable and specific','Based on indicators','Popular'],a:1,e:'If it cannot fail a test, it cannot be validated either.'},{q:'The edge thesis question "who is on the other side?" tests for:',o:['Broker quality','A plausible reason the pattern persists','Spread size','Chart colour'],a:1,e:'A durable edge needs a counterparty with a reason to lose.'}]},
+`,qs:[{q:'A good hypothesis must be:',o:['Complicated','Falsifiable and specific','Based on indicators','Popular'],a:1,e:'If it cannot fail a test, it cannot be validated either.'},{q:'The edge thesis question "who is on the other side?" tests for:',o:['Broker quality','A plausible reason the pattern persists','Spread size','Chart color'],a:1,e:'A durable edge needs a counterparty with a reason to lose.'}]},
 
 {t:'Where edges come from: a hypothesis bank',m:20,body:`
 ## Four sources
 1. **Risk premia**: paid for bearing a risk others avoid (carry earns because it crashes; trend-following pays for enduring whipsaws).
-2. **Behavioural**: biases like overreaction, anchoring, disposition effect create predictable patterns.
+2. **Behavioral**: biases like overreaction, anchoring, disposition effect create predictable patterns.
 3. **Structural and flow**: forced or price-insensitive participants (hedgers, index rebalancers, central banks, options hedging, benchmark fixes).
 4. **Informational/processing speed**: faster or better interpretation of macro data (hard for retail to win at the millisecond level; possible at the horizon of days via better framing).
 
@@ -1721,7 +1721,7 @@ Expect 6 to 10 hours per 100 trades by hand, including logging. This is cheap co
 ## Sample selection
 Sample **randomly** across the window (for example, test the weeks starting on random dates) rather than only sections that look clean. Include trending and ranging years and at least one major volatility event.
 
-> Try it: Use [[Chart Lab|#lab]] to practise the discipline of taking every setup: define your rule, take 50 trades on synthetic data, and observe how a "good-looking" rule behaves on pure noise.
+> Try it: Use [[Chart Lab|#lab]] to practice the discipline of taking every setup: define your rule, take 50 trades on synthetic data, and observe how a "good-looking" rule behaves on pure noise.
 `,qs:[{q:'A hold-out sample is valuable only if you:',o:['Look at it often','Use it once after freezing the rules','Fit parameters to it','Ignore it'],a:1,e:'Repeated peeking turns hold-out data into in-sample data.'},{q:'Which is a look-ahead error?',o:['Using the close of a bar before it finished to decide an entry','Using spreads','Testing multiple pairs','Logging R'],a:0,e:'A decision made with information from the unfinished or future bar could not have been made live.'}]},
 
 {t:'Reading the results: statistics that matter',m:22,body:`
@@ -1760,7 +1760,7 @@ Resample your trades with replacement thousands of times. The fraction of resamp
 - A Sharpe ratio above about 2 in a discretionary retail backtest: investigate for errors.
 
 ## Run it on your numbers
-Paste your R-multiples into the validator below (or use the Workbench Verdict tab to analyse your logged trades).
+Paste your R-multiples into the validator below (or use the Workbench Verdict tab to analyze your logged trades).
 
 {{tool:validator}}
 
@@ -1791,16 +1791,16 @@ Resample or shuffle trades to see the spread of outcomes, including drawdown. Us
 Keep your **exits** (stop, target, management) but take entries at random. If random entries produce similar results, your entry has no edge: the profit came from the payoff structure or from the market's drift during the sample. Compare your expectancy with the distribution from 200 random-entry runs.
 
 ## 7. Different instruments and periods
-An edge that works on EUR/USD should show some positive signal on GBP/USD, AUD/USD and USD/CAD if it is capturing a general behaviour. If it works on exactly one pair in one period, be suspicious.
+An edge that works on EUR/USD should show some positive signal on GBP/USD, AUD/USD and USD/CAD if it is capturing a general behavior. If it works on exactly one pair in one period, be suspicious.
 
 ## 8. Walk-forward analysis
-Optimise on a rolling window, trade the next block untouched, then roll forward. The stitched out-of-sample results approximate what you would have lived through.
+Optimize on a rolling window, trade the next block untouched, then roll forward. The stitched out-of-sample results approximate what you would have lived through.
 
 ## Pass criteria (write them down before testing)
 Example: positive expectancy in ≥ 70% of years, plateau around chosen parameters, cost shock leaves expectancy > 0.05R, 95% CI lower bound > 0, bootstrap 95th-percentile drawdown ≤ 15R.
 
 > Rule: Define pass criteria before seeing results. Otherwise you will move them to fit what you saw.
-`,qs:[{q:'A "plateau" in a parameter sweep indicates:',o:['Overfit','Robustness','Slow execution','Too many trades'],a:1,e:'Similar performance across neighbouring values suggests the edge is not tied to a lucky setting.'},{q:'In a random-entry baseline test, similar results to your strategy suggest:',o:['The entry has real edge','The edge may come from exits or market drift, not your entry','The test failed','Costs are low'],a:1,e:'If random entries do as well, your entry rule adds no information.'}]},
+`,qs:[{q:'A "plateau" in a parameter sweep indicates:',o:['Overfit','Robustness','Slow execution','Too many trades'],a:1,e:'Similar performance across neighboring values suggests the edge is not tied to a lucky setting.'},{q:'In a random-entry baseline test, similar results to your strategy suggest:',o:['The entry has real edge','The edge may come from exits or market drift, not your entry','The test failed','Costs are low'],a:1,e:'If random entries do as well, your entry rule adds no information.'}]},
 
 {t:'Iterating without overfitting',m:20,body:`
 ## The overfitting problem
@@ -1836,8 +1836,8 @@ Killing a bad strategy early is a win: you saved capital.
 ## The iteration log in practice
 For each change record: hypothesis, the single change, before/after expectancy, decision (keep, revert, kill). Review the log monthly. If you have 30 entries and 25 are "keep", you are fitting.
 
-> Warning: "I'll optimise just a little" is how most retail backtests become fiction. Every free parameter is a degree of freedom you must pay for in sample size.
-`,qs:[{q:'You test 20 variants and keep the best. Its t-statistic of 2.3 is:',o:['Strong evidence','Not strong evidence after correcting for multiple tests','Proof','Irrelevant'],a:1,e:'With 20 variants a Bonferroni-style threshold is about 3.0, so 2.3 is not convincing.'},{q:'The best way to iterate is:',o:['Change several parameters at once','One hypothesis-driven change at a time, logged','Optimise on all data','Copy forum settings'],a:1,e:'Single, logged, hypothesis-driven changes preserve interpretability and limit data snooping.'}]},
+> Warning: "I'll optimize just a little" is how most retail backtests become fiction. Every free parameter is a degree of freedom you must pay for in sample size.
+`,qs:[{q:'You test 20 variants and keep the best. Its t-statistic of 2.3 is:',o:['Strong evidence','Not strong evidence after correcting for multiple tests','Proof','Irrelevant'],a:1,e:'With 20 variants a Bonferroni-style threshold is about 3.0, so 2.3 is not convincing.'},{q:'The best way to iterate is:',o:['Change several parameters at once','One hypothesis-driven change at a time, logged','Optimize on all data','Copy forum settings'],a:1,e:'Single, logged, hypothesis-driven changes preserve interpretability and limit data snooping.'}]},
 
 {t:'Forward testing, going live and monitoring',m:20,body:`
 ## Forward test (demo)
@@ -1853,7 +1853,7 @@ Go live with **0.25% to 0.5%** risk per trade for at least 30 trades. The aim is
 Create control limits from your bootstrap:
 - **Drawdown limit**: pause if live drawdown exceeds the 95th percentile of the bootstrap max drawdown.
 - **Rolling expectancy**: compute average R over the last 30 to 40 trades; flag if it falls two standard errors below the backtest expectancy.
-- **Adherence**: if below 90%, fix behaviour before judging the strategy.
+- **Adherence**: if below 90%, fix behavior before judging the strategy.
 - **Cost drift**: monitor spreads and slippage vs assumptions.
 
 ## Why edges decay
@@ -1886,7 +1886,7 @@ Two uncorrelated edges produce a smoother combined equity curve than either alon
 Diversification only works if strategies are genuinely different in **driver and timing**: a trend system and a range-reversal system, or one daily swing and one intraday session strategy on different pairs. Two EMA pullback variants on EUR/USD and GBP/USD are close to one strategy.
 
 ## Allocation
-Start with **equal risk** allocation. Cap combined open risk (portfolio heat) at your plan limit and count correlated trades together. Avoid over-optimising weights: estimation error swamps the benefit.
+Start with **equal risk** allocation. Cap combined open risk (portfolio heat) at your plan limit and count correlated trades together. Avoid over-optimizing weights: estimation error swamps the benefit.
 
 ## Retail capacity
 Capacity is not a constraint at retail size; your constraint is attention and discipline. One or two strategies you can execute perfectly beat five you execute poorly.
@@ -1906,11 +1906,11 @@ Complete in the Workbench:
 
 When all gates are green, you have what most traders never obtain: **evidence**. Keep monitoring. Edges are rented, not owned.
 
-> Try it: Open the [[Workbench|#bench]], click *Create from example*, and read through each tab. Then replace the example with your own idea. The example is a template for rigour, not a recommendation to trade it.
+> Try it: Open the [[Workbench|#bench]], click *Create from example*, and read through each tab. Then replace the example with your own idea. The example is a template for rigor, not a recommendation to trade it.
 `,qs:[{q:'Five strategies with equal volatility and pairwise correlation 0.7 reduce volatility to about:',o:['45%','67%','87%','100%'],a:2,e:'√((1+4×0.7)/5) = √0.76 ≈ 0.87, so diversification benefit is modest when correlation is high.'},{q:'Which combination provides the best diversification?',o:['Two EMA pullbacks on EUR/USD and GBP/USD','A trend strategy and a range-reversal strategy on different timeframes and pairs','Same strategy on 10 pairs','Same strategy with 10 indicators'],a:1,e:'Different drivers and regimes reduce correlation between strategy returns.'}]}
 ]});
 
-GLOSSARY=[['Ask (offer)','The price at which you can buy. Always higher than the bid.'],['ATR','Average True Range. Wilder-smoothed average of the true range, a volatility measure used for stops and sizing.'],['Base currency','The first currency in a pair; the one being bought or sold.'],['Basis (cross-currency)','Deviation from covered interest parity, reflecting USD funding demand.'],['Bid','The price at which you can sell.'],['Breakeven win rate','Win rate at which expectancy is zero for a given reward:risk: 1/(1+RR).'],['Carry trade','Borrowing a low-yield currency to hold a high-yield one, earning the rate differential.'],['CIP','Covered interest parity. The forward rate offsets the interest differential, leaving no arbitrage.'],['CFD','Contract for difference. A broker contract that tracks price without owning the asset.'],['CLS','Continuous Linked Settlement bank that settles both legs of FX trades simultaneously.'],['COT','Commitments of Traders report from the CFTC showing futures positioning.'],['Correlation','Statistical co-movement from −1 to +1.'],['Cross','A currency pair that excludes the US dollar (e.g. EUR/GBP).'],['Delta','Option sensitivity to a change in spot; roughly the hedge ratio.'],['Drawdown','Decline from an equity peak to a subsequent trough.'],['EMA','Exponential moving average, weighting recent prices more.'],['Expectancy','Average result per trade in R after costs.'],['FIFO','First in, first out. A US retail forex rule closing the oldest position first.'],['Fix (WM/Refinitiv)','Benchmark rate set around 4 pm London, used for valuation and benchmarked orders.'],['Forward points','The difference between forward and spot rates, reflecting the interest differential.'],['Gamma','Rate of change of delta with respect to spot.'],['Hawkish / dovish','Leaning toward tighter (hawkish) or looser (dovish) monetary policy.'],['Implementation shortfall','Difference between decision price and realised execution price, including costs.'],['Initial margin','Collateral required to open a position.'],['Kelly criterion','Growth-optimal bet fraction f* = p − (1−p)/b.'],['Last look','A liquidity provider\'s brief option to reject an order after receiving it.'],['Leverage','Notional divided by margin. Effective leverage is notional divided by equity.'],['Liquidity','Ease of trading size without moving price.'],['Lot','Standardised trade size: 100,000 (standard), 10,000 (mini), 1,000 (micro) units of base.'],['MAE / MFE','Maximum adverse / favourable excursion during a trade.'],['Margin call','Warning that equity relative to used margin is low; positions may be closed.'],['Market maker','Firm quoting two-way prices and earning the spread.'],['Monte Carlo simulation','Repeated random simulation of outcomes to estimate a distribution.'],['NDF','Non-deliverable forward, cash-settled in a convertible currency.'],['Notional','Full face value of a position.'],['OCO','One-cancels-other order pair.'],['OIS','Overnight index swap, used to infer expected policy rates.'],['Pip','Smallest standard price increment: 0.0001 (0.01 for JPY pairs).'],['Pipette','One tenth of a pip.'],['PPP','Purchasing power parity. Exchange rates adjust so price levels equalise over the long run.'],['Profit factor','Gross profits divided by gross losses.'],['Quote currency','The second currency in a pair; prices are expressed in it.'],['R-multiple','Trade result divided by initial risk.'],['Real yield','Nominal yield minus expected inflation.'],['Requote','A broker\'s new price offered when the original is no longer available.'],['Risk reversal','Price difference between equally out-of-the-money call and put; a gauge of skew and sentiment.'],['Rollover / swap','Interest credit or debit for holding past the daily cut-off.'],['RSI','Relative Strength Index. Momentum oscillator from 0 to 100.'],['Sharpe ratio','Mean excess return divided by standard deviation of returns.'],['Slippage','Difference between expected and executed price.'],['Spot','Trade settled in two business days (T+1 for USD/CAD).'],['Spread','Ask minus bid.'],['Stop-out','Forced closing of positions when margin level hits the broker\'s threshold.'],['Swap (FX swap)','Simultaneous spot and forward transaction in opposite directions.'],['Taylor rule','Benchmark policy rate formula based on inflation and output gaps.'],['t-statistic','Mean divided by its standard error.'],['Tick volume','Count of price changes in a bar; a proxy for activity in spot FX.'],['UIP','Uncovered interest parity: the high-yield currency should depreciate by the rate differential. It fails empirically.'],['VIX','Index of implied volatility on S&P 500 options.'],['Walk-forward analysis','Repeatedly optimise on a window and test on the next unseen block.'],['Yield curve','Yields across maturities. Its shape signals growth and policy expectations.']];
+GLOSSARY=[['Ask (offer)','The price at which you can buy. Always higher than the bid.'],['ATR','Average True Range. Wilder-smoothed average of the true range, a volatility measure used for stops and sizing.'],['Base currency','The first currency in a pair; the one being bought or sold.'],['Basis (cross-currency)','Deviation from covered interest parity, reflecting USD funding demand.'],['Bid','The price at which you can sell.'],['Breakeven win rate','Win rate at which expectancy is zero for a given reward:risk: 1/(1+RR).'],['Carry trade','Borrowing a low-yield currency to hold a high-yield one, earning the rate differential.'],['CIP','Covered interest parity. The forward rate offsets the interest differential, leaving no arbitrage.'],['CFD','Contract for difference. A broker contract that tracks price without owning the asset.'],['CLS','Continuous Linked Settlement bank that settles both legs of FX trades simultaneously.'],['COT','Commitments of Traders report from the CFTC showing futures positioning.'],['Correlation','Statistical co-movement from −1 to +1.'],['Cross','A currency pair that excludes the US dollar (e.g. EUR/GBP).'],['Delta','Option sensitivity to a change in spot; roughly the hedge ratio.'],['Drawdown','Decline from an equity peak to a subsequent trough.'],['EMA','Exponential moving average, weighting recent prices more.'],['Expectancy','Average result per trade in R after costs.'],['FIFO','First in, first out. A US retail forex rule closing the oldest position first.'],['Fix (WM/Refinitiv)','Benchmark rate set around 4 pm London, used for valuation and benchmarked orders.'],['Forward points','The difference between forward and spot rates, reflecting the interest differential.'],['Gamma','Rate of change of delta with respect to spot.'],['Hawkish / dovish','Leaning toward tighter (hawkish) or looser (dovish) monetary policy.'],['Implementation shortfall','Difference between decision price and realized execution price, including costs.'],['Initial margin','Collateral required to open a position.'],['Kelly criterion','Growth-optimal bet fraction f* = p − (1−p)/b.'],['Last look','A liquidity provider\'s brief option to reject an order after receiving it.'],['Leverage','Notional divided by margin. Effective leverage is notional divided by equity.'],['Liquidity','Ease of trading size without moving price.'],['Lot','Standardized trade size: 100,000 (standard), 10,000 (mini), 1,000 (micro) units of base.'],['MAE / MFE','Maximum adverse / favorable excursion during a trade.'],['Margin call','Warning that equity relative to used margin is low; positions may be closed.'],['Market maker','Firm quoting two-way prices and earning the spread.'],['Monte Carlo simulation','Repeated random simulation of outcomes to estimate a distribution.'],['NDF','Non-deliverable forward, cash-settled in a convertible currency.'],['Notional','Full face value of a position.'],['OCO','One-cancels-other order pair.'],['OIS','Overnight index swap, used to infer expected policy rates.'],['Pip','Smallest standard price increment: 0.0001 (0.01 for JPY pairs).'],['Pipette','One tenth of a pip.'],['PPP','Purchasing power parity. Exchange rates adjust so price levels equalize over the long run.'],['Profit factor','Gross profits divided by gross losses.'],['Quote currency','The second currency in a pair; prices are expressed in it.'],['R-multiple','Trade result divided by initial risk.'],['Real yield','Nominal yield minus expected inflation.'],['Requote','A broker\'s new price offered when the original is no longer available.'],['Risk reversal','Price difference between equally out-of-the-money call and put; a gauge of skew and sentiment.'],['Rollover / swap','Interest credit or debit for holding past the daily cut-off.'],['RSI','Relative Strength Index. Momentum oscillator from 0 to 100.'],['Sharpe ratio','Mean excess return divided by standard deviation of returns.'],['Slippage','Difference between expected and executed price.'],['Spot','Trade settled in two business days (T+1 for USD/CAD).'],['Spread','Ask minus bid.'],['Stop-out','Forced closing of positions when margin level hits the broker\'s threshold.'],['Swap (FX swap)','Simultaneous spot and forward transaction in opposite directions.'],['Taylor rule','Benchmark policy rate formula based on inflation and output gaps.'],['t-statistic','Mean divided by its standard error.'],['Tick volume','Count of price changes in a bar; a proxy for activity in spot FX.'],['UIP','Uncovered interest parity: the high-yield currency should depreciate by the rate differential. It fails empirically.'],['VIX','Index of implied volatility on S&P 500 options.'],['Walk-forward analysis','Repeatedly optimize on a window and test on the next unseen block.'],['Yield curve','Yields across maturities. Its shape signals growth and policy expectations.']];
 
 COURSES.push({id:7,level:'A',title:'Price Action, Auction Theory and Order Flow',hours:6,
 blurb:'Read markets as an auction: balance and imbalance, value and acceptance, liquidity and sweeps, range and trend days, and what order-flow tools can and cannot show in spot FX.',
@@ -2003,7 +2003,7 @@ When price breaks a boundary, attracts breakout traders and stops, and then **cl
 | Transition | Reduce size or stand aside | n/a |
 
 > Rule: Decide the regime **before** choosing the setup. Use ADX, range width vs ATR, and the last swings to label it, and write the label in your log.
-`,qs:[{q:'A breakout bar is most convincing when it:',o:['Has only a wick beyond the level','Closes beyond the level with range expansion and later holds on a retest','Appears at rollover','Is small'],a:1,e:'Close, expansion and acceptance are the best signs of genuine follow-through.'},{q:'Which tactic fits a well-defined range?',o:['Buy every breakout','Fade the edges with stops beyond the range','Hold through news','Remove stops'],a:1,e:'Ranges favour mean reversion at the edges, with a stop where the range is invalidated.'}]},
+`,qs:[{q:'A breakout bar is most convincing when it:',o:['Has only a wick beyond the level','Closes beyond the level with range expansion and later holds on a retest','Appears at rollover','Is small'],a:1,e:'Close, expansion and acceptance are the best signs of genuine follow-through.'},{q:'Which tactic fits a well-defined range?',o:['Buy every breakout','Fade the edges with stops beyond the range','Hold through news','Remove stops'],a:1,e:'Ranges favor mean reversion at the edges, with a stop where the range is invalidated.'}]},
 
 {t:'Trend legs, pullbacks and measured moves',m:16,body:`
 ## Anatomy of a trend
@@ -2023,7 +2023,7 @@ Trends move in **legs** (impulses) separated by **corrections** (pullbacks). Imp
 Targets can be projected: 1:1 leg equality; 127.2% and 161.8% extensions. Use them to check **reward:risk potential**, not as certainties. Many traders take partial profit at the first projected zone and trail the rest.
 
 ## Wyckoff cycle
-Wyckoff described markets in four phases: accumulation (range, absorption), markup (trend up), distribution (range, supply), markdown (trend down). It organises context: buy pullbacks in markup, avoid longs in distribution. The detail-level labels (springs, upthrusts) are subjective; the broad cycle is a useful regime map.
+Wyckoff described markets in four phases: accumulation (range, absorption), markup (trend up), distribution (range, supply), markdown (trend down). It organizes context: buy pullbacks in markup, avoid longs in distribution. The detail-level labels (springs, upthrusts) are subjective; the broad cycle is a useful regime map.
 
 ## Trailing and scaling
 - **Structure trail**: move the stop beyond the last swing low (long) on each new higher low.
@@ -2068,7 +2068,7 @@ A reasonable retail use: at a pre-defined level (from your levels work), watch f
 
 COURSES.push({id:8,level:'P',title:'Systematic and Quantitative Trading',hours:8,
 blurb:'The statistics and engineering behind systematic strategies: return distributions, Sharpe error bars, backtest design, multiple-testing corrections, factor strategies, volatility targeting and code.',
-outcomes:['Decompose a strategy into signal, sizing, execution and risk','Compute and interpret mean, variance, skew, kurtosis and autocorrelation of returns','Quantify the uncertainty in a Sharpe ratio','Design a backtest that avoids look-ahead, survivorship and cost errors','Explain carry, momentum and value factors and volatility targeting','Write a minimal vectorised backtest in Python'],
+outcomes:['Decompose a strategy into signal, sizing, execution and risk','Compute and interpret mean, variance, skew, kurtosis and autocorrelation of returns','Quantify the uncertainty in a Sharpe ratio','Design a backtest that avoids look-ahead, survivorship and cost errors','Explain carry, momentum and value factors and volatility targeting','Write a minimal vectorized backtest in Python'],
 lessons:[
 {t:'Anatomy of a systematic strategy',m:16,body:`
 ## Four components
@@ -2102,7 +2102,7 @@ A *discretionary* trader is a system whose rules live in their head. If you cann
 
 ## Retail realities
 Retail systematic traders face: higher costs, limited instruments, broker-specific data, and psychological execution. Advantages: no capacity limits, flexibility, no career risk. Design for them.
-`,qs:[{q:'The Fundamental Law implies that doubling independent bets (same skill) raises information ratio by about:',o:['2×','1.41×','4×','No change'],a:1,e:'IR ≈ IC × √breadth, so doubling breadth multiplies IR by √2.'},{q:'Which component is often ignored but decisive?',o:['Colour theme','Sizing and costs','Chart type','Broker logo'],a:1,e:'Costs and sizing can turn a good signal into a loser or a modest signal into a viable strategy.'}]},
+`,qs:[{q:'The Fundamental Law implies that doubling independent bets (same skill) raises information ratio by about:',o:['2×','1.41×','4×','No change'],a:1,e:'IR ≈ IC × √breadth, so doubling breadth multiplies IR by √2.'},{q:'Which component is often ignored but decisive?',o:['Color theme','Sizing and costs','Chart type','Broker logo'],a:1,e:'Costs and sizing can turn a good signal into a loser or a modest signal into a viable strategy.'}]},
 
 {t:'Statistics for traders',m:22,body:`
 ## Returns
@@ -2125,7 +2125,7 @@ For n independent observations, the standard error of the mean is σ / √n. A 9
 ## The Sharpe ratio has big error bars
 > Formula: SE(Sharpe, annual) ≈ √((1 + 0.5 × SR²) ÷ T), T in years.
 
-A strategy with annualised Sharpe 1.0 after 5 years has SE ≈ √(1.5 / 5) = 0.55. The 95% interval is roughly 1.0 ± 1.07, i.e. about −0.07 to 2.07, so even a respectable Sharpe is statistically fragile over five years. To be 95% sure that SR > 0 you typically need SR × √T ≳ 2: for SR = 0.5, T ≈ 16 years.
+A strategy with annualized Sharpe 1.0 after 5 years has SE ≈ √(1.5 / 5) = 0.55. The 95% interval is roughly 1.0 ± 1.07, i.e. about −0.07 to 2.07, so even a respectable Sharpe is statistically fragile over five years. To be 95% sure that SR > 0 you typically need SR × √T ≳ 2: for SR = 0.5, T ≈ 16 years.
 
 ## Autocorrelation
 Serial correlation of returns (or trade outcomes) breaks the independence assumption behind standard errors and simple Monte Carlo. Trend systems have positively autocorrelated returns at some horizons; losses can **cluster**. Check by computing correlation between each trade and the next; use block bootstrap if significant.
@@ -2138,8 +2138,8 @@ FX volatility and correlations change with policy and risk regimes. A statistica
 
 {t:'Backtesting design and pitfalls',m:22,body:`
 ## Engines
-- **Vectorised**: operate on entire arrays (pandas). Fast, simple, good for daily rules; poor at path-dependent details (intrabar stop/target order, partial fills).
-- **Event-driven**: step through bars or ticks, simulate orders. Slower, more realistic. Needed for intrabar management and execution modelling.
+- **Vectorized**: operate on entire arrays (pandas). Fast, simple, good for daily rules; poor at path-dependent details (intrabar stop/target order, partial fills).
+- **Event-driven**: step through bars or ticks, simulate orders. Slower, more realistic. Needed for intrabar management and execution modeling.
 
 ## Data issues
 - **Broker-specific feeds**: prices differ across brokers (spreads, timestamps, server-time offsets).
@@ -2161,7 +2161,7 @@ FX volatility and correlations change with policy and risk regimes. A statistica
 ## Overfitting corrections
 Test many variants and the best will look good by chance. Corrections:
 - **Hold-out / out-of-sample** (used once).
-- **Walk-forward analysis**: optimise in a rolling window, test the next block.
+- **Walk-forward analysis**: optimize in a rolling window, test the next block.
 - **Deflated Sharpe ratio** (Bailey and López de Prado, 2014): adjusts the Sharpe for the number of trials and non-normality.
 - **White's Reality Check / Hansen's SPA**: test whether the best of many rules beats a benchmark after accounting for data snooping.
 - **Purged cross-validation** for time-series.
@@ -2179,9 +2179,9 @@ Record dataset, date range, parameter values, number of variants tested, cost as
 | Metric | Formula | Notes |
 |---|---|---|
 | CAGR | (End / Start)^(1/years) − 1 | Compounded growth |
-| Volatility | σ(returns) × √periods | Annualise: daily × √252 |
-| Sharpe | (mean return − risk-free) ÷ σ, annualised | Penalises upside volatility too |
-| Sortino | (mean − target) ÷ downside deviation | Penalises only downside |
+| Volatility | σ(returns) × √periods | Annualize: daily × √252 |
+| Sharpe | (mean return − risk-free) ÷ σ, annualized | Penalizes upside volatility too |
+| Sortino | (mean − target) ÷ downside deviation | Penalizes only downside |
 | Max drawdown | max(peak − trough) ÷ peak | Worst peak-to-trough |
 | Calmar | CAGR ÷ max drawdown | Return per unit of worst pain |
 | Profit factor | Gross profit ÷ gross loss | Trade-based |
@@ -2225,10 +2225,10 @@ Academic evidence: carry (e.g. Lustig, Roussanov and Verdelhan 2011), momentum (
 Carry and momentum have different crash profiles: carry crashes in risk-off spikes; trend can profit by shorting the crashing high-yielders but loses at turning points. Their low correlation produces better combined risk-adjusted returns than either alone.
 
 ## Volatility targeting
-Scale each position inversely to its realised volatility so every position contributes similar risk:
+Scale each position inversely to its realized volatility so every position contributes similar risk:
 > Formula: position size = (target volatility × capital) ÷ (instrument volatility × price × contract size)
 
-When vol rises, exposure shrinks; when vol falls, exposure grows. This stabilises risk and tends to improve Sharpe by reducing exposure before drawdown clusters. It is the quantitative version of "risk 1R per trade with an ATR stop".
+When vol rises, exposure shrinks; when vol falls, exposure grows. This stabilizes risk and tends to improve Sharpe by reducing exposure before drawdown clusters. It is the quantitative version of "risk 1R per trade with an ATR stop".
 
 ## Currency strength as a factor lens
 The strength meter ranks currencies by their performance against all others, a simple cross-sectional momentum proxy.
@@ -2236,8 +2236,8 @@ The strength meter ranks currencies by their performance against all others, a s
 {{tool:strength}}
 
 ## Practical constraints for retail
-- Rebalance weekly or monthly to minimise costs.
-- Use swap-cost-aware carry (retail swaps include markup and often penalise carry).
+- Rebalance weekly or monthly to minimize costs.
+- Use swap-cost-aware carry (retail swaps include markup and often penalize carry).
 - Limit leverage; carry portfolios can lose 10 to 20% in a few days of crisis.
 - Always include a volatility or drawdown **filter**.
 `,qs:[{q:'Volatility targeting reduces position size when:',o:['Volatility falls','Volatility rises','Spreads narrow','Trends form'],a:1,e:'Position size is inversely proportional to volatility, so exposure shrinks as vol rises.'},{q:'Which pair of factors are often combined because of different crash profiles?',o:['Carry and trend/momentum','Carry and carry','Spread and slippage','RSI and Stochastic'],a:0,e:'Carry crashes in risk-off; trend can adapt. Combining them diversifies.'}]},
@@ -2249,14 +2249,14 @@ Code gives you thousands of tests, exact reproducibility and Monte Carlo at will
 ## Data
 Free and low-cost sources include broker exports (MetaTrader), Dukascopy historical downloads, and market data APIs. Always check what price (bid/mid/ask) and time zone you have.
 
-## A vectorised trend backtest (illustrative)
+## A vectorized trend backtest (illustrative)
 <<<code
 import pandas as pd, numpy as np
 
 # df: DataFrame indexed by date with a 'close' column (daily EUR/USD)
 df = pd.read_csv("eurusd_daily.csv", parse_dates=["date"], index_col="date")
 
-fast, slow = 50, 200                   # fix before testing, do not optimise
+fast, slow = 50, 200                   # fix before testing, do not optimize
 df["ma_fast"] = df["close"].rolling(fast).mean()
 df["ma_slow"] = df["close"].rolling(slow).mean()
 
@@ -2302,13 +2302,13 @@ print("95% CI:", np.percentile(means, [2.5, 97.5]))
 - Monitor connectivity and unexpected positions; automated systems fail in boring ways.
 - Do not run code from untrusted sources against a live account.
 
-> Key idea: The code is the easy part. Honest data handling, cost modelling and statistics are what determine whether the result means anything.
-`,qs:[{q:'Why shift the position by one period in a vectorised backtest?',o:['Reduce spreads','Avoid look-ahead: today\'s signal cannot earn today\'s return','Speed','Convention only'],a:1,e:'A signal computed at the close can only be traded afterwards, so it earns the next period\'s return.'},{q:'Before trading an automated system live, you should:',o:['Go all-in','Paper trade, add kill switches and monitor','Disable stops','Use maximum leverage'],a:1,e:'Automation magnifies errors, so testing and safeguards are essential.'}]}
+> Key idea: The code is the easy part. Honest data handling, cost modeling and statistics are what determine whether the result means anything.
+`,qs:[{q:'Why shift the position by one period in a vectorized backtest?',o:['Reduce spreads','Avoid look-ahead: today\'s signal cannot earn today\'s return','Speed','Convention only'],a:1,e:'A signal computed at the close can only be traded afterwards, so it earns the next period\'s return.'},{q:'Before trading an automated system live, you should:',o:['Go all-in','Paper trade, add kill switches and monitor','Disable stops','Use maximum leverage'],a:1,e:'Automation magnifies errors, so testing and safeguards are essential.'}]}
 ]});
 
 COURSES.push({id:9,level:'P',title:'FX Options and Volatility',hours:7,
 blurb:'How professionals price and trade volatility: option mechanics, Garman-Kohlhagen pricing, Greeks, delta hedging, risk reversals and butterflies, and what the options market tells a spot trader.',
-outcomes:['Read FX option quotes, payoffs and conventions','Price vanilla options and compute Greeks','Explain gamma/theta and the realised-versus-implied volatility trade-off','Interpret 25-delta risk reversals, butterflies and the term structure','Convert implied volatility into expected ranges and touch probabilities'],
+outcomes:['Read FX option quotes, payoffs and conventions','Price vanilla options and compute Greeks','Explain gamma/theta and the realized-versus-implied volatility trade-off','Interpret 25-delta risk reversals, butterflies and the term structure','Convert implied volatility into expected ranges and touch probabilities'],
 lessons:[
 {t:'FX option basics and conventions',m:18,body:`
 ## Anatomy
@@ -2330,7 +2330,7 @@ An option gives the buyer the right, not the obligation, to exchange currencies 
 **Intrinsic value** = max(spot − strike, 0) for a call. **Time value** = premium − intrinsic value. **Moneyness**: in-the-money (ITM), at-the-money (ATM), out-of-the-money (OTM).
 
 ## Premium quoting
-Premium can be quoted in pips of the premium currency, percent of notional, or in volatility terms. Dealers quote **volatility**, not price: "EUR/USD one-month ATM at 7.2" means an implied annualised volatility of 7.2%, which maps to a price through the model.
+Premium can be quoted in pips of the premium currency, percent of notional, or in volatility terms. Dealers quote **volatility**, not price: "EUR/USD one-month ATM at 7.2" means an implied annualized volatility of 7.2%, which maps to a price through the model.
 
 ## Exotics you will encounter
 - **Barrier (knock-out/knock-in)** options: cheaper because they die or activate at a barrier. Large barriers near spot create **barrier risk**: dealers hedging them can push price into the barrier.
@@ -2392,10 +2392,10 @@ GK assumes constant volatility and lognormal returns. Real FX has **fat tails** 
 Higher-order: **vanna** (delta's sensitivity to vol), **volga/vomma** (vega's sensitivity to vol): important for pricing smile products.
 
 ## Delta hedging
-A dealer who sells you a call will hold roughly Δ units of the base currency to neutralise first-order spot risk. As spot moves, delta changes (gamma), requiring re-hedging: buy as spot rises, sell as it falls (for a short-gamma dealer, this is trend-following hedging that can amplify moves; for a long-gamma dealer, it dampens them).
+A dealer who sells you a call will hold roughly Δ units of the base currency to neutralize first-order spot risk. As spot moves, delta changes (gamma), requiring re-hedging: buy as spot rises, sell as it falls (for a short-gamma dealer, this is trend-following hedging that can amplify moves; for a long-gamma dealer, it dampens them).
 
 ## Gamma-theta trade-off
-A **delta-hedged long option** profits when realised volatility exceeds implied and loses time decay otherwise. Over a small interval:
+A **delta-hedged long option** profits when realized volatility exceeds implied and loses time decay otherwise. Over a small interval:
 > Formula: P&L ≈ ½ × Γ × S² × (σ_realised² − σ_implied²) × dt
 
 The break-even daily move is therefore σ_implied / √252 (or /√365 under calendar-day convention). If EUR/USD one-week implied is 7% (≈ 0.44% per day by 7/√252) and it moves 0.7% every day, the long-gamma holder earns; if it moves 0.2%, theta wins.
@@ -2406,8 +2406,8 @@ In FX, delta conventions vary: **spot delta**, **forward delta**, and **premium-
 ## Gamma and market dynamics
 Large option expiries and barriers near spot concentrate gamma. Dealers hedging a large short-gamma position near a strike must sell as price falls and buy as it rises, which can create sharp, mechanical moves around expiry or barrier touches. This is a flow explanation for pinning and for sudden breaks after a barrier is hit.
 
-> Key idea: Every option position is a bet on **realised volatility versus implied volatility** (plus direction if unhedged). Most of the options world's vocabulary reduces to that comparison.
-`,qs:[{q:'Gamma is largest for:',o:['Deep ITM long-dated','ATM short-dated options','Deep OTM long-dated','Futures'],a:1,e:'ATM options near expiry have rapidly changing delta.'},{q:'A delta-hedged long option profits when:',o:['Realised volatility exceeds implied','Implied equals zero','Spot never moves','Interest rates fall'],a:0,e:'Gamma gains from large realised moves exceed theta decay only if realised exceeds implied.'}]},
+> Key idea: Every option position is a bet on **realized volatility versus implied volatility** (plus direction if unhedged). Most of the options world's vocabulary reduces to that comparison.
+`,qs:[{q:'Gamma is largest for:',o:['Deep ITM long-dated','ATM short-dated options','Deep OTM long-dated','Futures'],a:1,e:'ATM options near expiry have rapidly changing delta.'},{q:'A delta-hedged long option profits when:',o:['Realized volatility exceeds implied','Implied equals zero','Spot never moves','Interest rates fall'],a:0,e:'Gamma gains from large realized moves exceed theta decay only if realized exceeds implied.'}]},
 
 {t:'The volatility surface: risk reversals and butterflies',m:22,body:`
 ## Beyond a single vol
@@ -2431,8 +2431,8 @@ Returns have fatter tails than the model's normal, so OTM options are priced at 
 - **Inverted** (short-dated higher): an event is near or the market is stressed. Event premium: the day of a central bank meeting, overnight vols spike.
 - **Event pricing**: a one-week vol ahead of a tier-1 event contains extra variance; you can back out the implied event move.
 
-## Implied versus realised
-Over long samples, implied volatility on average exceeds subsequent realised volatility (the **variance risk premium**): selling options earns that premium but suffers rare, large losses. Many retail option sellers show steady gains until a shock.
+## Implied versus realized
+Over long samples, implied volatility on average exceeds subsequent realized volatility (the **variance risk premium**): selling options earns that premium but suffers rare, large losses. Many retail option sellers show steady gains until a shock.
 
 ## Using the surface as a spot trader
 1. **Level**: ATM vol tells you how big a normal range is.
@@ -2443,7 +2443,7 @@ Over long samples, implied volatility on average exceeds subsequent realised vol
 
 {t:'Using volatility information in spot trading',m:20,body:`
 ## Expected move
-Implied volatility is an annualised standard deviation. Convert it to a one-standard-deviation expected move over a horizon:
+Implied volatility is an annualized standard deviation. Convert it to a one-standard-deviation expected move over a horizon:
 > Formula: 1σ move = S × σ_implied × √(days/365)   (daily using trading days: σ/√252)
 
 {{tool:expmove}}
@@ -2457,7 +2457,7 @@ Probability of **touching** a level is about twice the probability of finishing 
 1. **Target sanity**: is your 3R target inside or beyond the 1σ range for your holding period?
 2. **Stop sizing**: a stop narrower than the 1σ move for the holding period will be hit by noise often.
 3. **Event decisions**: if the event-implied move is 80 pips and your stop is 40, noise may stop you out.
-4. **Regime**: if realised vol is well below implied, ranges are likely tight (or the market is under-reacting). If realised exceeds implied, trends can persist.
+4. **Regime**: if realized vol is well below implied, ranges are likely tight (or the market is under-reacting). If realized exceeds implied, trends can persist.
 5. **Vol cones**: compare current vol with its historical percentile; very low vol percentiles tend to precede expansion (not timing, just a regime hint).
 
 ## Expiries and barriers
@@ -2472,7 +2472,7 @@ Buying options limits risk to premium but suffers theta; selling options collect
 
 COURSES.push({id:10,level:'P',title:'Intermarket Analysis, Rates and Cross-Asset Flows',hours:6,
 blurb:'Rate futures and curves, the dollar and the global funding system, commodity linkages, equity-volatility regimes, and relative-value construction across currencies.',
-outcomes:['Convert rate-futures prices into market-implied policy paths','Explain the dollar funding system, cross-currency basis and swap lines','Map commodities and terms of trade to currencies, with caveats','Detect risk regimes and recognise when correlations break','Construct relative-value trades using currency strength and pair selection'],
+outcomes:['Convert rate-futures prices into market-implied policy paths','Explain the dollar funding system, cross-currency basis and swap lines','Map commodities and terms of trade to currencies, with caveats','Detect risk regimes and recognize when correlations break','Construct relative-value trades using currency strength and pair selection'],
 lessons:[
 {t:'Rate futures, curves and implied policy paths',m:20,body:`
 ## Reading rate futures
@@ -2591,8 +2591,8 @@ JPY (and CHF) often serve as **funding currencies**: investors borrow them to bu
 
 ## Detecting regimes
 1. **Rolling correlation** between a pair and equities (e.g. 30 and 90 days).
-2. **Volatility percentiles**: compare current realised/implied vol to 1-year range.
-3. **Cluster behaviour**: do high-yielders fall together while JPY and CHF rise?
+2. **Volatility percentiles**: compare current realized/implied vol to 1-year range.
+3. **Cluster behavior**: do high-yielders fall together while JPY and CHF rise?
 4. Use rules: e.g. trade carry only when VIX < its 50-day average.
 
 ## When the playbook breaks
@@ -2636,7 +2636,7 @@ If three of your positions are short USD, a hedge can be a long USD position in 
 
 COURSES.push({id:12,level:'A',title:'FX Crises and Case Studies',hours:5,
 blurb:'Seven landmark episodes, from the 1992 pound crisis to the 2024 yen carry unwind, with the mechanism, the market structure and the concrete lessons for risk and strategy design.',
-outcomes:['Explain why pegs, floors and policy conflicts produce asymmetric, gappy outcomes','Recognise carry-unwind and funding-stress signatures','Quantify how gaps and weekend or thin-hour events defeat stops','Extract concrete rules for sizing, event risk and correlation from each case'],
+outcomes:['Explain why pegs, floors and policy conflicts produce asymmetric, gappy outcomes','Recognize carry-unwind and funding-stress signatures','Quantify how gaps and weekend or thin-hour events defeat stops','Extract concrete rules for sizing, event risk and correlation from each case'],
 lessons:[
 {t:'Black Wednesday, 1992: when a peg breaks',m:14,body:`
 > Case: Pound sterling leaves the European Exchange Rate Mechanism, 16 September 1992.
@@ -2671,7 +2671,7 @@ The US dollar surged in the first half of the 1980s on high US interest rates an
 Finance ministers of the G5 (US, Japan, West Germany, France, UK) agreed to coordinate to bring the dollar lower, including intervention. Over the following two years the dollar fell sharply against the yen and the mark (USD/JPY fell from the 240 area before the meeting to roughly 150 by early 1987).
 
 ## Louvre (February 1987)
-The G6 agreed the dollar had fallen far enough and pledged to stabilise rates around prevailing levels. Stability proved temporary; the 1987 equity crash followed in October.
+The G6 agreed the dollar had fallen far enough and pledged to stabilize rates around prevailing levels. Stability proved temporary; the 1987 equity crash followed in October.
 
 ## Mechanism
 - A **credible, coordinated, public** policy signal changed expectations, and flows followed.
@@ -2697,7 +2697,7 @@ From the summer of 2008, as bank failures spread, volatility spiked and funding 
 ## Mechanism
 - **Leverage plus crowding plus low volatility** created a fragile equilibrium.
 - When volatility rose, risk limits forced simultaneous deleveraging: correlated moves across carry pairs.
-- Dollar funding demand overwhelmed the "dollar is the problem" narrative: USD rose despite the US being the epicentre.
+- Dollar funding demand overwhelmed the "dollar is the problem" narrative: USD rose despite the US being the epicenter.
 
 ## Lessons
 1. **Correlations go to one in a crisis.** Multiple carry positions are one position.
@@ -2740,7 +2740,7 @@ Some retail brokers and clients suffered **negative balances**; several brokers 
 > Case: Sterling on referendum night (23 to 24 June 2016) and the flash crash of 7 October 2016.
 
 ## Referendum night
-Polls and betting markets had favoured "Remain". As results came in overnight, GBP/USD fell from roughly 1.50 to a low of about 1.32 within hours, a drop of about 8 to 10%, the largest daily fall for a major currency in decades. Spreads widened enormously and some brokers suspended trading.
+Polls and betting markets had favored "Remain". As results came in overnight, GBP/USD fell from roughly 1.50 to a low of about 1.32 within hours, a drop of about 8 to 10%, the largest daily fall for a major currency in decades. Spreads widened enormously and some brokers suspended trading.
 
 ## Flash crash, 7 October 2016
 In thin Asian-session hours, GBP/USD dropped about 6% in a few minutes (from roughly 1.26 to the 1.18 area on some feeds) and recovered most of it almost immediately. Contributing factors cited in the Bank for International Settlements' report included algorithmic trading, thin liquidity, and news-driven selling of sterling. It illustrated how **fast, automated markets can gap even without a policy decision**.
@@ -2790,7 +2790,7 @@ The Bank of Japan raised its policy rate to about 0.25% on 31 July 2024. US data
 > Case: The COVID-19 liquidity shock.
 
 ## Sequence
-In late February and March 2020 equity markets fell rapidly as the pandemic spread. Volatility reached levels last seen in 2008. Investors sold assets, including US Treasuries and gold at times, to raise cash. The US dollar index rose by roughly 8% within a couple of weeks in March. Cross-currency basis spreads widened sharply, indicating dollar scarcity. The Federal Reserve cut rates to near zero and, in mid-March, expanded and enhanced its dollar swap lines with major central banks and added other central banks to the programme. Dollar strength then reversed over the following months.
+In late February and March 2020 equity markets fell rapidly as the pandemic spread. Volatility reached levels last seen in 2008. Investors sold assets, including US Treasuries and gold at times, to raise cash. The US dollar index rose by roughly 8% within a couple of weeks in March. Cross-currency basis spreads widened sharply, indicating dollar scarcity. The Federal Reserve cut rates to near zero and, in mid-March, expanded and enhanced its dollar swap lines with major central banks and added other central banks to the program. Dollar strength then reversed over the following months.
 
 ## Market microstructure
 Spreads in major pairs widened, and exotic pairs became nearly untradable at times. Reported prices at some brokers deviated from interbank levels. Even safe-haven JPY and CHF moved inconsistently as multiple forces collided.
@@ -2821,7 +2821,7 @@ Spreads in major pairs widened, and exotic pairs became nearly untradable at tim
 
 COURSES.push({id:13,level:'C',title:'Trading as a Business: Regulation, Tax, Scams and Careers',hours:4,
 blurb:'The non-chart half of trading: regulators and protections, tax treatment, realistic return and capital planning, how to spot scams and prop-firm traps, and the institutional career landscape.',
-outcomes:['Verify a broker\'s regulatory status and understand what protection it gives','Understand the broad shape of US forex tax treatment and what records to keep','Plan capital, expectations and drawdown budgets realistically','Recognise the common scams and sales patterns in retail trading','Map institutional FX roles and the skills they require'],
+outcomes:['Verify a broker\'s regulatory status and understand what protection it gives','Understand the broad shape of US forex tax treatment and what records to keep','Plan capital, expectations and drawdown budgets realistically','Recognize the common scams and sales patterns in retail trading','Map institutional FX roles and the skills they require'],
 lessons:[
 {t:'The regulatory landscape and what protection means',m:14,body:`
 *General information, not legal advice. Rules change; verify with the regulator.*
@@ -2831,7 +2831,7 @@ lessons:[
 |---|---|---|
 | United States | CFTC and NFA | Retail forex dealers must register as RFEDs, minimum capital, leverage caps (50:1 majors, 20:1 minors), many brokers apply FIFO and no-hedging rules |
 | United Kingdom | FCA | Leverage limits (30:1 majors), negative balance protection, standard risk warnings |
-| European Union | National regulators under ESMA rules (e.g. CySEC, BaFin) | Leverage limits, negative balance protection, bonus ban, standardised risk warnings |
+| European Union | National regulators under ESMA rules (e.g. CySEC, BaFin) | Leverage limits, negative balance protection, bonus ban, standardized risk warnings |
 | Australia | ASIC | Leverage limits introduced in 2021, protections for retail clients |
 | Offshore jurisdictions | Varied, often weak | High leverage, limited recourse |
 
@@ -2851,7 +2851,7 @@ Regulators cap retail leverage because data from brokers consistently show that 
 
 ## Personal responsibility
 You are also responsible for compliance in your own jurisdiction: some regions restrict certain products (CFDs in the US), and cross-border accounts can have tax and legal consequences.
-`,qs:[{q:'Regulation primarily provides:',o:['Guaranteed profits','Conduct rules, capital requirements and recourse, not protection from trading losses','Zero slippage','Free data'],a:1,e:'Regulation reduces counterparty and conduct risk but not market risk.'},{q:'A broker\'s website says it is regulated. Best verification step?',o:['Trust the banner','Check the regulator\'s own register for that specific legal entity','Ask in a chat group','Check follower counts'],a:1,e:'Confirm the licence and entity directly with the regulator.'}]},
+`,qs:[{q:'Regulation primarily provides:',o:['Guaranteed profits','Conduct rules, capital requirements and recourse, not protection from trading losses','Zero slippage','Free data'],a:1,e:'Regulation reduces counterparty and conduct risk but not market risk.'},{q:'A broker\'s website says it is regulated. Best verification step?',o:['Trust the banner','Check the regulator\'s own register for that specific legal entity','Ask in a chat group','Check follower counts'],a:1,e:'Confirm the license and entity directly with the regulator.'}]},
 
 {t:'Taxes and record keeping (US-focused overview)',m:14,body:`
 *General information, not tax advice. Rules differ by country and change; consult a qualified tax professional.*
@@ -2919,7 +2919,7 @@ Fill in the business plan table in a document, store it with your [[Workbench|#b
 `,qs:[{q:'0.5% risk, 0.2R expectancy, 200 trades per year gives roughly what annual return (before costs)?',o:['2%','10%','20%','100%'],a:2,e:'0.5% × 0.2 × 200 = 20%.'},{q:'To produce $50,000 per year at a 10% net return you need about:',o:['$50,000','$150,000','$500,000','$5 million'],a:2,e:'$50,000 ÷ 0.10 = $500,000.'}]},
 
 {t:'Scams, hype and prop-firm reality',m:16,body:`
-## Patterns to recognise
+## Patterns to recognize
 | Pattern | How it works | Red flags |
 |---|---|---|
 | Signal sellers / "gurus" | Sell trade calls, courses, mentorships | Screenshots instead of audited records, lifestyle marketing, no losing trades shown |
@@ -2934,7 +2934,7 @@ Fill in the business plan table in a document, store it with your [[Workbench|#b
 Proprietary trading "challenge" firms let traders pay a fee to attempt an evaluation (profit target, max drawdown) and then receive a share of profits on a funded account.
 - **The model**: many evaluation fees are paid and most participants fail; the firm's revenue often comes largely from fees. Check how the firm actually earns and whether "funded" accounts are real or simulated.
 - **Read the rules**: daily loss limits, trailing drawdowns, consistency rules, restricted news trading, payout conditions.
-- **Do the maths**: if the pass probability is p and the fee is F, the expected cost of getting funded is roughly F ÷ p, before considering payout thresholds.
+- **Do the math**: if the pass probability is p and the fee is F, the expected cost of getting funded is roughly F ÷ p, before considering payout thresholds.
 - Treat it as a **paid test**, not an investment, and never let it replace sound risk practice.
 
 ## How to evaluate any performance claim
@@ -2972,14 +2972,14 @@ Banks and funds impose **risk limits** (position limits, VaR, stop-loss levels p
 - Communication and clear reasoning under uncertainty.
 - Evidence of process: a documented, tested approach (your Workbench record is exactly that).
 
-## Credentials and licences (general)
+## Credentials and licenses (general)
 Common professional credentials include the **CFA** (investment analysis), **FRM** (risk management) and **CMT** (technical analysis). In the US, associated persons of retail forex firms and futures intermediaries take NFA/FINRA-administered exams such as the **Series 34** (retail off-exchange forex) and **Series 3** (futures). Requirements vary by role and jurisdiction.
 
 ## Paths from retail to professional
 1. Build a verifiable, documented process and statistics.
 2. Learn institutional concepts (rates, options, execution) via courses like these.
 3. Network, and consider roles in corporate treasury, fintech, brokerage research, or analytics before front-office trading.
-4. Competitions and prop-firm programmes can serve as evidence, but evaluate the cost and terms carefully.
+4. Competitions and prop-firm programs can serve as evidence, but evaluate the cost and terms carefully.
 
 ## Staying a retail trader
 Perfectly fine. The aim is to be **a good risk manager with a tested process**. The edge of a professional is infrastructure, capital and information; the edge of a disciplined retail trader is flexibility, patience and zero career risk.
@@ -2988,12 +2988,12 @@ Perfectly fine. The aim is to be **a good risk manager with a tested process**. 
 
 /* ---- strategy templates (used by Course 14 widgets) ---- */
 const TPL=[
-{name:'D1 Donchian breakout trend',rules:{market:'EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF (trade several for breadth)',tf:'D1 only',edge:'Currency trends persist because policy cycles, capital flows and hedging programmes unfold over weeks and months. Breakouts from long ranges capture the early part of such moves. Counterparties: mean-reverting traders and hedgers who sell strength too early.',setup:'Price closes at a new 55-day high (long) or 55-day low (short). Skip if the close is within 1.5 × ATR(20) of a major opposing weekly level.',trigger:'Enter at the next D1 open after the qualifying close.',stop:'Initial stop 2 × ATR(20) from entry. Trail to the highest close minus 3 × ATR(20) (long) or lowest close plus 3 × ATR (short). Never widen.',target:'No fixed target. Exit when price closes beyond the 20-day low (long) or 20-day high (short), or the trailing stop is hit.',risk:'0.5% per trade. Max 4 open trades. Correlated USD trades count together: combined open risk ≤ 2%.',filters:'Skip if spread > 5% of the stop distance. Optional: no new entries within 24 hours of the currency\'s central bank meeting.',review:'Expect win rate of 30 to 40% with long losing streaks. Judge only on 100+ trades. Kill or rework if live drawdown exceeds the backtest bootstrap 95th percentile.'}},
+{name:'D1 Donchian breakout trend',rules:{market:'EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF (trade several for breadth)',tf:'D1 only',edge:'Currency trends persist because policy cycles, capital flows and hedging programs unfold over weeks and months. Breakouts from long ranges capture the early part of such moves. Counterparties: mean-reverting traders and hedgers who sell strength too early.',setup:'Price closes at a new 55-day high (long) or 55-day low (short). Skip if the close is within 1.5 × ATR(20) of a major opposing weekly level.',trigger:'Enter at the next D1 open after the qualifying close.',stop:'Initial stop 2 × ATR(20) from entry. Trail to the highest close minus 3 × ATR(20) (long) or lowest close plus 3 × ATR (short). Never widen.',target:'No fixed target. Exit when price closes beyond the 20-day low (long) or 20-day high (short), or the trailing stop is hit.',risk:'0.5% per trade. Max 4 open trades. Correlated USD trades count together: combined open risk ≤ 2%.',filters:'Skip if spread > 5% of the stop distance. Optional: no new entries within 24 hours of the currency\'s central bank meeting.',review:'Expect win rate of 30 to 40% with long losing streaks. Judge only on 100+ trades. Kill or rework if live drawdown exceeds the backtest bootstrap 95th percentile.'}},
 {name:'H4 trend pullback',rules:null},
 {name:'London breakout of the Asian range',rules:{market:'EURUSD, GBPUSD, EURJPY',tf:'H1 context, M15 execution',edge:'The Asian session often compresses price. London adds large liquidity (European banks, corporate hedging, funds) and stops cluster beyond the Asian extremes, producing a directional initial move more often than a coin flip, in some regimes.',setup:'Asian range = high/low between 00:00 and 07:00 UTC. Valid only if the range is between 0.4 and 1.0 × the daily ATR(14).',trigger:'At 07:00 UTC place buy-stop 1 pip above the range high and sell-stop 1 pip below the low as an OCO pair. Cancel the unfilled order when one triggers. Cancel both at 11:00 UTC.',stop:'Opposite side of the range, capped at 1.5 × ATR(H1). If the range is larger than 1 ATR, use the range midpoint.',target:'1.5R, or exit at 16:00 UTC, whichever comes first.',risk:'0.5% per trade, maximum 1 trade per pair per day, maximum 2 pairs per day.',filters:'No trade on bank holidays. Skip when tier-1 data for either currency is due within the first 2 hours of London. Skip if spread > 1.5 pips.',review:'Record the session time zone offset used. Check results by day of week and range size. Kill if 100-trade expectancy is below zero after costs.'}},
 {name:'Range mean reversion (low ADX)',rules:{market:'EURGBP, EURCHF-type quiet crosses, AUDNZD, USDCAD in ranges',tf:'H4 context, H1 entry',edge:'When no new information arrives, prices oscillate around fair value as liquidity providers and hedgers trade against short-term extremes. I earn the spread-like reversion premium, accepting occasional breakout losses.',setup:'ADX(14) on H4 below 20 and falling. Price touches or closes outside the Bollinger Band (20, 2) at a horizontal zone with at least 2 prior touches.',trigger:'RSI(14) < 30 (long) or > 70 (short) and the next H1 candle closes back inside the band.',stop:'1 × ATR(H1) beyond the signal extreme. Hard stop is mandatory. Never average down.',target:'Take 50% at the 20-period mean and the remainder at the opposite range edge, or exit after 24 bars.',risk:'0.25% to 0.5% per trade. Max 2 open positions. No more than 1 per currency.',filters:'Skip if ADX rises above 25 or in the 24 hours before the relevant central bank meeting. Skip after a daily range above 1.5 × ATR.',review:'High win rate with small winners: track the average loss in R and the worst loss. Kill if the average loss exceeds 1.5R or the strategy loses in two consecutive months of regime change.'}},
 {name:'Failed breakout / sweep reversal',rules:{market:'EURUSD, GBPUSD, USDJPY, AUDUSD',tf:'D1 for levels, H1 for entries',edge:'Stops cluster just beyond obvious highs and lows. When price trades through those levels and cannot hold, trapped breakout traders must exit, adding fuel to the reversal. The counterparty is the late breakout trader.',setup:'Mark the prior day high and low. Price trades beyond one by at least 0.1 × ATR(H1) and then closes back inside within 3 H1 bars.',trigger:'Enter at the next H1 open after the closing bar back inside the level.',stop:'Beyond the sweep extreme plus 0.2 × ATR(H1).',target:'The opposite extreme of the prior day range or 2R, whichever is closer.',risk:'0.5% per trade, maximum 2 per day.',filters:'Skip if D1 ADX > 30 and the sweep is in the direction of the trend. Skip within 30 minutes of tier-1 news. Skip if spread > 1.5 pips.',review:'Log whether the sweep occurred in London or New York. Segment results by session and by trend regime. Kill if 100-trade expectancy lower bound is below zero.'}},
-{name:'Weekly carry with trend filter',rules:{market:'AUDJPY, NZDJPY, GBPJPY, USDJPY (high-yield vs funding), check swap sign each week',tf:'D1 for trend and ATR, weekly review',edge:'High-yielding currencies earn a risk premium (carry) for bearing crash risk. A trend and volatility filter avoids the worst unwinds. The counterparty is the risk-averse hedger paying for insurance.',setup:'Swap on the long side is positive. Price above the 50-day average and 50-day slope positive. VIX below its 50-day average (or realised volatility below its 1-year median).',trigger:'Enter at Friday\'s close if conditions hold. Re-evaluate each Friday.',stop:'3 × ATR(D1) below entry. Exit immediately if D1 closes below the 50-day average or the VIX filter turns off two Fridays in a row.',target:'None. Hold while conditions remain true.',risk:'0.4% per trade. Treat all JPY crosses as one position: combined heat ≤ 1.2%. Reduce 50% after any 3% drawdown.',filters:'Skip entries ahead of Bank of Japan meetings. Do not hold through a central bank decision if the pair is within 2% of the highs of a crowded rally.',review:'Expect long periods of small gains and sudden losses. Judge by monthly returns, max drawdown, and whether stops and filters triggered before large unwinds.'}}
+{name:'Weekly carry with trend filter',rules:{market:'AUDJPY, NZDJPY, GBPJPY, USDJPY (high-yield vs funding), check swap sign each week',tf:'D1 for trend and ATR, weekly review',edge:'High-yielding currencies earn a risk premium (carry) for bearing crash risk. A trend and volatility filter avoids the worst unwinds. The counterparty is the risk-averse hedger paying for insurance.',setup:'Swap on the long side is positive. Price above the 50-day average and 50-day slope positive. VIX below its 50-day average (or realized volatility below its 1-year median).',trigger:'Enter at Friday\'s close if conditions hold. Re-evaluate each Friday.',stop:'3 × ATR(D1) below entry. Exit immediately if D1 closes below the 50-day average or the VIX filter turns off two Fridays in a row.',target:'None. Hold while conditions remain true.',risk:'0.4% per trade. Treat all JPY crosses as one position: combined heat ≤ 1.2%. Reduce 50% after any 3% drawdown.',filters:'Skip entries ahead of Bank of Japan meetings. Do not hold through a central bank decision if the pair is within 2% of the highs of a crowded rally.',review:'Expect long periods of small gains and sudden losses. Judge by monthly returns, max drawdown, and whether stops and filters triggered before large unwinds.'}}
 ];
 function makeTplWidget(i){return function(el){
   const t=TPL[i];el.innerHTML=`<h4>Template: ${esc(t.name)} <span class="pill">workbench</span></h4><p class="note" style="margin-top:0">Creates a new strategy in your [[Workbench|#bench]] with these rules filled in. It is a starting hypothesis to test and change, not a recommendation to trade it. The statistics you log decide whether it survives.</p><div class="row"><button class="btn primary" data-k="mk">Create in Workbench</button></div>`.replace('[[Workbench|#bench]]','<a href="#bench">Workbench</a>');
@@ -3157,7 +3157,7 @@ Win rate 40 to 50% with 1.5R winners if there is an edge; many days see a false 
 Instead of the pending-order version, require a **close** outside the range on M15, and enter on the retest. Fewer fakeouts, later entry.
 
 {{tool:tpl3}}
-`,qs:[{q:'A London-breakout test must handle which technical detail carefully?',o:['Logos','UTC time zones and daylight saving','Candle colours','Platform skin'],a:1,e:'Range and entry times depend on exact session hours that shift with daylight saving.'},{q:'The main risk to this system\'s edge is:',o:['No volatility','Whipsaws plus entry/stop slippage costs','Excess liquidity','Wide stops'],a:1,e:'Fakeouts and execution costs can erase a small edge.'}]},
+`,qs:[{q:'A London-breakout test must handle which technical detail carefully?',o:['Logos','UTC time zones and daylight saving','Candle colors','Platform skin'],a:1,e:'Range and entry times depend on exact session hours that shift with daylight saving.'},{q:'The main risk to this system\'s edge is:',o:['No volatility','Whipsaws plus entry/stop slippage costs','Excess liquidity','Wide stops'],a:1,e:'Fakeouts and execution costs can erase a small edge.'}]},
 
 {t:'Playbook 4: range mean reversion',m:16,body:`
 ## Thesis
@@ -3212,7 +3212,7 @@ Stops and breakout orders cluster beyond obvious highs and lows. A move through 
 | Risk | 0.5%, max 2 per day |
 
 ## Expected profile
-Win rate 40 to 55%, 1.5 to 2R winners. Stops are tight relative to the setup, so costs and slippage must be modelled carefully. Performance varies by session: London sweeps differ from New York sweeps.
+Win rate 40 to 55%, 1.5 to 2R winners. Stops are tight relative to the setup, so costs and slippage must be modeled carefully. Performance varies by session: London sweeps differ from New York sweeps.
 
 ## Key tests
 1. **Session split**: London vs New York vs Asian sweeps.
@@ -3246,7 +3246,7 @@ High-yield currencies earn a premium for bearing risk. Holding them against low-
 | Risk | 0.4% per trade; JPY crosses count as one position, heat ≤ 1.2% |
 
 ## Expected profile
-Long stretches of small gains, then a sharp drawdown during a risk-off unwind. Annualised Sharpe in historical studies of diversified carry has been modest (roughly 0.3 to 0.8) with fat left tails.
+Long stretches of small gains, then a sharp drawdown during a risk-off unwind. Annualized Sharpe in historical studies of diversified carry has been modest (roughly 0.3 to 0.8) with fat left tails.
 
 {{tool:fwd}}
 
@@ -3304,7 +3304,7 @@ Combined volatility: with two equal-risk systems and correlation 0.3, portfolio 
 Timeline varies. The gates matter more than the dates.
 
 > Rule: Do not add complexity until the current system has live evidence and you execute it with 90%+ adherence.
-`,qs:[{q:'When should you add a second system?',o:['Immediately','After the first passes the gates and you execute it well','When bored','After one winning week'],a:1,e:'A validated, well-executed first system provides a stable base.'},{q:'A good second system should differ in:',o:['Colour','Driver, timeframe or payoff shape','Broker','Platform'],a:1,e:'Different drivers and payoffs reduce correlation.'}]}
+`,qs:[{q:'When should you add a second system?',o:['Immediately','After the first passes the gates and you execute it well','When bored','After one winning week'],a:1,e:'A validated, well-executed first system provides a stable base.'},{q:'A good second system should differ in:',o:['Color','Driver, timeframe or payoff shape','Broker','Platform'],a:1,e:'Different drivers and payoffs reduce correlation.'}]}
 ]});
 
 COURSES.push({id:15,level:'A',title:'Event Trading Playbook: Data and Central Banks',hours:5,
@@ -3318,11 +3318,11 @@ lessons:[
 | **Pre-event** (hours to minutes before) | Liquidity thins, positioning adjusts, volatility compresses then rises | Spreads widen; avoid entering new swings |
 | **Release (T+0 to T+seconds)** | Algorithms trade the headline versus consensus | Slippage, requotes, platform lag |
 | **First reaction (T+seconds to minutes)** | Violent, often overshooting move | Stops can be hit and reversed |
-| **Interpretation (T+minutes to hours)** | Components, revisions, commentary analysed; rates and equities confirm or contradict | Cleaner directional information |
+| **Interpretation (T+minutes to hours)** | Components, revisions, commentary analyzed; rates and equities confirm or contradict | Cleaner directional information |
 | **Drift (hours to days)** | Positioning adjusts to new information | Trend continuation or reversal |
 
 ## What drives the size of the reaction
-1. **Surprise** (actual minus consensus, standardised).
+1. **Surprise** (actual minus consensus, standardized).
 2. **Regime**: when a variable is the focus of the central bank, reactions are larger.
 3. **Positioning**: crowded trades magnify the reversal.
 4. **Liquidity**: lower in off-hours or holidays.
@@ -3399,7 +3399,7 @@ The reaction depends on **what was priced**, not the headline. Check beforehand:
 | Surprise cut | Weaker (unless it eases a crisis) |
 | Hold, but projections shift hawkish | Stronger |
 
-## Multi-stage behaviour
+## Multi-stage behavior
 It is common for the first move on the statement to reverse during the press conference. Plan to **not trade the statement** and to wait for the conference unless you have a specific plan.
 
 ## Language-reading practice
@@ -3429,7 +3429,7 @@ A weak headline with strong wages and upward revisions can be USD-positive.
 - **Core** vs headline: central banks focus on core and "supercore" (services ex-housing).
 - **Month-on-month** change matters more for immediate reaction than the year-on-year figure.
 - **Components**: shelter, services, goods; persistence matters.
-- The market compares the **annualised** monthly pace to the central bank's target.
+- The market compares the **annualized** monthly pace to the central bank's target.
 
 ## PMIs and surveys
 Above 50 suggests expansion. Sub-indices (new orders, prices paid, employment) give leading information. Flash estimates arrive earlier than finals and often move markets more.
@@ -3451,7 +3451,7 @@ Initial releases are estimates. Large revisions can reverse a narrative a month 
 - Note holiday schedules: US, UK and Japan holidays change liquidity.
 - Subscribe to central bank calendars.
 - Keep an **event log** in your journal: your plan, reaction, and what you learned.
-`,qs:[{q:'Why check NFP revisions?',o:['They are tiny','They can exceed the headline surprise and change the picture','They are fixed','They set spreads'],a:1,e:'Revisions to prior months can be large and alter the read of the labour market.'},{q:'The 2-year yield is useful on release day because:',o:['It shows how rate expectations changed','It is the VIX','It sets spreads','It gives volume'],a:0,e:'Front-end yields reflect policy expectations that drive FX.'}]},
+`,qs:[{q:'Why check NFP revisions?',o:['They are tiny','They can exceed the headline surprise and change the picture','They are fixed','They set spreads'],a:1,e:'Revisions to prior months can be large and alter the read of the labor market.'},{q:'The 2-year yield is useful on release day because:',o:['It shows how rate expectations changed','It is the VIX','It sets spreads','It gives volume'],a:0,e:'Front-end yields reflect policy expectations that drive FX.'}]},
 
 {t:'Execution under stress and post-event review',m:14,body:`
 ## Execution checklist
@@ -3612,7 +3612,7 @@ TOOLS.tpcpractice=function(el){
       const recent=S.bars.slice(S.n-14,S.n),inv=P.dir>0?Math.min(...recent.map(b=>b.l)):Math.max(...recent.map(b=>b.h)),sOK=P.dir>0?P.sl<inv:P.sl>inv,rr=(Math.abs(P.entry-P.tp)-1e-4)/(Math.abs(P.entry-P.sl)+1e-4);pl.sOK=sOK;pl.rr=+rr.toFixed(2);
       msg+=`<br><br><b>Your trade:</b> ${out==='target'?'target hit':out==='stop'?'stopped out':'still open after 16 bars, closed at market'}, <b>${sgn(rres,2)}R</b> after a 1 pip cost. When stop and target are both inside one candle the stop is counted first (conservative rule).<br><b>Stop placement:</b> ${sOK?'beyond the recent swing, so the structure is what invalidates the trade.':'inside the recent swing: normal noise can stop you out while the structure is still intact.'}<br><b>Reward:</b> ${rr.toFixed(2)}R after costs ${rr>=1.5?'(adequate, 1.5R or better)':'(below 1.5R: poor reward for the risk)'}.`;
       if(S.kind===k)msg+=`<br><br>${rres>0?'This one worked.':'This one lost even though the decision was right. That is a valid losing trade, not a mistake. Over many trades only the expectancy matters.'}`}
-    else if(S.kind==='buy'||S.kind==='sell'){const f=S.bars[S.bars.length-1].c-S.bars[S.n-1].c;msg+=`<br><br>Over the next 16 bars price moved ${f>0?'+':''}${(f/1e-4).toFixed(1)} pips. Skipping is never a loss, but a valid setup should be learned to be recognised.`}
+    else if(S.kind==='buy'||S.kind==='sell'){const f=S.bars[S.bars.length-1].c-S.bars[S.n-1].c;msg+=`<br><br>Over the next 16 bars price moved ${f>0?'+':''}${(f/1e-4).toFixed(1)} pips. Skipping is never a loss, but a valid setup should be learned to be recognized.`}
     sc.n++;if(ok)sc.ok++;if(rres!=null)sc.r.push(rres);store.set('tpcprac',sc);ptLogPractice(pl);stats();
     const fb=q('fb');fb.hidden=false;fb.className='call '+(ok?'Rule':'Warning');fb.innerHTML=msg;q('lock').hidden=true;q('next').hidden=false;thumb.style.opacity=.5;paint()});
   q('next').addEventListener('click',()=>{thumb.style.opacity=1;newS()});
@@ -4061,7 +4061,7 @@ A bullish confirmation is a candle (15M or 5M) that closes strongly in the trend
 ## Failed rejection
 A rejection wick followed by price closing back through it means the rejection failed. Treat this as information: the level may not hold.
 
-## Learn the behaviour, not the name
+## Learn the behavior, not the name
 For every candle ask: who was in control at the close, where did sellers or buyers give up, and does this change the structure?
 
 > Rule: A pattern without a location and a structure is decoration.
@@ -4123,7 +4123,7 @@ EMA, RSI and MACD are all derived from price and are correlated. Three agreeing 
 
 {t:'Liquidity, sweeps and false breaks (supplementary)',m:16,body:`
 ## The idea
-Stop orders and breakout orders cluster beyond obvious highs and lows. Price can trade through them to reach that liquidity and then reverse. Observable behaviour, not proof of anyone's intent.
+Stop orders and breakout orders cluster beyond obvious highs and lows. Price can trade through them to reach that liquidity and then reverse. Observable behavior, not proof of anyone's intent.
 
 {{fig:tpcsweep}}
 
@@ -4147,14 +4147,14 @@ Stop orders and breakout orders cluster beyond obvious highs and lows. Price can
 > Rule: These are supplementary. TPC works or fails without them. Add them only if testing shows they improve net expectancy.
 
 > Warning: Many "smart money" explanations are stories fitted to past charts. Stick to what price actually did.
-`,qs:[{q:'A liquidity sweep is best described as:',o:['A guaranteed reversal','A push through a level that cannot hold and closes back inside','A news event','A moving average cross'],a:1,e:'A sweep is observable behaviour and guarantees nothing.'},{q:'In TPC, liquidity concepts are:',o:['Mandatory conditions','Supplementary, added only if testing shows improvement','Replacement for structure','Forbidden'],a:1,e:'The core strategy stays simple unless evidence supports additions.'}]},
+`,qs:[{q:'A liquidity sweep is best described as:',o:['A guaranteed reversal','A push through a level that cannot hold and closes back inside','A news event','A moving average cross'],a:1,e:'A sweep is observable behavior and guarantees nothing.'},{q:'In TPC, liquidity concepts are:',o:['Mandatory conditions','Supplementary, added only if testing shows improvement','Replacement for structure','Forbidden'],a:1,e:'The core strategy stays simple unless evidence supports additions.'}]},
 
 {t:'GBP/USD: sessions, news and costs',m:18,body:`
 ## Why one pair
-Specialising removes noise. You learn how GBP/USD usually behaves at the London open, around US data, and at the overlap.
+Specializing removes noise. You learn how GBP/USD usually behaves at the London open, around US data, and at the overlap.
 
 ## Sessions
-| Session | Typical behaviour |
+| Session | Typical behavior |
 | --- | --- |
 | Asian | Quieter range, sets overnight highs and lows |
 | London | Volatility rises, first directional move, retracements |
@@ -4166,13 +4166,13 @@ Times shift with daylight saving. The clock below computes them in Pacific Time 
 {{tool:tpcsessions}}
 
 ## Drivers
-Bank of England and Federal Reserve policy, UK and US inflation (CPI), employment (UK labour data, US NFP), GDP, rate expectations and the broader dollar (DXY). Rate differentials between the two economies are the persistent driver.
+Bank of England and Federal Reserve policy, UK and US inflation (CPI), employment (UK labor data, US NFP), GDP, rate expectations and the broader dollar (DXY). Rate differentials between the two economies are the persistent driver.
 
 ## Costs
 Spread widens at rollover, around news and in thin hours. **Slippage** is the difference between intended and actual fill, worst on fast moves. Your target must offer adequate reward **after** both.
 
 > Rule: Skip trades in the minutes around tier-1 releases unless you have a specific plan. Choosing no trade is a valid decision.
-`,qs:[{q:'The highest-activity window for GBP/USD is typically:',o:['Asian session','London to New York overlap','Weekend','Rollover'],a:1,e:'Both major financial centres are open.'},{q:'Spread and slippage should be:',o:['Ignored on scalps','Subtracted when judging whether reward is adequate','Only relevant in backtests','Added to profit'],a:1,e:'Costs are certain and reduce reward, especially on small targets.'}]},
+`,qs:[{q:'The highest-activity window for GBP/USD is typically:',o:['Asian session','London to New York overlap','Weekend','Rollover'],a:1,e:'Both major financial centers are open.'},{q:'Spread and slippage should be:',o:['Ignored on scalps','Subtracted when judging whether reward is adequate','Only relevant in backtests','Added to profit'],a:1,e:'Costs are certain and reduce reward, especially on small targets.'}]},
 
 {t:'Exact entry rules, no-trade list and the setup grade',m:20,body:`
 ## Long checklist
@@ -4225,7 +4225,7 @@ A 15 pip stop with 1 pip cost loses 0.07R before the market does anything. On a 
 Even a real edge produces losing streaks. With a 45 percent win rate, 6 losses in a row happens regularly. A 50 percent loss requires a 100 percent gain to recover, so keep risk small.
 
 > Rule: Never move the stop to avoid the loss, never add to a loser, never raise size after losses.
-`,qs:[{q:'With 2R average wins, 45% win rate, 1R losses and 0.1R costs, expectancy per trade is:',o:['+0.25R','+0.90R','-0.10R','0R'],a:0,e:'0.45x2 - 0.55x1 - 0.10 = +0.25R.'},{q:'Position size should be calculated from:',o:['A favourite lot size','Risk amount and stop distance including costs','Confidence','Account size alone'],a:1,e:'Fixed-fraction sizing ties risk to the stop.'}]},
+`,qs:[{q:'With 2R average wins, 45% win rate, 1R losses and 0.1R costs, expectancy per trade is:',o:['+0.25R','+0.90R','-0.10R','0R'],a:0,e:'0.45x2 - 0.55x1 - 0.10 = +0.25R.'},{q:'Position size should be calculated from:',o:['A favorite lot size','Risk amount and stop distance including costs','Confidence','Account size alone'],a:1,e:'Fixed-fraction sizing ties risk to the stop.'}]},
 
 {t:'Proving it: the 100-trade evidence process',m:22,body:`
 ## Why you must test
@@ -4500,7 +4500,7 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
   const sizeNow=()=>{const sym=$('#pt-sym').value,rp=parseFloat($('#pt-risk').value),sp=parseFloat($('#pt-stop').value),tp=parseFloat($('#pt-tp').value);
     const lots=Math.floor(A.bal*rp/100/(sp*10)*100)/100;return {sym,rp,sp,tp,lots}};
   APP().innerHTML=`<div class="crumbs">PAPER TRADING</div><h1>Paper trading</h1>
-  <p class="muted" style="max-width:60ch">Trade $10,000 of pretend money. Every closed trade is analysed and saved in your <a href="#journal">journal</a>.</p>
+  <p class="muted" style="max-width:60ch">Trade $10,000 of pretend money. Every closed trade is analyzed and saved in your <a href="#journal">journal</a>.</p>
   <p class="note">Simulated prices, not real. The market only moves while this page is open, and real trading has costs this does not.</p>
   <div class="ptstats"><div class="card"><div class="stat"><b id="pt-bal">—</b><span>Balance</span></div></div><div class="card"><div class="stat"><b id="pt-eq">—</b><span>Equity</span></div></div><div class="card"><div class="stat"><b id="pt-fl">—</b><span>Open P&amp;L</span></div></div><div class="card"><div class="stat"><b id="pt-n">—</b><span>Closed trades</span></div></div></div>
   <div class="row" style="margin:14px 0"><label>Pair<select id="pt-sym">${Object.keys(PT_SYMS).map(s=>`<option${s===PT.sym?' selected':''}>${s}</option>`).join('')}</select></label>
@@ -4638,7 +4638,7 @@ function jnInsights(T){const I=[],S=jnStats(T),add=(k,title,body,link)=>I.push({
   else if(S.n>=5)add('good','Process score',`Your average process score is ${fmt(S.proc,0)}/100. That is solid. Keep the same checklist.`);
   const P=store.get('praclog',[]);
   if(P.length>=5){const forced=P.filter(p=>(p.choice==='buy'||p.choice==='sell')&&(p.answer==='wait'||p.answer==='notrade')).length,missed=P.filter(p=>(p.choice==='wait'||p.choice==='notrade')&&(p.answer==='buy'||p.answer==='sell')).length,ac=P.filter(p=>p.ok).length/P.length*100;
-    add(forced>missed&&forced>=2?'bad':'info','Chart trainer',`Accuracy ${fmt(ac,0)}% over ${P.length} charts. You forced ${forced} trade${forced===1?'':'s'} where the rules said wait or skip, and passed on ${missed} valid setup${missed===1?'':'s'}. ${forced>missed?'Patience is your gap: practise saying WAIT.':missed>forced?'Hesitation is your gap: take the setups that meet every rule.':''}`,'#strategy-tpc')}
+    add(forced>missed&&forced>=2?'bad':'info','Chart trainer',`Accuracy ${fmt(ac,0)}% over ${P.length} charts. You forced ${forced} trade${forced===1?'':'s'} where the rules said wait or skip, and passed on ${missed} valid setup${missed===1?'':'s'}. ${forced>missed?'Patience is your gap: practice saying WAIT.':missed>forced?'Hesitation is your gap: take the setups that meet every rule.':''}`,'#strategy-tpc')}
   return I}
 
 function jnFocus(T){const I=jnInsights(T).filter(x=>x.k==='bad').slice(0,2);if(!I.length)return T.length?['Keep the same checklist and keep logging. Consistency is the edge you are building.']:['Place a few paper trades and the coach will start finding patterns.'];
@@ -4651,7 +4651,7 @@ function jnPrompt(T,S){const L=T.slice(-60).map((t,i)=>{const n=jnNote(t,jnPrev(
   return `You are a trading coach reviewing my PAPER trading journal from FX Boot Camp. All prices are simulated, so do not give investment advice.\n\nSummary: ${S.n} trades, win rate ${fmt(S.wr,0)}%, expectancy ${jnR(S.exp)}, total ${jnR(S.tot)}, profit factor ${Number.isFinite(S.pf)?fmt(S.pf,2):'n/a'}, max drawdown ${fmt(S.dd,1)}R, longest losing streak ${S.mcl}, average process score ${fmt(S.proc,0)}/100.\n\nTrades:\n${L}\n\nPlease: 1) name my three most costly habits with evidence from the data, 2) separate bad luck from bad process, 3) give me three specific experiments for my next 20 trades, and 4) tell me what sample size I need before trusting any conclusion.`}
 
 function viewJournal(){ptInit();let tab=store.get('jntab','report');const T=PT.a.closed,S=jnStats(T),notes=store.get('jnotes',{});
-  const empty=`<div class="card flat"><h3 style="margin-top:0">Nothing to analyse yet</h3><p>Close a trade in <a href="#paper">Paper trading</a> or finish a chart in the <a href="#strategy-tpc">TPC trainer</a> and this page fills in on its own: a note for every trade, a process grade, the patterns behind your results and what to work on next.</p></div>`;
+  const empty=`<div class="card flat"><h3 style="margin-top:0">Nothing to analyze yet</h3><p>Close a trade in <a href="#paper">Paper trading</a> or finish a chart in the <a href="#strategy-tpc">TPC trainer</a> and this page fills in on its own: a note for every trade, a process grade, the patterns behind your results and what to work on next.</p></div>`;
   const tile=(b,s,cls)=>`<div class="card"><div class="stat"><b class="${cls||''}">${b}</b><span>${s}</span></div></div>`;
   const reportTab=()=>{if(!T.length)return empty;const day=T.filter(t=>Date.now()-t.closeTs<864e5),dS=jnStats(day),F=jnFocus(T),I=jnInsights(T);
     return `<div class="ptstats">${tile(S.n,'Trades')}${tile(fmt(S.wr,0)+'%','Win rate')}${tile(jnR(S.exp),'Expectancy / trade',S.exp>=0?'pos':'neg')}${tile(fmt(S.proc,0),'Avg process score')}</div>
@@ -4665,13 +4665,13 @@ function viewJournal(){ptInit();let tab=store.get('jntab','report');const T=PT.a
     <p style="margin:.2em 0"><b>Process ${n.grade} (${n.score}/100).</b> ${esc(n.verdict)}</p>${jnFlagHtml(n.flags)}
     ${t.why?`<p class="note" style="margin:.6em 0 0">Your reason: ${esc(t.why)}</p>`:''}
     <label style="display:block;margin-top:8px">Your reflection<textarea data-n="${t.id}" rows="2" placeholder="What would you do differently?">${esc(notes[t.id]||'')}</textarea></label></div>`}).join('')};
-  const pracTab=()=>{const P=store.get('praclog',[]);if(!P.length)return `<div class="card flat"><h3 style="margin-top:0">No practice logged yet</h3><p>Every chart you answer in the <a href="#strategy-tpc">TPC chart trainer</a> is recorded here and analysed.</p></div>`;
+  const pracTab=()=>{const P=store.get('praclog',[]);if(!P.length)return `<div class="card flat"><h3 style="margin-top:0">No practice logged yet</h3><p>Every chart you answer in the <a href="#strategy-tpc">TPC chart trainer</a> is recorded here and analyzed.</p></div>`;
     const ok=P.filter(p=>p.ok).length,R=P.filter(p=>p.r!=null).map(p=>p.r),by=jnSeg(P,p=>p.answer),stopOK=P.filter(p=>p.sOK!=null);
     const name={buy:'Buy setups',sell:'Sell setups',wait:'Wait cases',notrade:'No-trade cases'};
-    return `<div class="ptstats">${tile(P.length,'Charts practised')}${tile(fmt(ok/P.length*100,0)+'%','Correct decisions')}${tile(R.length?jnR(R.reduce((a,b)=>a+b,0)/R.length):'—','Avg R per practice trade')}${tile(stopOK.length?fmt(stopOK.filter(p=>p.sOK).length/stopOK.length*100,0)+'%':'—','Stops beyond structure')}</div>
+    return `<div class="ptstats">${tile(P.length,'Charts practiced')}${tile(fmt(ok/P.length*100,0)+'%','Correct decisions')}${tile(R.length?jnR(R.reduce((a,b)=>a+b,0)/R.length):'—','Avg R per practice trade')}${tile(stopOK.length?fmt(stopOK.filter(p=>p.sOK).length/stopOK.length*100,0)+'%':'—','Stops beyond structure')}</div>
     <h3>Accuracy by situation</h3><div class="tblwrap"><table><thead><tr><th>Situation</th><th class="n">Charts</th><th class="n">Correct</th></tr></thead><tbody>${by.map(g=>`<tr><td>${name[g.k]||g.k}</td><td class="n">${g.n}</td><td class="n">${fmt(P.filter(p=>p.answer===g.k&&p.ok).length/g.n*100,0)}%</td></tr>`).join('')}</tbody></table></div>
     <h3>Recent charts</h3><div class="tblwrap"><table><thead><tr><th>When</th><th>Your call</th><th>Rules said</th><th class="n">Result</th><th>Note</th></tr></thead><tbody>${P.slice(-15).reverse().map(p=>`<tr><td>${jnWhen(p.t)}</td><td>${p.choice}</td><td>${p.answer}</td><td class="n ${p.r==null?'':p.r>=0?'pos':'neg'}">${p.r==null?'—':jnR(p.r)}</td><td>${p.ok?(p.r!=null&&p.r<0?'Right call, losing trade':'Correct'):((p.choice==='buy'||p.choice==='sell')&&(p.answer==='wait'||p.answer==='notrade')?'Forced a trade':(p.choice==='wait'||p.choice==='notrade')&&(p.answer==='buy'||p.answer==='sell')?'Missed a setup':'Wrong direction')}${p.sOK===false?' · stop inside structure':''}</td></tr>`).join('')}</tbody></table></div>`};
-  const exportTab=()=>{if(!T.length)return empty;const pr=jnPrompt(T,S);return `<div class="card"><h3 style="margin-top:0">Get a deeper review from Claude</h3><p>The journal above is analysed on your device with fixed rules. For a more flexible read, copy this prompt, paste it into <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, and ask follow-up questions about your habits.</p>
+  const exportTab=()=>{if(!T.length)return empty;const pr=jnPrompt(T,S);return `<div class="card"><h3 style="margin-top:0">Get a deeper review from Claude</h3><p>The journal above is analyzed on your device with fixed rules. For a more flexible read, copy this prompt, paste it into <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, and ask follow-up questions about your habits.</p>
     <textarea id="jn-pr" rows="9" readonly style="font-family:var(--f-mono);font-size:.78rem">${esc(pr)}</textarea><div class="row" style="margin-top:8px"><button class="btn primary" id="jn-copy">Copy prompt</button><button class="btn" id="jn-csv">Download trades as CSV</button><span id="jn-msg" class="note" role="status"></span></div></div>`};
   const body=()=>tab==='log'?logTab():tab==='prac'?pracTab():tab==='export'?exportTab():reportTab();
   const draw=()=>{APP().innerHTML=`<div class="crumbs">JOURNAL</div><h1>Trading journal</h1><p class="muted" style="max-width:72ch">Written for you automatically. Each trade gets a note and a process grade. Process is graded apart from profit, because a good trade can lose.</p>
@@ -4684,8 +4684,8 @@ function viewJournal(){ptInit();let tab=store.get('jntab','report');const T=PT.a
   draw()}
 
 function ptCard(){const n=(PT.a?PT.a.closed.length:store.get('ptacct',{closed:[]}).closed.length);
-  return `<div class="grid g2" style="margin:0 0 24px"><a class="card" href="#paper" style="text-decoration:none;color:inherit"><div class="eyebrow">New</div><h3 style="margin:.1em 0">Paper trading</h3><p style="margin:0">Practise execution on a simulated market with a TradingView-style chart, real stops and targets, and $10,000 of pretend money.</p></a>
-  <a class="card" href="#journal" style="text-decoration:none;color:inherit"><div class="eyebrow">Automatic</div><h3 style="margin:.1em 0">Trading journal</h3><p style="margin:0">Every trade and practice chart is analysed for you: process grades, habits, and what to fix next.${n?` You have ${n} trade${n>1?'s':''} logged.`:''}</p></a></div>`}
+  return `<div class="grid g2" style="margin:0 0 24px"><a class="card" href="#paper" style="text-decoration:none;color:inherit"><div class="eyebrow">New</div><h3 style="margin:.1em 0">Paper trading</h3><p style="margin:0">Practice execution on a simulated market with a TradingView-style chart, real stops and targets, and $10,000 of pretend money.</p></a>
+  <a class="card" href="#journal" style="text-decoration:none;color:inherit"><div class="eyebrow">Automatic</div><h3 style="margin:.1em 0">Trading journal</h3><p style="margin:0">Every trade and practice chart is analyzed for you: process grades, habits, and what to fix next.${n?` You have ${n} trade${n>1?'s':''} logged.`:''}</p></a></div>`}
 
 /* ---- Coins: earned by learning, redeemed for a discount on paid Advanced and Professional courses ----
    Coins are derived from progress (never double-counted). Spent coins are stored separately.
@@ -4790,18 +4790,18 @@ function courseCard(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]
 function viewHome(){
   const t=totals(),nx=nextLesson();
   APP().innerHTML=`<section class="simple-hero"><div class="eyebrow">Free forex education</div><h1>Learn forex trading, step by step.</h1>
-  <p class="lede">Start from zero. Learn the basics, practise on simulated charts, and build a strategy you can test.</p>
+  <p class="lede">Start from zero. Learn the basics, practice on simulated charts, and build a strategy you can test.</p>
   <div class="row"><a class="btn primary big" href="#${nx?`lesson-${nx.c}-${nx.l}`:'courses'}">${t.dl?'Continue learning':'Start learning'} →</a><a class="btn ghost big" href="#discover">Not sure? Find your strategy</a></div></section>
   <section class="grid g3 steps"><a class="card step" href="#courses"><span class="stepn">1</span><h3>Learn</h3><p>Short lessons with quick checks. New courses every week.</p><span class="go">Open courses →</span></a>
-  <a class="card step" href="#practice"><span class="stepn">2</span><h3>Practise</h3><p>Trade on a simulated market with stops and targets. No real money.</p><span class="go">Start practising →</span></a>
-  <a class="card step" href="#journal"><span class="stepn">3</span><h3>Review</h3><p>Your journal analyses every trade and shows what to fix next.</p><span class="go">Open journal →</span></a></section>
+  <a class="card step" href="#practice"><span class="stepn">2</span><h3>Practice</h3><p>Trade on a simulated market with stops and targets. No real money.</p><span class="go">Start practicing →</span></a>
+  <a class="card step" href="#journal"><span class="stepn">3</span><h3>Review</h3><p>Your journal analyzes every trade and shows what to fix next.</p><span class="go">Open journal →</span></a></section>
   ${t.dl?`<p class="muted" style="margin:22px 0 0">Your progress: ${rank()} · ${t.dl} of ${t.tl} lessons done</p><div class="bar" style="margin-top:8px;max-width:420px"><i style="width:${t.pct}%"></i></div>`:''}
   ${emailBlock()}
   <p class="muted small" style="margin-top:34px;max-width:62ch">Education only, not financial advice. Most retail traders lose money, so this site teaches risk control first.</p>`;
   emailWire();
 }
 function viewPractice(){
-  const G=[['Trade on a simulated market',[['paper','Paper trading','Place trades with stops and targets. $10,000 of pretend money.','Open paper trading'],['lab','Chart Lab','Practise reading charts and making decisions.','Open Chart Lab'],['strategy-tpc','Chart trainer','Slide to buy, wait or sell on practice charts.','Open the trainer']]],
+  const G=[['Trade on a simulated market',[['paper','Paper trading','Place trades with stops and targets. $10,000 of pretend money.','Open paper trading'],['lab','Chart Lab','Practice reading charts and making decisions.','Open Chart Lab'],['strategy-tpc','Chart trainer','Slide to buy, wait or sell on practice charts.','Open the trainer']]],
    ['Build your own strategy',[['bench','Workbench','Write your rules and test them with real statistics.','Open Workbench'],['strategies','Strategies','Ready-made strategy pages, starting with TPC.','See strategies']]],
    ['Reference',[['tools','Tools','Calculators for position size, pips and risk.','Open tools'],['glossary','Glossary','Plain-English definitions of trading terms.','Open glossary']]]];
   APP().innerHTML=`<div class="crumbs">PRACTICE</div><h1>Practice</h1><p class="lede muted" style="max-width:56ch">Pick one. Everything here uses simulated data, so you can make mistakes for free.</p>`+
@@ -4894,7 +4894,7 @@ function viewLab(){
    <label style="flex-direction:row;align-items:center;gap:6px">Target <select id="rrr" style="width:auto"><option value="1">1R</option><option value="1.5">1.5R</option><option value="2" selected>2R</option><option value="3">3R</option></select></label>
    <label style="flex-direction:row;align-items:center;gap:6px;text-transform:none"><input type="checkbox" id="mac" checked> 20 &amp; 50 SMA</label></div><p id="msg" role="status" aria-live="polite" style="margin:10px 0 0;font-weight:600"></p></div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h4>Session stats</h4><div id="lst"></div><button class="btn sm ghost" id="rst">Reset stats</button></div>
-  <div class="card"><h4>What this teaches</h4><p>The data is a random walk with random regimes, so no pattern in it predicts the future. Over many trades your average R should drift toward <strong>−0.04R</strong>, the cost, whatever your skill. If you are ahead after 20 or 30 trades, that is variance, and the confidence interval on the left will show it straddling zero.</p><p style="margin-bottom:0">Use the lab to practise the mechanics (structure, ATR stops, target placement, discipline of taking every setup you defined) and to feel how long streaks of losses can run even with a decent win rate.</p></div></div>`;
+  <div class="card"><h4>What this teaches</h4><p>The data is a random walk with random regimes, so no pattern in it predicts the future. Over many trades your average R should drift toward <strong>−0.04R</strong>, the cost, whatever your skill. If you are ahead after 20 or 30 trades, that is variance, and the confidence interval on the left will show it straddling zero.</p><p style="margin-bottom:0">Use the lab to practice the mechanics (structure, ATR stops, target placement, discipline of taking every setup you defined) and to feel how long streaks of losses can run even with a decent win rate.</p></div></div>`;
   const cv=$('#lab'),SLOTS=122,HIST=70;
   const sma=(arr,i,n)=>i<n-1?null:arr.slice(i-n+1,i+1).reduce((a,b)=>a+b.c,0)/n;
   function newChart(){S.seed=Math.floor(Math.random()*1e9);S.series=genSeries(420,S.seed,1.1+Math.random()*.2);S.idx=100+Math.floor(Math.random()*260);S.f=0;S.phase='ready';S.tr=null;$('#msg').textContent='';paint();setBtns()}
@@ -4920,7 +4920,7 @@ function viewLab(){
 /* ---- WORKBENCH ---- */
 const RULEF=[['market','Market & pairs','EURUSD, GBPUSD, USDJPY','i'],['tf','Timeframes','Bias D1 · setup H4 · entry H1','i'],['edge','Edge thesis: why should this work, and who is on the other side?','e.g. Trends persist because slow-moving flows (central banks, hedgers) trade in size over days; pullbacks to the average let me join that flow at a lower-risk price.','t'],['setup','Setup conditions (all must be true)','1. D1 close above 50 EMA, 50 EMA rising…','t'],['trigger','Entry trigger','Buy stop 1 pip above the high of the first H4 bar that closes back above the 20 EMA.','t'],['stop','Stop placement','Below the pullback swing low, minimum 1.5 × ATR(14).','t'],['target','Targets & management','Take 50% at 1.5R, move stop to breakeven, trail the rest under H4 swing lows…','t'],['risk','Risk per trade, daily and weekly limits','0.5% per trade · stop trading for the day at −2R · for the week at −5R','t'],['filters','No-trade filters','No new entries 30 min before/after high-impact news; skip if spread > 1.5 pips…','t'],['review','Review schedule & kill criteria','Weekly review. Pause if live drawdown exceeds the 95th-percentile backtest drawdown…','t']];
 const EXAMPLE_RULES={market:'EURUSD, GBPUSD, AUDUSD',tf:'Bias D1 · setup H4 · entry H4 close',edge:'Trends persist because large, slow flows (central banks, corporates, macro funds) build positions over days. Pullbacks to a rising average let me join that flow at a better price with a structural stop. I am paid for taking continuation risk that discretionary counter-trend traders avoid.',setup:'1. D1 close above a rising 50 EMA (long) or below a falling one (short).\n2. H4 price pulls back to between the 20 and 50 EMA.\n3. Pullback is corrective: no H4 close beyond the 50 EMA against the trend.',trigger:'Enter at the open of the bar after an H4 candle closes back in trend direction with a close in its top (long) or bottom (short) 40% and beyond the previous bar\'s high/low.',stop:'Beyond the pullback swing extreme, plus 0.25 × ATR(14). Reject trade if the stop is under 1 × ATR or over 3 × ATR.',target:'Take 50% at 1.5R. Move stop to breakeven. Trail remainder below the last H4 swing low (long) or above swing high (short). Exit all on D1 close against the 50 EMA.',risk:'0.5% of equity per trade. Max 3 open trades and 1.5% combined open risk, counting correlated USD pairs as one. Stop for the day at −2R, for the week at −5R.',filters:'No entries within 30 min of Tier-1 news for either currency. Skip Friday after 16:00 New York. Skip if spread > 15% of stop distance.',review:'Weekly: log every trade and screenshot. Monthly: compare expectancy and drawdown to backtest. Kill or rework if live drawdown exceeds the backtest 95th-percentile or if 40 consecutive live trades have expectancy below zero.'};
-const CHECKS=[['costs','Costs (spread, slippage, swap) are included in every recorded R'],['nolook','No look-ahead: each decision used only information available at that time'],['oos','An out-of-sample segment, never used while designing rules, is also positive'],['param','Neighbouring parameter values still produce similar results'],['regime','The strategy works in at least two distinct regimes or calendar years'],['dd','I can tolerate the 95th-percentile bootstrap drawdown without breaking rules'],['smallrisk','Live pilot risk stayed at or below 0.5% per trade']];
+const CHECKS=[['costs','Costs (spread, slippage, swap) are included in every recorded R'],['nolook','No look-ahead: each decision used only information available at that time'],['oos','An out-of-sample segment, never used while designing rules, is also positive'],['param','Neighboring parameter values still produce similar results'],['regime','The strategy works in at least two distinct regimes or calendar years'],['dd','I can tolerate the 95th-percentile bootstrap drawdown without breaking rules'],['smallrisk','Live pilot risk stayed at or below 0.5% per trade']];
 const STAGES=['Hypothesis','Rules','Backtest','Robustness','Forward','Live pilot'];
 function gatesFor(s){
   const t=ph=>s.trades.filter(x=>x.ph===ph),bt=t('backtest'),dm=t('demo'),lv=t('live'),ck=k=>!!s.checks[k];

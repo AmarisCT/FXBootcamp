@@ -75,7 +75,7 @@ A bullish confirmation is a candle (15M or 5M) that closes strongly in the trend
 ## Failed rejection
 A rejection wick followed by price closing back through it means the rejection failed. Treat this as information: the level may not hold.
 
-## Learn the behaviour, not the name
+## Learn the behavior, not the name
 For every candle ask: who was in control at the close, where did sellers or buyers give up, and does this change the structure?
 
 > Rule: A pattern without a location and a structure is decoration.
@@ -137,7 +137,7 @@ EMA, RSI and MACD are all derived from price and are correlated. Three agreeing 
 
 {t:'Liquidity, sweeps and false breaks (supplementary)',m:16,body:`
 ## The idea
-Stop orders and breakout orders cluster beyond obvious highs and lows. Price can trade through them to reach that liquidity and then reverse. Observable behaviour, not proof of anyone's intent.
+Stop orders and breakout orders cluster beyond obvious highs and lows. Price can trade through them to reach that liquidity and then reverse. Observable behavior, not proof of anyone's intent.
 
 {{fig:tpcsweep}}
 
@@ -161,14 +161,14 @@ Stop orders and breakout orders cluster beyond obvious highs and lows. Price can
 > Rule: These are supplementary. TPC works or fails without them. Add them only if testing shows they improve net expectancy.
 
 > Warning: Many "smart money" explanations are stories fitted to past charts. Stick to what price actually did.
-`,qs:[{q:'A liquidity sweep is best described as:',o:['A guaranteed reversal','A push through a level that cannot hold and closes back inside','A news event','A moving average cross'],a:1,e:'A sweep is observable behaviour and guarantees nothing.'},{q:'In TPC, liquidity concepts are:',o:['Mandatory conditions','Supplementary, added only if testing shows improvement','Replacement for structure','Forbidden'],a:1,e:'The core strategy stays simple unless evidence supports additions.'}]},
+`,qs:[{q:'A liquidity sweep is best described as:',o:['A guaranteed reversal','A push through a level that cannot hold and closes back inside','A news event','A moving average cross'],a:1,e:'A sweep is observable behavior and guarantees nothing.'},{q:'In TPC, liquidity concepts are:',o:['Mandatory conditions','Supplementary, added only if testing shows improvement','Replacement for structure','Forbidden'],a:1,e:'The core strategy stays simple unless evidence supports additions.'}]},
 
 {t:'GBP/USD: sessions, news and costs',m:18,body:`
 ## Why one pair
-Specialising removes noise. You learn how GBP/USD usually behaves at the London open, around US data, and at the overlap.
+Specializing removes noise. You learn how GBP/USD usually behaves at the London open, around US data, and at the overlap.
 
 ## Sessions
-| Session | Typical behaviour |
+| Session | Typical behavior |
 | --- | --- |
 | Asian | Quieter range, sets overnight highs and lows |
 | London | Volatility rises, first directional move, retracements |
@@ -180,13 +180,13 @@ Times shift with daylight saving. The clock below computes them in Pacific Time 
 {{tool:tpcsessions}}
 
 ## Drivers
-Bank of England and Federal Reserve policy, UK and US inflation (CPI), employment (UK labour data, US NFP), GDP, rate expectations and the broader dollar (DXY). Rate differentials between the two economies are the persistent driver.
+Bank of England and Federal Reserve policy, UK and US inflation (CPI), employment (UK labor data, US NFP), GDP, rate expectations and the broader dollar (DXY). Rate differentials between the two economies are the persistent driver.
 
 ## Costs
 Spread widens at rollover, around news and in thin hours. **Slippage** is the difference between intended and actual fill, worst on fast moves. Your target must offer adequate reward **after** both.
 
 > Rule: Skip trades in the minutes around tier-1 releases unless you have a specific plan. Choosing no trade is a valid decision.
-`,qs:[{q:'The highest-activity window for GBP/USD is typically:',o:['Asian session','London to New York overlap','Weekend','Rollover'],a:1,e:'Both major financial centres are open.'},{q:'Spread and slippage should be:',o:['Ignored on scalps','Subtracted when judging whether reward is adequate','Only relevant in backtests','Added to profit'],a:1,e:'Costs are certain and reduce reward, especially on small targets.'}]},
+`,qs:[{q:'The highest-activity window for GBP/USD is typically:',o:['Asian session','London to New York overlap','Weekend','Rollover'],a:1,e:'Both major financial centers are open.'},{q:'Spread and slippage should be:',o:['Ignored on scalps','Subtracted when judging whether reward is adequate','Only relevant in backtests','Added to profit'],a:1,e:'Costs are certain and reduce reward, especially on small targets.'}]},
 
 {t:'Exact entry rules, no-trade list and the setup grade',m:20,body:`
 ## Long checklist
@@ -239,7 +239,7 @@ A 15 pip stop with 1 pip cost loses 0.07R before the market does anything. On a 
 Even a real edge produces losing streaks. With a 45 percent win rate, 6 losses in a row happens regularly. A 50 percent loss requires a 100 percent gain to recover, so keep risk small.
 
 > Rule: Never move the stop to avoid the loss, never add to a loser, never raise size after losses.
-`,qs:[{q:'With 2R average wins, 45% win rate, 1R losses and 0.1R costs, expectancy per trade is:',o:['+0.25R','+0.90R','-0.10R','0R'],a:0,e:'0.45x2 - 0.55x1 - 0.10 = +0.25R.'},{q:'Position size should be calculated from:',o:['A favourite lot size','Risk amount and stop distance including costs','Confidence','Account size alone'],a:1,e:'Fixed-fraction sizing ties risk to the stop.'}]},
+`,qs:[{q:'With 2R average wins, 45% win rate, 1R losses and 0.1R costs, expectancy per trade is:',o:['+0.25R','+0.90R','-0.10R','0R'],a:0,e:'0.45x2 - 0.55x1 - 0.10 = +0.25R.'},{q:'Position size should be calculated from:',o:['A favorite lot size','Risk amount and stop distance including costs','Confidence','Account size alone'],a:1,e:'Fixed-fraction sizing ties risk to the stop.'}]},
 
 {t:'Proving it: the 100-trade evidence process',m:22,body:`
 ## Why you must test

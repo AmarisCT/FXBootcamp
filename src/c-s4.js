@@ -55,7 +55,7 @@ function viewPaper(){ptInit();const A=PT.a;let confirmReset=false,drag=null,geo=
   const sizeNow=()=>{const sym=$('#pt-sym').value,rp=parseFloat($('#pt-risk').value),sp=parseFloat($('#pt-stop').value),tp=parseFloat($('#pt-tp').value);
     const lots=Math.floor(A.bal*rp/100/(sp*10)*100)/100;return {sym,rp,sp,tp,lots}};
   APP().innerHTML=`<div class="crumbs">PAPER TRADING</div><h1>Paper trading</h1>
-  <p class="muted" style="max-width:60ch">Trade $10,000 of pretend money. Every closed trade is analysed and saved in your <a href="#journal">journal</a>.</p>
+  <p class="muted" style="max-width:60ch">Trade $10,000 of pretend money. Every closed trade is analyzed and saved in your <a href="#journal">journal</a>.</p>
   <p class="note">Simulated prices, not real. The market only moves while this page is open, and real trading has costs this does not.</p>
   <div class="ptstats"><div class="card"><div class="stat"><b id="pt-bal">—</b><span>Balance</span></div></div><div class="card"><div class="stat"><b id="pt-eq">—</b><span>Equity</span></div></div><div class="card"><div class="stat"><b id="pt-fl">—</b><span>Open P&amp;L</span></div></div><div class="card"><div class="stat"><b id="pt-n">—</b><span>Closed trades</span></div></div></div>
   <div class="row" style="margin:14px 0"><label>Pair<select id="pt-sym">${Object.keys(PT_SYMS).map(s=>`<option${s===PT.sym?' selected':''}>${s}</option>`).join('')}</select></label>

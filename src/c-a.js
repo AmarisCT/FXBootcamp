@@ -61,7 +61,7 @@ Dealers price most crosses synthetically through the dollar.
 {{tool:cross}}
 
 ## Why this matters for risk
-Every pair has a different pip value and volatility. A 20-pip stop on EUR/USD and a 20-pip stop on GBP/JPY are completely different risks: GBP/JPY routinely moves two to three times as many pips. Course 3 shows how to normalise this with ATR and R-multiples.
+Every pair has a different pip value and volatility. A 20-pip stop on EUR/USD and a 20-pip stop on GBP/JPY are completely different risks: GBP/JPY routinely moves two to three times as many pips. Course 3 shows how to normalize this with ATR and R-multiples.
 `,qs:[{q:'EUR/USD is 1.0850. You buy one standard lot. What are you doing?',o:['Buying 100,000 USD and selling EUR','Buying 100,000 EUR and selling USD','Buying 1,000 EUR','Selling both currencies'],a:1,e:'The first currency is the base. Buying the pair buys 100,000 of the base (EUR) and sells the quote (USD).'},{q:'EUR/USD = 1.0850 and GBP/USD = 1.2700. What is EUR/GBP?',o:['1.1705','0.8543','1.3779','0.9216'],a:1,e:'EUR/GBP = EUR/USD ÷ GBP/USD = 1.0850 / 1.2700 ≈ 0.8543.'},{q:'Approximate pip value of one standard lot of USD/JPY at 150.00, in USD?',o:['$10','$6.67','$0.67','$15'],a:1,e:'100,000 × 0.01 = ¥1,000 per pip; ¥1,000 / 150 ≈ $6.67.'}]},
 
 {t:'The real costs of trading',m:14,body:`
@@ -176,7 +176,7 @@ A demo account is the right place for your first 100+ trades, but it flatters yo
 - The [[Chart Lab|#lab]] for mechanics practice
 
 > Warning: Brokers in many regions must publish the percentage of retail accounts that lose money, often 65 to 80%. Read your broker's disclosure. It is the base rate you are fighting.
-`,qs:[{q:'What is the most important practical test before funding a broker account heavily?',o:['Their marketing','A small deposit and withdrawal test plus regulatory check','Highest advertised leverage','Free bonus offers'],a:1,e:'Verify regulation and prove you can withdraw before scaling deposits.'},{q:'Why does demo trading flatter results?',o:['Demo has no spreads','Fills are cleaner and emotions are absent','Demo prices are random','Demo has higher leverage'],a:1,e:'Demo fills tend to be idealised and there is no emotional pressure, so live results are usually worse.'}]}
+`,qs:[{q:'What is the most important practical test before funding a broker account heavily?',o:['Their marketing','A small deposit and withdrawal test plus regulatory check','Highest advertised leverage','Free bonus offers'],a:1,e:'Verify regulation and prove you can withdraw before scaling deposits.'},{q:'Why does demo trading flatter results?',o:['Demo has no spreads','Fills are cleaner and emotions are absent','Demo prices are random','Demo has higher leverage'],a:1,e:'Demo fills tend to be idealized and there is no emotional pressure, so live results are usually worse.'}]}
 ]});
 
 COURSES.push({id:2,level:'C',title:'Reading Price: Technical Analysis',hours:6,
@@ -186,7 +186,7 @@ lessons:[
 {t:'Candlesticks and timeframes',m:14,body:`
 {{fig:candle}}
 ## Four numbers per bar
-Each candle summarises a period with its open, high, low and close (OHLC). The **close** is the most informative price because it is where the period's battle ended and where most traders compute signals.
+Each candle summarizes a period with its open, high, low and close (OHLC). The **close** is the most informative price because it is where the period's battle ended and where most traders compute signals.
 
 ## Reading shape
 - **Long body, small wicks** (marubozu): one side dominated.
@@ -231,7 +231,7 @@ A **swing high** is a bar with lower highs on both sides; a **swing low** has hi
 ## Phases
 Markets cycle through accumulation (range), markup (trend), distribution (range), markdown (trend). Trends and ranges demand different tactics: trend-following strategies earn in trends and bleed in ranges, mean-reversion strategies do the reverse. Knowing which regime you are in is the first decision in any trade.
 
-> Warning: Beginners impose trends on random noise. On Chart Lab data, regimes are random: practise labelling the current regime and check how often the label is stable.
+> Warning: Beginners impose trends on random noise. On Chart Lab data, regimes are random: practice labeling the current regime and check how often the label is stable.
 `,qs:[{q:'In an uptrend, what is the first structural warning sign?',o:['Price touches a moving average','A close below the most recent higher low','A doji candle','Rising ADX'],a:1,e:'Breaking the last higher low on a closing basis violates the pattern of higher lows.'},{q:'Which strategy type typically suffers in range-bound markets?',o:['Mean reversion','Trend following','Both equally','Neither'],a:1,e:'Trend-following gets whipsawed by false breakouts and reversals in ranges.'}]},
 
 {t:'Support, resistance and levels',m:16,body:`
@@ -243,7 +243,7 @@ Levels work because many participants act at the same prices: resting limit orde
 1. Work from the higher timeframe down.
 2. Mark **zones**: from the wick extreme to the body edge of the turning candles.
 3. Prefer levels with multiple, well-spaced touches and sharp reactions (a large move away).
-4. Prioritise **recent** levels. Old levels can still matter if they were major turning points.
+4. Prioritize **recent** levels. Old levels can still matter if they were major turning points.
 5. **Role reversal**: broken resistance often becomes support on a retest, and vice versa.
 
 ## Reference levels traders watch
@@ -263,7 +263,7 @@ Give each level a point for each: (1) three or more touches, (2) strong reaction
 
 {t:'Indicators, formulas and honest limits',m:20,body:`
 ## What indicators are
-Every indicator is a function of past price (and sometimes volume). None contains information that price did not already contain. Their value is summarising: smoothing trend, normalising momentum or measuring volatility. Because they are computed from the past, they **lag**.
+Every indicator is a function of past price (and sometimes volume). None contains information that price did not already contain. Their value is summarizing: smoothing trend, normalizing momentum or measuring volatility. Because they are computed from the past, they **lag**.
 
 ## The core five
 | Indicator | Class | Calculation | Typical use | Fails when |
@@ -284,7 +284,7 @@ Every indicator is a function of past price (and sometimes volume). None contain
 1. Use **two or three at most**, from different classes (trend, momentum, volatility). RSI, stochastic and CCI all measure the same thing.
 2. Know why each is on the chart and which decision it informs.
 3. An indicator signal should be a **filter or confirmation**, not a trade on its own.
-4. Never optimise parameters until the equity curve looks perfect. That is overfitting, covered in Course 11.
+4. Never optimize parameters until the equity curve looks perfect. That is overfitting, covered in Course 11.
 
 > Key idea: Indicators answer "what has price been doing?" Structure and levels answer "where might price react?" Risk management answers "what if I'm wrong?" You need all three.
 `,qs:[{q:'RSI is 78 in a strong uptrend. The best reading is:',o:['Sell immediately','Momentum is strong; it can remain overbought, so look for structure before any reversal view','Ignore RSI forever','Price must fall within a day'],a:1,e:'RSI can stay in the upper range for long periods of an uptrend. Overbought alone is not a reversal signal.'},{q:'Which combination gives three different information types?',o:['RSI, Stochastic, CCI','EMA 50, RSI, ATR','MACD, RSI, Stochastic','EMA 20, EMA 50, EMA 200'],a:1,e:'EMA (trend), RSI (momentum) and ATR (volatility) are different classes. The other sets are redundant.'},{q:'What is ATR primarily used for?',o:['Predicting direction','Measuring volatility for stops and sizing','Counting volume','Spotting divergence'],a:1,e:'ATR measures average range and helps set stops and position size.'}]},
@@ -313,7 +313,7 @@ A leg of equal length projected from a pullback low ("1:1 extension") or 127.2% 
 Score 1 point each: trend alignment on higher TF, level, pattern/trigger, indicator filter agreement, session timing. Define your minimum score and **write it down**. This turns subjective feelings into a repeatable checklist.
 
 > Warning: More confluence does not mean certainty, it means fewer, better trades. Keep checking with data. The [[Workbench|#bench]] can compare expectancy across your own scores.
-`,qs:[{q:'What makes a pin bar worth trading?',o:['Its shape alone','Its location at a meaningful level in context','The colour of the candle','The time of day only'],a:1,e:'Pattern shape has weak standalone value. Location at a relevant level and trend context give it edge.'},{q:'Why do Fibonacci levels often show reactions?',o:['They are natural laws of markets','Many traders watch the same levels','They predict exact turning points','Central banks use them'],a:1,e:'They are widely followed reference zones, so reactions are partially self-fulfilling.'}]},
+`,qs:[{q:'What makes a pin bar worth trading?',o:['Its shape alone','Its location at a meaningful level in context','The color of the candle','The time of day only'],a:1,e:'Pattern shape has weak standalone value. Location at a relevant level and trend context give it edge.'},{q:'Why do Fibonacci levels often show reactions?',o:['They are natural laws of markets','Many traders watch the same levels','They predict exact turning points','Central banks use them'],a:1,e:'They are widely followed reference zones, so reactions are partially self-fulfilling.'}]},
 
 {t:'Multi-timeframe workflow and the trade plan',m:18,body:`
 ## The three-screen method
@@ -324,7 +324,7 @@ Use three timeframes with a ratio of about 4 to 6 between each:
 | Setup | H4 | H1 | Is price at an area of interest? |
 | Trigger | H1 | M15 | Is there a defined entry signal now? |
 
-Always analyse top-down: bias first, setup second, trigger last. Skipping straight to the trigger timeframe is how traders find a beautiful long entry in a D1 downtrend.
+Always analyze top-down: bias first, setup second, trigger last. Skipping straight to the trigger timeframe is how traders find a beautiful long entry in a D1 downtrend.
 
 ## The pre-trade checklist
 1. **Regime**: trend, range, or transition on bias TF?

@@ -200,22 +200,22 @@ Put this at the top of your [[Workbench|#bench]] Rules tab (risk field). Print i
 ]});
 
 COURSES.push({id:4,level:'C',title:'Trading Psychology and Performance',hours:4,
-blurb:'The behavioural science behind most trading failure, and the systems (checklists, loss limits, journals, reviews) that turn a plan into executed behaviour.',
+blurb:'The behavioral science behind most trading failure, and the systems (checklists, loss limits, journals, reviews) that turn a plan into executed behavior.',
 outcomes:['Name the cognitive biases that cost traders money and counter each with a rule','Judge decisions by process quality instead of single outcomes','Run a tilt protocol and a pre-trade routine','Journal in a way that produces data you can act on','Conduct a weekly and monthly performance review'],
 lessons:[
 {t:'How your brain sabotages trading',m:14,body:`
 ## Prospect theory
 Kahneman and Tversky showed that people weigh losses roughly **twice** as heavily as equal gains (their 1992 estimate of the loss-aversion coefficient was about 2.25). For traders this produces three characteristic errors:
 1. **Cutting winners early**: locking in a gain to relieve the anxiety of giving it back.
-2. **Holding losers**: avoiding the pain of realising a loss (the *disposition effect* documented by Shefrin and Statman, 1985).
+2. **Holding losers**: avoiding the pain of realizing a loss (the *disposition effect* documented by Shefrin and Statman, 1985).
 3. **Moving stops** away "just a little".
 
 Combine them and you get small wins and large losses: a negative payoff structure created by psychology, not by the market.
 
-## The catalogue
+## The catalog
 | Bias | What it looks like | Counter-rule |
 |---|---|---|
-| Loss aversion | Widening or removing stops | Stops are placed at entry and only moved in your favour |
+| Loss aversion | Widening or removing stops | Stops are placed at entry and only moved in your favor |
 | Overconfidence | Larger size after a few wins | Risk is fixed and changes only by written scale-up rule |
 | Recency | Believing the last 3 trades define the system | Judge only on 30+ trade blocks |
 | Confirmation bias | Seeking charts that support your view | Write the invalidation before entry |
@@ -226,7 +226,7 @@ Combine them and you get small wins and large losses: a negative payoff structur
 | Anchoring | Fixating on entry price | Evaluate trades against current structure |
 
 > Key idea: You cannot remove biases. You can only build rules that bind you before the bias arrives.
-`,qs:[{q:'Loss aversion most directly leads a trader to:',o:['Take profits too late','Move stops further away to avoid realising a loss','Use ATR','Trade the news'],a:1,e:'Realising a loss is painful, so traders avoid it by widening or removing stops.'},{q:'Which counter-rule fits revenge trading best?',o:['Increase size to recover','Stop trading after a defined number of losses and review','Switch pairs immediately','Remove the stop'],a:1,e:'A predefined stop-for-the-day rule removes the in-the-moment decision.'}]},
+`,qs:[{q:'Loss aversion most directly leads a trader to:',o:['Take profits too late','Move stops further away to avoid realizing a loss','Use ATR','Trade the news'],a:1,e:'Realizing a loss is painful, so traders avoid it by widening or removing stops.'},{q:'Which counter-rule fits revenge trading best?',o:['Increase size to recover','Stop trading after a defined number of losses and review','Switch pairs immediately','Remove the stop'],a:1,e:'A predefined stop-for-the-day rule removes the in-the-moment decision.'}]},
 
 {t:'Process over outcome',m:12,body:`
 ## Decision quality vs result quality
@@ -236,7 +236,7 @@ In an uncertain game the outcome of a single decision is dominated by luck. Poke
 | **Followed plan** | Deserved win | Acceptable loss (cost of business) |
 | **Broke plan** | Dumb luck (dangerous: it reinforces rule-breaking) | Deserved loss |
 
-Your performance goal is to maximise the **followed-plan** share, not the P&L of the week. P&L is the lagging result of a long run of correctly executed expectancy.
+Your performance goal is to maximize the **followed-plan** share, not the P&L of the week. P&L is the lagging result of a long run of correctly executed expectancy.
 
 ## Variance is large
 With a 45% win rate, the probability of at least one run of 5 consecutive losses in 100 trades is high, and so is the chance a profitable system shows a negative month. Over 20 trades the 95% confidence interval for your expectancy spans most of the range from clearly good to clearly bad. Judging in small samples is the main way good strategies get abandoned.
@@ -258,7 +258,7 @@ The Workbench Verdict tab computes the last two for you.
 Tilt is an emotionally driven deviation from your plan, usually after a loss or a missed move. Typical signs: increasing size, shortening analysis, entering without a trigger, moving stops, trading outside your session.
 
 ## The tilt protocol
-1. **Name it**: "I'm tilting" (labelling reduces intensity).
+1. **Name it**: "I'm tilting" (labeling reduces intensity).
 2. **Hard stop**: after 2 to 3 consecutive losses or −2R, you stop. This is automatic.
 3. **Physical reset**: stand up, walk, water, 10 slow breaths.
 4. **Journal** what you felt and what triggered it.
@@ -281,7 +281,7 @@ Sleep, caffeine, hunger and stress change risk preferences. Trade when rested; d
 5. Set the day's loss limit alarm.
 
 > Rule: The trade is not the decision. The decision is whether you are in a state to follow the plan. Skip sessions where you are not.
-`,qs:[{q:'An if-then plan is useful because:',o:['It predicts the market','It pre-commits behaviour so you need less willpower in the moment','It increases leverage','It reduces spreads'],a:1,e:'Pre-commitment shifts decisions to a calm moment before emotions arrive.'},{q:'The best response to three consecutive losses is:',o:['Increase size to recover','Stop for the day and review','Switch strategy immediately','Remove stops'],a:1,e:'A hard stop prevents revenge trading and gives a chance to examine whether the losses were normal variance or rule-breaking.'}]},
+`,qs:[{q:'An if-then plan is useful because:',o:['It predicts the market','It pre-commits behavior so you need less willpower in the moment','It increases leverage','It reduces spreads'],a:1,e:'Pre-commitment shifts decisions to a calm moment before emotions arrive.'},{q:'The best response to three consecutive losses is:',o:['Increase size to recover','Stop for the day and review','Switch strategy immediately','Remove stops'],a:1,e:'A hard stop prevents revenge trading and gives a chance to examine whether the losses were normal variance or rule-breaking.'}]},
 
 {t:'Journaling and performance review',m:14,body:`
 ## What to record on every trade
@@ -299,7 +299,7 @@ Date and time, pair, direction, setup name, entry, stop, target, size, risk in d
 - Update the risk plan if scale-up or scale-down criteria are met.
 
 ## MAE and MFE analysis
-Record **maximum adverse excursion** (the worst floating loss before exit) and **maximum favourable excursion** (the best floating profit). Plot them: if winners almost never go more than 0.5R against you, a tighter stop would cut losses without hurting winners. If many stop-outs later hit your target, the stop may be inside normal noise. This turns "feel" into evidence.
+Record **maximum adverse excursion** (the worst floating loss before exit) and **maximum favorable excursion** (the best floating profit). Plot them: if winners almost never go more than 0.5R against you, a tighter stop would cut losses without hurting winners. If many stop-outs later hit your target, the stop may be inside normal noise. This turns "feel" into evidence.
 
 ## Metrics worth watching
 | Metric | Why |
@@ -311,11 +311,11 @@ Record **maximum adverse excursion** (the worst floating loss before exit) and *
 | Max drawdown vs bootstrap 95th pct | Is current pain normal? |
 
 Use [[the Workbench|#bench]] for logging, segmentation and the Verdict tab.
-`,qs:[{q:'MFE analysis helps you determine:',o:['Spread cost','How much unrealised profit trades typically reach, informing targets and exits','Win probability','Broker quality'],a:1,e:'Maximum favourable excursion shows how far trades tend to go in your favour before exit.'},{q:'A good weekly review change is:',o:['Change strategy rules every week','One concrete process improvement','Increase risk','Stop journaling when winning'],a:1,e:'Small, specific process fixes accumulate, while constant strategy changes destroy the sample.'}]},
+`,qs:[{q:'MFE analysis helps you determine:',o:['Spread cost','How much unrealized profit trades typically reach, informing targets and exits','Win probability','Broker quality'],a:1,e:'Maximum favorable excursion shows how far trades tend to go in your favor before exit.'},{q:'A good weekly review change is:',o:['Change strategy rules every week','One concrete process improvement','Increase risk','Stop journaling when winning'],a:1,e:'Small, specific process fixes accumulate, while constant strategy changes destroy the sample.'}]},
 
 {t:'Building discipline and a professional routine',m:12,body:`
 ## Rules over willpower
-Willpower is a depletable resource. Systems are not. The more of your behaviour you turn into a checklist, an alarm, a limit or a written rule, the less you rely on mood.
+Willpower is a depletable resource. Systems are not. The more of your behavior you turn into a checklist, an alarm, a limit or a written rule, the less you rely on mood.
 
 ## The professional day
 - **Before**: calendar, bias, levels, state check, risk plan.

@@ -89,7 +89,7 @@ When price breaks a boundary, attracts breakout traders and stops, and then **cl
 | Transition | Reduce size or stand aside | n/a |
 
 > Rule: Decide the regime **before** choosing the setup. Use ADX, range width vs ATR, and the last swings to label it, and write the label in your log.
-`,qs:[{q:'A breakout bar is most convincing when it:',o:['Has only a wick beyond the level','Closes beyond the level with range expansion and later holds on a retest','Appears at rollover','Is small'],a:1,e:'Close, expansion and acceptance are the best signs of genuine follow-through.'},{q:'Which tactic fits a well-defined range?',o:['Buy every breakout','Fade the edges with stops beyond the range','Hold through news','Remove stops'],a:1,e:'Ranges favour mean reversion at the edges, with a stop where the range is invalidated.'}]},
+`,qs:[{q:'A breakout bar is most convincing when it:',o:['Has only a wick beyond the level','Closes beyond the level with range expansion and later holds on a retest','Appears at rollover','Is small'],a:1,e:'Close, expansion and acceptance are the best signs of genuine follow-through.'},{q:'Which tactic fits a well-defined range?',o:['Buy every breakout','Fade the edges with stops beyond the range','Hold through news','Remove stops'],a:1,e:'Ranges favor mean reversion at the edges, with a stop where the range is invalidated.'}]},
 
 {t:'Trend legs, pullbacks and measured moves',m:16,body:`
 ## Anatomy of a trend
@@ -109,7 +109,7 @@ Trends move in **legs** (impulses) separated by **corrections** (pullbacks). Imp
 Targets can be projected: 1:1 leg equality; 127.2% and 161.8% extensions. Use them to check **reward:risk potential**, not as certainties. Many traders take partial profit at the first projected zone and trail the rest.
 
 ## Wyckoff cycle
-Wyckoff described markets in four phases: accumulation (range, absorption), markup (trend up), distribution (range, supply), markdown (trend down). It organises context: buy pullbacks in markup, avoid longs in distribution. The detail-level labels (springs, upthrusts) are subjective; the broad cycle is a useful regime map.
+Wyckoff described markets in four phases: accumulation (range, absorption), markup (trend up), distribution (range, supply), markdown (trend down). It organizes context: buy pullbacks in markup, avoid longs in distribution. The detail-level labels (springs, upthrusts) are subjective; the broad cycle is a useful regime map.
 
 ## Trailing and scaling
 - **Structure trail**: move the stop beyond the last swing low (long) on each new higher low.
@@ -154,7 +154,7 @@ A reasonable retail use: at a pre-defined level (from your levels work), watch f
 
 COURSES.push({id:8,level:'P',title:'Systematic and Quantitative Trading',hours:8,
 blurb:'The statistics and engineering behind systematic strategies: return distributions, Sharpe error bars, backtest design, multiple-testing corrections, factor strategies, volatility targeting and code.',
-outcomes:['Decompose a strategy into signal, sizing, execution and risk','Compute and interpret mean, variance, skew, kurtosis and autocorrelation of returns','Quantify the uncertainty in a Sharpe ratio','Design a backtest that avoids look-ahead, survivorship and cost errors','Explain carry, momentum and value factors and volatility targeting','Write a minimal vectorised backtest in Python'],
+outcomes:['Decompose a strategy into signal, sizing, execution and risk','Compute and interpret mean, variance, skew, kurtosis and autocorrelation of returns','Quantify the uncertainty in a Sharpe ratio','Design a backtest that avoids look-ahead, survivorship and cost errors','Explain carry, momentum and value factors and volatility targeting','Write a minimal vectorized backtest in Python'],
 lessons:[
 {t:'Anatomy of a systematic strategy',m:16,body:`
 ## Four components
@@ -188,7 +188,7 @@ A *discretionary* trader is a system whose rules live in their head. If you cann
 
 ## Retail realities
 Retail systematic traders face: higher costs, limited instruments, broker-specific data, and psychological execution. Advantages: no capacity limits, flexibility, no career risk. Design for them.
-`,qs:[{q:'The Fundamental Law implies that doubling independent bets (same skill) raises information ratio by about:',o:['2×','1.41×','4×','No change'],a:1,e:'IR ≈ IC × √breadth, so doubling breadth multiplies IR by √2.'},{q:'Which component is often ignored but decisive?',o:['Colour theme','Sizing and costs','Chart type','Broker logo'],a:1,e:'Costs and sizing can turn a good signal into a loser or a modest signal into a viable strategy.'}]},
+`,qs:[{q:'The Fundamental Law implies that doubling independent bets (same skill) raises information ratio by about:',o:['2×','1.41×','4×','No change'],a:1,e:'IR ≈ IC × √breadth, so doubling breadth multiplies IR by √2.'},{q:'Which component is often ignored but decisive?',o:['Color theme','Sizing and costs','Chart type','Broker logo'],a:1,e:'Costs and sizing can turn a good signal into a loser or a modest signal into a viable strategy.'}]},
 
 {t:'Statistics for traders',m:22,body:`
 ## Returns
@@ -211,7 +211,7 @@ For n independent observations, the standard error of the mean is σ / √n. A 9
 ## The Sharpe ratio has big error bars
 > Formula: SE(Sharpe, annual) ≈ √((1 + 0.5 × SR²) ÷ T), T in years.
 
-A strategy with annualised Sharpe 1.0 after 5 years has SE ≈ √(1.5 / 5) = 0.55. The 95% interval is roughly 1.0 ± 1.07, i.e. about −0.07 to 2.07, so even a respectable Sharpe is statistically fragile over five years. To be 95% sure that SR > 0 you typically need SR × √T ≳ 2: for SR = 0.5, T ≈ 16 years.
+A strategy with annualized Sharpe 1.0 after 5 years has SE ≈ √(1.5 / 5) = 0.55. The 95% interval is roughly 1.0 ± 1.07, i.e. about −0.07 to 2.07, so even a respectable Sharpe is statistically fragile over five years. To be 95% sure that SR > 0 you typically need SR × √T ≳ 2: for SR = 0.5, T ≈ 16 years.
 
 ## Autocorrelation
 Serial correlation of returns (or trade outcomes) breaks the independence assumption behind standard errors and simple Monte Carlo. Trend systems have positively autocorrelated returns at some horizons; losses can **cluster**. Check by computing correlation between each trade and the next; use block bootstrap if significant.
@@ -224,8 +224,8 @@ FX volatility and correlations change with policy and risk regimes. A statistica
 
 {t:'Backtesting design and pitfalls',m:22,body:`
 ## Engines
-- **Vectorised**: operate on entire arrays (pandas). Fast, simple, good for daily rules; poor at path-dependent details (intrabar stop/target order, partial fills).
-- **Event-driven**: step through bars or ticks, simulate orders. Slower, more realistic. Needed for intrabar management and execution modelling.
+- **Vectorized**: operate on entire arrays (pandas). Fast, simple, good for daily rules; poor at path-dependent details (intrabar stop/target order, partial fills).
+- **Event-driven**: step through bars or ticks, simulate orders. Slower, more realistic. Needed for intrabar management and execution modeling.
 
 ## Data issues
 - **Broker-specific feeds**: prices differ across brokers (spreads, timestamps, server-time offsets).
@@ -247,7 +247,7 @@ FX volatility and correlations change with policy and risk regimes. A statistica
 ## Overfitting corrections
 Test many variants and the best will look good by chance. Corrections:
 - **Hold-out / out-of-sample** (used once).
-- **Walk-forward analysis**: optimise in a rolling window, test the next block.
+- **Walk-forward analysis**: optimize in a rolling window, test the next block.
 - **Deflated Sharpe ratio** (Bailey and López de Prado, 2014): adjusts the Sharpe for the number of trials and non-normality.
 - **White's Reality Check / Hansen's SPA**: test whether the best of many rules beats a benchmark after accounting for data snooping.
 - **Purged cross-validation** for time-series.
@@ -265,9 +265,9 @@ Record dataset, date range, parameter values, number of variants tested, cost as
 | Metric | Formula | Notes |
 |---|---|---|
 | CAGR | (End / Start)^(1/years) − 1 | Compounded growth |
-| Volatility | σ(returns) × √periods | Annualise: daily × √252 |
-| Sharpe | (mean return − risk-free) ÷ σ, annualised | Penalises upside volatility too |
-| Sortino | (mean − target) ÷ downside deviation | Penalises only downside |
+| Volatility | σ(returns) × √periods | Annualize: daily × √252 |
+| Sharpe | (mean return − risk-free) ÷ σ, annualized | Penalizes upside volatility too |
+| Sortino | (mean − target) ÷ downside deviation | Penalizes only downside |
 | Max drawdown | max(peak − trough) ÷ peak | Worst peak-to-trough |
 | Calmar | CAGR ÷ max drawdown | Return per unit of worst pain |
 | Profit factor | Gross profit ÷ gross loss | Trade-based |
@@ -311,10 +311,10 @@ Academic evidence: carry (e.g. Lustig, Roussanov and Verdelhan 2011), momentum (
 Carry and momentum have different crash profiles: carry crashes in risk-off spikes; trend can profit by shorting the crashing high-yielders but loses at turning points. Their low correlation produces better combined risk-adjusted returns than either alone.
 
 ## Volatility targeting
-Scale each position inversely to its realised volatility so every position contributes similar risk:
+Scale each position inversely to its realized volatility so every position contributes similar risk:
 > Formula: position size = (target volatility × capital) ÷ (instrument volatility × price × contract size)
 
-When vol rises, exposure shrinks; when vol falls, exposure grows. This stabilises risk and tends to improve Sharpe by reducing exposure before drawdown clusters. It is the quantitative version of "risk 1R per trade with an ATR stop".
+When vol rises, exposure shrinks; when vol falls, exposure grows. This stabilizes risk and tends to improve Sharpe by reducing exposure before drawdown clusters. It is the quantitative version of "risk 1R per trade with an ATR stop".
 
 ## Currency strength as a factor lens
 The strength meter ranks currencies by their performance against all others, a simple cross-sectional momentum proxy.
@@ -322,8 +322,8 @@ The strength meter ranks currencies by their performance against all others, a s
 {{tool:strength}}
 
 ## Practical constraints for retail
-- Rebalance weekly or monthly to minimise costs.
-- Use swap-cost-aware carry (retail swaps include markup and often penalise carry).
+- Rebalance weekly or monthly to minimize costs.
+- Use swap-cost-aware carry (retail swaps include markup and often penalize carry).
 - Limit leverage; carry portfolios can lose 10 to 20% in a few days of crisis.
 - Always include a volatility or drawdown **filter**.
 `,qs:[{q:'Volatility targeting reduces position size when:',o:['Volatility falls','Volatility rises','Spreads narrow','Trends form'],a:1,e:'Position size is inversely proportional to volatility, so exposure shrinks as vol rises.'},{q:'Which pair of factors are often combined because of different crash profiles?',o:['Carry and trend/momentum','Carry and carry','Spread and slippage','RSI and Stochastic'],a:0,e:'Carry crashes in risk-off; trend can adapt. Combining them diversifies.'}]},
@@ -335,14 +335,14 @@ Code gives you thousands of tests, exact reproducibility and Monte Carlo at will
 ## Data
 Free and low-cost sources include broker exports (MetaTrader), Dukascopy historical downloads, and market data APIs. Always check what price (bid/mid/ask) and time zone you have.
 
-## A vectorised trend backtest (illustrative)
+## A vectorized trend backtest (illustrative)
 <<<code
 import pandas as pd, numpy as np
 
 # df: DataFrame indexed by date with a 'close' column (daily EUR/USD)
 df = pd.read_csv("eurusd_daily.csv", parse_dates=["date"], index_col="date")
 
-fast, slow = 50, 200                   # fix before testing, do not optimise
+fast, slow = 50, 200                   # fix before testing, do not optimize
 df["ma_fast"] = df["close"].rolling(fast).mean()
 df["ma_slow"] = df["close"].rolling(slow).mean()
 
@@ -388,6 +388,6 @@ print("95% CI:", np.percentile(means, [2.5, 97.5]))
 - Monitor connectivity and unexpected positions; automated systems fail in boring ways.
 - Do not run code from untrusted sources against a live account.
 
-> Key idea: The code is the easy part. Honest data handling, cost modelling and statistics are what determine whether the result means anything.
-`,qs:[{q:'Why shift the position by one period in a vectorised backtest?',o:['Reduce spreads','Avoid look-ahead: today\'s signal cannot earn today\'s return','Speed','Convention only'],a:1,e:'A signal computed at the close can only be traded afterwards, so it earns the next period\'s return.'},{q:'Before trading an automated system live, you should:',o:['Go all-in','Paper trade, add kill switches and monitor','Disable stops','Use maximum leverage'],a:1,e:'Automation magnifies errors, so testing and safeguards are essential.'}]}
+> Key idea: The code is the easy part. Honest data handling, cost modeling and statistics are what determine whether the result means anything.
+`,qs:[{q:'Why shift the position by one period in a vectorized backtest?',o:['Reduce spreads','Avoid look-ahead: today\'s signal cannot earn today\'s return','Speed','Convention only'],a:1,e:'A signal computed at the close can only be traded afterwards, so it earns the next period\'s return.'},{q:'Before trading an automated system live, you should:',o:['Go all-in','Paper trade, add kill switches and monitor','Disable stops','Use maximum leverage'],a:1,e:'Automation magnifies errors, so testing and safeguards are essential.'}]}
 ]});

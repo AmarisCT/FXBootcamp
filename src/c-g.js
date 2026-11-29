@@ -1,6 +1,6 @@
 COURSES.push({id:12,level:'A',title:'FX Crises and Case Studies',hours:5,
 blurb:'Seven landmark episodes, from the 1992 pound crisis to the 2024 yen carry unwind, with the mechanism, the market structure and the concrete lessons for risk and strategy design.',
-outcomes:['Explain why pegs, floors and policy conflicts produce asymmetric, gappy outcomes','Recognise carry-unwind and funding-stress signatures','Quantify how gaps and weekend or thin-hour events defeat stops','Extract concrete rules for sizing, event risk and correlation from each case'],
+outcomes:['Explain why pegs, floors and policy conflicts produce asymmetric, gappy outcomes','Recognize carry-unwind and funding-stress signatures','Quantify how gaps and weekend or thin-hour events defeat stops','Extract concrete rules for sizing, event risk and correlation from each case'],
 lessons:[
 {t:'Black Wednesday, 1992: when a peg breaks',m:14,body:`
 > Case: Pound sterling leaves the European Exchange Rate Mechanism, 16 September 1992.
@@ -35,7 +35,7 @@ The US dollar surged in the first half of the 1980s on high US interest rates an
 Finance ministers of the G5 (US, Japan, West Germany, France, UK) agreed to coordinate to bring the dollar lower, including intervention. Over the following two years the dollar fell sharply against the yen and the mark (USD/JPY fell from the 240 area before the meeting to roughly 150 by early 1987).
 
 ## Louvre (February 1987)
-The G6 agreed the dollar had fallen far enough and pledged to stabilise rates around prevailing levels. Stability proved temporary; the 1987 equity crash followed in October.
+The G6 agreed the dollar had fallen far enough and pledged to stabilize rates around prevailing levels. Stability proved temporary; the 1987 equity crash followed in October.
 
 ## Mechanism
 - A **credible, coordinated, public** policy signal changed expectations, and flows followed.
@@ -61,7 +61,7 @@ From the summer of 2008, as bank failures spread, volatility spiked and funding 
 ## Mechanism
 - **Leverage plus crowding plus low volatility** created a fragile equilibrium.
 - When volatility rose, risk limits forced simultaneous deleveraging: correlated moves across carry pairs.
-- Dollar funding demand overwhelmed the "dollar is the problem" narrative: USD rose despite the US being the epicentre.
+- Dollar funding demand overwhelmed the "dollar is the problem" narrative: USD rose despite the US being the epicenter.
 
 ## Lessons
 1. **Correlations go to one in a crisis.** Multiple carry positions are one position.
@@ -104,7 +104,7 @@ Some retail brokers and clients suffered **negative balances**; several brokers 
 > Case: Sterling on referendum night (23 to 24 June 2016) and the flash crash of 7 October 2016.
 
 ## Referendum night
-Polls and betting markets had favoured "Remain". As results came in overnight, GBP/USD fell from roughly 1.50 to a low of about 1.32 within hours, a drop of about 8 to 10%, the largest daily fall for a major currency in decades. Spreads widened enormously and some brokers suspended trading.
+Polls and betting markets had favored "Remain". As results came in overnight, GBP/USD fell from roughly 1.50 to a low of about 1.32 within hours, a drop of about 8 to 10%, the largest daily fall for a major currency in decades. Spreads widened enormously and some brokers suspended trading.
 
 ## Flash crash, 7 October 2016
 In thin Asian-session hours, GBP/USD dropped about 6% in a few minutes (from roughly 1.26 to the 1.18 area on some feeds) and recovered most of it almost immediately. Contributing factors cited in the Bank for International Settlements' report included algorithmic trading, thin liquidity, and news-driven selling of sterling. It illustrated how **fast, automated markets can gap even without a policy decision**.
@@ -154,7 +154,7 @@ The Bank of Japan raised its policy rate to about 0.25% on 31 July 2024. US data
 > Case: The COVID-19 liquidity shock.
 
 ## Sequence
-In late February and March 2020 equity markets fell rapidly as the pandemic spread. Volatility reached levels last seen in 2008. Investors sold assets, including US Treasuries and gold at times, to raise cash. The US dollar index rose by roughly 8% within a couple of weeks in March. Cross-currency basis spreads widened sharply, indicating dollar scarcity. The Federal Reserve cut rates to near zero and, in mid-March, expanded and enhanced its dollar swap lines with major central banks and added other central banks to the programme. Dollar strength then reversed over the following months.
+In late February and March 2020 equity markets fell rapidly as the pandemic spread. Volatility reached levels last seen in 2008. Investors sold assets, including US Treasuries and gold at times, to raise cash. The US dollar index rose by roughly 8% within a couple of weeks in March. Cross-currency basis spreads widened sharply, indicating dollar scarcity. The Federal Reserve cut rates to near zero and, in mid-March, expanded and enhanced its dollar swap lines with major central banks and added other central banks to the program. Dollar strength then reversed over the following months.
 
 ## Market microstructure
 Spreads in major pairs widened, and exotic pairs became nearly untradable at times. Reported prices at some brokers deviated from interbank levels. Even safe-haven JPY and CHF moved inconsistently as multiple forces collided.
@@ -185,7 +185,7 @@ Spreads in major pairs widened, and exotic pairs became nearly untradable at tim
 
 COURSES.push({id:13,level:'C',title:'Trading as a Business: Regulation, Tax, Scams and Careers',hours:4,
 blurb:'The non-chart half of trading: regulators and protections, tax treatment, realistic return and capital planning, how to spot scams and prop-firm traps, and the institutional career landscape.',
-outcomes:['Verify a broker\'s regulatory status and understand what protection it gives','Understand the broad shape of US forex tax treatment and what records to keep','Plan capital, expectations and drawdown budgets realistically','Recognise the common scams and sales patterns in retail trading','Map institutional FX roles and the skills they require'],
+outcomes:['Verify a broker\'s regulatory status and understand what protection it gives','Understand the broad shape of US forex tax treatment and what records to keep','Plan capital, expectations and drawdown budgets realistically','Recognize the common scams and sales patterns in retail trading','Map institutional FX roles and the skills they require'],
 lessons:[
 {t:'The regulatory landscape and what protection means',m:14,body:`
 *General information, not legal advice. Rules change; verify with the regulator.*
@@ -195,7 +195,7 @@ lessons:[
 |---|---|---|
 | United States | CFTC and NFA | Retail forex dealers must register as RFEDs, minimum capital, leverage caps (50:1 majors, 20:1 minors), many brokers apply FIFO and no-hedging rules |
 | United Kingdom | FCA | Leverage limits (30:1 majors), negative balance protection, standard risk warnings |
-| European Union | National regulators under ESMA rules (e.g. CySEC, BaFin) | Leverage limits, negative balance protection, bonus ban, standardised risk warnings |
+| European Union | National regulators under ESMA rules (e.g. CySEC, BaFin) | Leverage limits, negative balance protection, bonus ban, standardized risk warnings |
 | Australia | ASIC | Leverage limits introduced in 2021, protections for retail clients |
 | Offshore jurisdictions | Varied, often weak | High leverage, limited recourse |
 
@@ -215,7 +215,7 @@ Regulators cap retail leverage because data from brokers consistently show that 
 
 ## Personal responsibility
 You are also responsible for compliance in your own jurisdiction: some regions restrict certain products (CFDs in the US), and cross-border accounts can have tax and legal consequences.
-`,qs:[{q:'Regulation primarily provides:',o:['Guaranteed profits','Conduct rules, capital requirements and recourse, not protection from trading losses','Zero slippage','Free data'],a:1,e:'Regulation reduces counterparty and conduct risk but not market risk.'},{q:'A broker\'s website says it is regulated. Best verification step?',o:['Trust the banner','Check the regulator\'s own register for that specific legal entity','Ask in a chat group','Check follower counts'],a:1,e:'Confirm the licence and entity directly with the regulator.'}]},
+`,qs:[{q:'Regulation primarily provides:',o:['Guaranteed profits','Conduct rules, capital requirements and recourse, not protection from trading losses','Zero slippage','Free data'],a:1,e:'Regulation reduces counterparty and conduct risk but not market risk.'},{q:'A broker\'s website says it is regulated. Best verification step?',o:['Trust the banner','Check the regulator\'s own register for that specific legal entity','Ask in a chat group','Check follower counts'],a:1,e:'Confirm the license and entity directly with the regulator.'}]},
 
 {t:'Taxes and record keeping (US-focused overview)',m:14,body:`
 *General information, not tax advice. Rules differ by country and change; consult a qualified tax professional.*
@@ -283,7 +283,7 @@ Fill in the business plan table in a document, store it with your [[Workbench|#b
 `,qs:[{q:'0.5% risk, 0.2R expectancy, 200 trades per year gives roughly what annual return (before costs)?',o:['2%','10%','20%','100%'],a:2,e:'0.5% × 0.2 × 200 = 20%.'},{q:'To produce $50,000 per year at a 10% net return you need about:',o:['$50,000','$150,000','$500,000','$5 million'],a:2,e:'$50,000 ÷ 0.10 = $500,000.'}]},
 
 {t:'Scams, hype and prop-firm reality',m:16,body:`
-## Patterns to recognise
+## Patterns to recognize
 | Pattern | How it works | Red flags |
 |---|---|---|
 | Signal sellers / "gurus" | Sell trade calls, courses, mentorships | Screenshots instead of audited records, lifestyle marketing, no losing trades shown |
@@ -298,7 +298,7 @@ Fill in the business plan table in a document, store it with your [[Workbench|#b
 Proprietary trading "challenge" firms let traders pay a fee to attempt an evaluation (profit target, max drawdown) and then receive a share of profits on a funded account.
 - **The model**: many evaluation fees are paid and most participants fail; the firm's revenue often comes largely from fees. Check how the firm actually earns and whether "funded" accounts are real or simulated.
 - **Read the rules**: daily loss limits, trailing drawdowns, consistency rules, restricted news trading, payout conditions.
-- **Do the maths**: if the pass probability is p and the fee is F, the expected cost of getting funded is roughly F ÷ p, before considering payout thresholds.
+- **Do the math**: if the pass probability is p and the fee is F, the expected cost of getting funded is roughly F ÷ p, before considering payout thresholds.
 - Treat it as a **paid test**, not an investment, and never let it replace sound risk practice.
 
 ## How to evaluate any performance claim
@@ -336,14 +336,14 @@ Banks and funds impose **risk limits** (position limits, VaR, stop-loss levels p
 - Communication and clear reasoning under uncertainty.
 - Evidence of process: a documented, tested approach (your Workbench record is exactly that).
 
-## Credentials and licences (general)
+## Credentials and licenses (general)
 Common professional credentials include the **CFA** (investment analysis), **FRM** (risk management) and **CMT** (technical analysis). In the US, associated persons of retail forex firms and futures intermediaries take NFA/FINRA-administered exams such as the **Series 34** (retail off-exchange forex) and **Series 3** (futures). Requirements vary by role and jurisdiction.
 
 ## Paths from retail to professional
 1. Build a verifiable, documented process and statistics.
 2. Learn institutional concepts (rates, options, execution) via courses like these.
 3. Network, and consider roles in corporate treasury, fintech, brokerage research, or analytics before front-office trading.
-4. Competitions and prop-firm programmes can serve as evidence, but evaluate the cost and terms carefully.
+4. Competitions and prop-firm programs can serve as evidence, but evaluate the cost and terms carefully.
 
 ## Staying a retail trader
 Perfectly fine. The aim is to be **a good risk manager with a tested process**. The edge of a professional is infrastructure, capital and information; the edge of a disciplined retail trader is flexibility, patience and zero career risk.

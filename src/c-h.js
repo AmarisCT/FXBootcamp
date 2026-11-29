@@ -1,11 +1,11 @@
 /* ---- strategy templates (used by Course 14 widgets) ---- */
 const TPL=[
-{name:'D1 Donchian breakout trend',rules:{market:'EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF (trade several for breadth)',tf:'D1 only',edge:'Currency trends persist because policy cycles, capital flows and hedging programmes unfold over weeks and months. Breakouts from long ranges capture the early part of such moves. Counterparties: mean-reverting traders and hedgers who sell strength too early.',setup:'Price closes at a new 55-day high (long) or 55-day low (short). Skip if the close is within 1.5 × ATR(20) of a major opposing weekly level.',trigger:'Enter at the next D1 open after the qualifying close.',stop:'Initial stop 2 × ATR(20) from entry. Trail to the highest close minus 3 × ATR(20) (long) or lowest close plus 3 × ATR (short). Never widen.',target:'No fixed target. Exit when price closes beyond the 20-day low (long) or 20-day high (short), or the trailing stop is hit.',risk:'0.5% per trade. Max 4 open trades. Correlated USD trades count together: combined open risk ≤ 2%.',filters:'Skip if spread > 5% of the stop distance. Optional: no new entries within 24 hours of the currency\'s central bank meeting.',review:'Expect win rate of 30 to 40% with long losing streaks. Judge only on 100+ trades. Kill or rework if live drawdown exceeds the backtest bootstrap 95th percentile.'}},
+{name:'D1 Donchian breakout trend',rules:{market:'EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF (trade several for breadth)',tf:'D1 only',edge:'Currency trends persist because policy cycles, capital flows and hedging programs unfold over weeks and months. Breakouts from long ranges capture the early part of such moves. Counterparties: mean-reverting traders and hedgers who sell strength too early.',setup:'Price closes at a new 55-day high (long) or 55-day low (short). Skip if the close is within 1.5 × ATR(20) of a major opposing weekly level.',trigger:'Enter at the next D1 open after the qualifying close.',stop:'Initial stop 2 × ATR(20) from entry. Trail to the highest close minus 3 × ATR(20) (long) or lowest close plus 3 × ATR (short). Never widen.',target:'No fixed target. Exit when price closes beyond the 20-day low (long) or 20-day high (short), or the trailing stop is hit.',risk:'0.5% per trade. Max 4 open trades. Correlated USD trades count together: combined open risk ≤ 2%.',filters:'Skip if spread > 5% of the stop distance. Optional: no new entries within 24 hours of the currency\'s central bank meeting.',review:'Expect win rate of 30 to 40% with long losing streaks. Judge only on 100+ trades. Kill or rework if live drawdown exceeds the backtest bootstrap 95th percentile.'}},
 {name:'H4 trend pullback',rules:null},
 {name:'London breakout of the Asian range',rules:{market:'EURUSD, GBPUSD, EURJPY',tf:'H1 context, M15 execution',edge:'The Asian session often compresses price. London adds large liquidity (European banks, corporate hedging, funds) and stops cluster beyond the Asian extremes, producing a directional initial move more often than a coin flip, in some regimes.',setup:'Asian range = high/low between 00:00 and 07:00 UTC. Valid only if the range is between 0.4 and 1.0 × the daily ATR(14).',trigger:'At 07:00 UTC place buy-stop 1 pip above the range high and sell-stop 1 pip below the low as an OCO pair. Cancel the unfilled order when one triggers. Cancel both at 11:00 UTC.',stop:'Opposite side of the range, capped at 1.5 × ATR(H1). If the range is larger than 1 ATR, use the range midpoint.',target:'1.5R, or exit at 16:00 UTC, whichever comes first.',risk:'0.5% per trade, maximum 1 trade per pair per day, maximum 2 pairs per day.',filters:'No trade on bank holidays. Skip when tier-1 data for either currency is due within the first 2 hours of London. Skip if spread > 1.5 pips.',review:'Record the session time zone offset used. Check results by day of week and range size. Kill if 100-trade expectancy is below zero after costs.'}},
 {name:'Range mean reversion (low ADX)',rules:{market:'EURGBP, EURCHF-type quiet crosses, AUDNZD, USDCAD in ranges',tf:'H4 context, H1 entry',edge:'When no new information arrives, prices oscillate around fair value as liquidity providers and hedgers trade against short-term extremes. I earn the spread-like reversion premium, accepting occasional breakout losses.',setup:'ADX(14) on H4 below 20 and falling. Price touches or closes outside the Bollinger Band (20, 2) at a horizontal zone with at least 2 prior touches.',trigger:'RSI(14) < 30 (long) or > 70 (short) and the next H1 candle closes back inside the band.',stop:'1 × ATR(H1) beyond the signal extreme. Hard stop is mandatory. Never average down.',target:'Take 50% at the 20-period mean and the remainder at the opposite range edge, or exit after 24 bars.',risk:'0.25% to 0.5% per trade. Max 2 open positions. No more than 1 per currency.',filters:'Skip if ADX rises above 25 or in the 24 hours before the relevant central bank meeting. Skip after a daily range above 1.5 × ATR.',review:'High win rate with small winners: track the average loss in R and the worst loss. Kill if the average loss exceeds 1.5R or the strategy loses in two consecutive months of regime change.'}},
 {name:'Failed breakout / sweep reversal',rules:{market:'EURUSD, GBPUSD, USDJPY, AUDUSD',tf:'D1 for levels, H1 for entries',edge:'Stops cluster just beyond obvious highs and lows. When price trades through those levels and cannot hold, trapped breakout traders must exit, adding fuel to the reversal. The counterparty is the late breakout trader.',setup:'Mark the prior day high and low. Price trades beyond one by at least 0.1 × ATR(H1) and then closes back inside within 3 H1 bars.',trigger:'Enter at the next H1 open after the closing bar back inside the level.',stop:'Beyond the sweep extreme plus 0.2 × ATR(H1).',target:'The opposite extreme of the prior day range or 2R, whichever is closer.',risk:'0.5% per trade, maximum 2 per day.',filters:'Skip if D1 ADX > 30 and the sweep is in the direction of the trend. Skip within 30 minutes of tier-1 news. Skip if spread > 1.5 pips.',review:'Log whether the sweep occurred in London or New York. Segment results by session and by trend regime. Kill if 100-trade expectancy lower bound is below zero.'}},
-{name:'Weekly carry with trend filter',rules:{market:'AUDJPY, NZDJPY, GBPJPY, USDJPY (high-yield vs funding), check swap sign each week',tf:'D1 for trend and ATR, weekly review',edge:'High-yielding currencies earn a risk premium (carry) for bearing crash risk. A trend and volatility filter avoids the worst unwinds. The counterparty is the risk-averse hedger paying for insurance.',setup:'Swap on the long side is positive. Price above the 50-day average and 50-day slope positive. VIX below its 50-day average (or realised volatility below its 1-year median).',trigger:'Enter at Friday\'s close if conditions hold. Re-evaluate each Friday.',stop:'3 × ATR(D1) below entry. Exit immediately if D1 closes below the 50-day average or the VIX filter turns off two Fridays in a row.',target:'None. Hold while conditions remain true.',risk:'0.4% per trade. Treat all JPY crosses as one position: combined heat ≤ 1.2%. Reduce 50% after any 3% drawdown.',filters:'Skip entries ahead of Bank of Japan meetings. Do not hold through a central bank decision if the pair is within 2% of the highs of a crowded rally.',review:'Expect long periods of small gains and sudden losses. Judge by monthly returns, max drawdown, and whether stops and filters triggered before large unwinds.'}}
+{name:'Weekly carry with trend filter',rules:{market:'AUDJPY, NZDJPY, GBPJPY, USDJPY (high-yield vs funding), check swap sign each week',tf:'D1 for trend and ATR, weekly review',edge:'High-yielding currencies earn a risk premium (carry) for bearing crash risk. A trend and volatility filter avoids the worst unwinds. The counterparty is the risk-averse hedger paying for insurance.',setup:'Swap on the long side is positive. Price above the 50-day average and 50-day slope positive. VIX below its 50-day average (or realized volatility below its 1-year median).',trigger:'Enter at Friday\'s close if conditions hold. Re-evaluate each Friday.',stop:'3 × ATR(D1) below entry. Exit immediately if D1 closes below the 50-day average or the VIX filter turns off two Fridays in a row.',target:'None. Hold while conditions remain true.',risk:'0.4% per trade. Treat all JPY crosses as one position: combined heat ≤ 1.2%. Reduce 50% after any 3% drawdown.',filters:'Skip entries ahead of Bank of Japan meetings. Do not hold through a central bank decision if the pair is within 2% of the highs of a crowded rally.',review:'Expect long periods of small gains and sudden losses. Judge by monthly returns, max drawdown, and whether stops and filters triggered before large unwinds.'}}
 ];
 function makeTplWidget(i){return function(el){
   const t=TPL[i];el.innerHTML=`<h4>Template: ${esc(t.name)} <span class="pill">workbench</span></h4><p class="note" style="margin-top:0">Creates a new strategy in your [[Workbench|#bench]] with these rules filled in. It is a starting hypothesis to test and change, not a recommendation to trade it. The statistics you log decide whether it survives.</p><div class="row"><button class="btn primary" data-k="mk">Create in Workbench</button></div>`.replace('[[Workbench|#bench]]','<a href="#bench">Workbench</a>');
@@ -169,7 +169,7 @@ Win rate 40 to 50% with 1.5R winners if there is an edge; many days see a false 
 Instead of the pending-order version, require a **close** outside the range on M15, and enter on the retest. Fewer fakeouts, later entry.
 
 {{tool:tpl3}}
-`,qs:[{q:'A London-breakout test must handle which technical detail carefully?',o:['Logos','UTC time zones and daylight saving','Candle colours','Platform skin'],a:1,e:'Range and entry times depend on exact session hours that shift with daylight saving.'},{q:'The main risk to this system\'s edge is:',o:['No volatility','Whipsaws plus entry/stop slippage costs','Excess liquidity','Wide stops'],a:1,e:'Fakeouts and execution costs can erase a small edge.'}]},
+`,qs:[{q:'A London-breakout test must handle which technical detail carefully?',o:['Logos','UTC time zones and daylight saving','Candle colors','Platform skin'],a:1,e:'Range and entry times depend on exact session hours that shift with daylight saving.'},{q:'The main risk to this system\'s edge is:',o:['No volatility','Whipsaws plus entry/stop slippage costs','Excess liquidity','Wide stops'],a:1,e:'Fakeouts and execution costs can erase a small edge.'}]},
 
 {t:'Playbook 4: range mean reversion',m:16,body:`
 ## Thesis
@@ -224,7 +224,7 @@ Stops and breakout orders cluster beyond obvious highs and lows. A move through 
 | Risk | 0.5%, max 2 per day |
 
 ## Expected profile
-Win rate 40 to 55%, 1.5 to 2R winners. Stops are tight relative to the setup, so costs and slippage must be modelled carefully. Performance varies by session: London sweeps differ from New York sweeps.
+Win rate 40 to 55%, 1.5 to 2R winners. Stops are tight relative to the setup, so costs and slippage must be modeled carefully. Performance varies by session: London sweeps differ from New York sweeps.
 
 ## Key tests
 1. **Session split**: London vs New York vs Asian sweeps.
@@ -258,7 +258,7 @@ High-yield currencies earn a premium for bearing risk. Holding them against low-
 | Risk | 0.4% per trade; JPY crosses count as one position, heat ≤ 1.2% |
 
 ## Expected profile
-Long stretches of small gains, then a sharp drawdown during a risk-off unwind. Annualised Sharpe in historical studies of diversified carry has been modest (roughly 0.3 to 0.8) with fat left tails.
+Long stretches of small gains, then a sharp drawdown during a risk-off unwind. Annualized Sharpe in historical studies of diversified carry has been modest (roughly 0.3 to 0.8) with fat left tails.
 
 {{tool:fwd}}
 
@@ -316,7 +316,7 @@ Combined volatility: with two equal-risk systems and correlation 0.3, portfolio 
 Timeline varies. The gates matter more than the dates.
 
 > Rule: Do not add complexity until the current system has live evidence and you execute it with 90%+ adherence.
-`,qs:[{q:'When should you add a second system?',o:['Immediately','After the first passes the gates and you execute it well','When bored','After one winning week'],a:1,e:'A validated, well-executed first system provides a stable base.'},{q:'A good second system should differ in:',o:['Colour','Driver, timeframe or payoff shape','Broker','Platform'],a:1,e:'Different drivers and payoffs reduce correlation.'}]}
+`,qs:[{q:'When should you add a second system?',o:['Immediately','After the first passes the gates and you execute it well','When bored','After one winning week'],a:1,e:'A validated, well-executed first system provides a stable base.'},{q:'A good second system should differ in:',o:['Color','Driver, timeframe or payoff shape','Broker','Platform'],a:1,e:'Different drivers and payoffs reduce correlation.'}]}
 ]});
 
 COURSES.push({id:15,level:'A',title:'Event Trading Playbook: Data and Central Banks',hours:5,
@@ -330,11 +330,11 @@ lessons:[
 | **Pre-event** (hours to minutes before) | Liquidity thins, positioning adjusts, volatility compresses then rises | Spreads widen; avoid entering new swings |
 | **Release (T+0 to T+seconds)** | Algorithms trade the headline versus consensus | Slippage, requotes, platform lag |
 | **First reaction (T+seconds to minutes)** | Violent, often overshooting move | Stops can be hit and reversed |
-| **Interpretation (T+minutes to hours)** | Components, revisions, commentary analysed; rates and equities confirm or contradict | Cleaner directional information |
+| **Interpretation (T+minutes to hours)** | Components, revisions, commentary analyzed; rates and equities confirm or contradict | Cleaner directional information |
 | **Drift (hours to days)** | Positioning adjusts to new information | Trend continuation or reversal |
 
 ## What drives the size of the reaction
-1. **Surprise** (actual minus consensus, standardised).
+1. **Surprise** (actual minus consensus, standardized).
 2. **Regime**: when a variable is the focus of the central bank, reactions are larger.
 3. **Positioning**: crowded trades magnify the reversal.
 4. **Liquidity**: lower in off-hours or holidays.
@@ -411,7 +411,7 @@ The reaction depends on **what was priced**, not the headline. Check beforehand:
 | Surprise cut | Weaker (unless it eases a crisis) |
 | Hold, but projections shift hawkish | Stronger |
 
-## Multi-stage behaviour
+## Multi-stage behavior
 It is common for the first move on the statement to reverse during the press conference. Plan to **not trade the statement** and to wait for the conference unless you have a specific plan.
 
 ## Language-reading practice
@@ -441,7 +441,7 @@ A weak headline with strong wages and upward revisions can be USD-positive.
 - **Core** vs headline: central banks focus on core and "supercore" (services ex-housing).
 - **Month-on-month** change matters more for immediate reaction than the year-on-year figure.
 - **Components**: shelter, services, goods; persistence matters.
-- The market compares the **annualised** monthly pace to the central bank's target.
+- The market compares the **annualized** monthly pace to the central bank's target.
 
 ## PMIs and surveys
 Above 50 suggests expansion. Sub-indices (new orders, prices paid, employment) give leading information. Flash estimates arrive earlier than finals and often move markets more.
@@ -463,7 +463,7 @@ Initial releases are estimates. Large revisions can reverse a narrative a month 
 - Note holiday schedules: US, UK and Japan holidays change liquidity.
 - Subscribe to central bank calendars.
 - Keep an **event log** in your journal: your plan, reaction, and what you learned.
-`,qs:[{q:'Why check NFP revisions?',o:['They are tiny','They can exceed the headline surprise and change the picture','They are fixed','They set spreads'],a:1,e:'Revisions to prior months can be large and alter the read of the labour market.'},{q:'The 2-year yield is useful on release day because:',o:['It shows how rate expectations changed','It is the VIX','It sets spreads','It gives volume'],a:0,e:'Front-end yields reflect policy expectations that drive FX.'}]},
+`,qs:[{q:'Why check NFP revisions?',o:['They are tiny','They can exceed the headline surprise and change the picture','They are fixed','They set spreads'],a:1,e:'Revisions to prior months can be large and alter the read of the labor market.'},{q:'The 2-year yield is useful on release day because:',o:['It shows how rate expectations changed','It is the VIX','It sets spreads','It gives volume'],a:0,e:'Front-end yields reflect policy expectations that drive FX.'}]},
 
 {t:'Execution under stress and post-event review',m:14,body:`
 ## Execution checklist

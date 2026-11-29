@@ -5,8 +5,8 @@ lessons:[
 {t:'The research cycle and strategy lifecycle',m:16,body:`
 ## Trading is applied research
 Professional systematic firms treat each strategy as a hypothesis tested against data. The cycle:
-1. **Observe** something in price, flows or behaviour.
-2. **Hypothesise**: why would this exist, and who is on the other side losing?
+1. **Observe** something in price, flows or behavior.
+2. **Hypothesize**: why would this exist, and who is on the other side losing?
 3. **Specify** exact rules.
 4. **Test** on data you have not fitted.
 5. **Stress** under changed conditions and costs.
@@ -17,7 +17,7 @@ Your [[Workbench|#bench]] mirrors this as six stages: Hypothesis → Rules → B
 ## The edge thesis template
 Write four sentences before touching a chart:
 - **Counterparty**: who systematically loses to me, and why do they accept it? (hedgers needing a fixed rate, trend-chasing retail, forced sellers, slow-moving institutions)
-- **Mechanism**: what causes the price pattern? (flows, risk premium, behavioural bias, information delay)
+- **Mechanism**: what causes the price pattern? (flows, risk premium, behavioral bias, information delay)
 - **Persistence**: why hasn't it been arbitraged away? (capacity limits, risk, cost, complexity)
 - **Failure mode**: under what conditions does it stop working?
 
@@ -30,12 +30,12 @@ A hypothesis must be able to fail. "Price tends to bounce at support" cannot fai
 Positive expectancy after realistic costs that is statistically distinguishable from zero in out-of-sample data. Everything else is a story.
 
 > Key idea: Most ideas fail. That is the point of the process: killing bad ideas cheaply, on paper, rather than expensively, with money.
-`,qs:[{q:'A good hypothesis must be:',o:['Complicated','Falsifiable and specific','Based on indicators','Popular'],a:1,e:'If it cannot fail a test, it cannot be validated either.'},{q:'The edge thesis question "who is on the other side?" tests for:',o:['Broker quality','A plausible reason the pattern persists','Spread size','Chart colour'],a:1,e:'A durable edge needs a counterparty with a reason to lose.'}]},
+`,qs:[{q:'A good hypothesis must be:',o:['Complicated','Falsifiable and specific','Based on indicators','Popular'],a:1,e:'If it cannot fail a test, it cannot be validated either.'},{q:'The edge thesis question "who is on the other side?" tests for:',o:['Broker quality','A plausible reason the pattern persists','Spread size','Chart color'],a:1,e:'A durable edge needs a counterparty with a reason to lose.'}]},
 
 {t:'Where edges come from: a hypothesis bank',m:20,body:`
 ## Four sources
 1. **Risk premia**: paid for bearing a risk others avoid (carry earns because it crashes; trend-following pays for enduring whipsaws).
-2. **Behavioural**: biases like overreaction, anchoring, disposition effect create predictable patterns.
+2. **Behavioral**: biases like overreaction, anchoring, disposition effect create predictable patterns.
 3. **Structural and flow**: forced or price-insensitive participants (hedgers, index rebalancers, central banks, options hedging, benchmark fixes).
 4. **Informational/processing speed**: faster or better interpretation of macro data (hard for retail to win at the millisecond level; possible at the horizon of days via better framing).
 
@@ -139,7 +139,7 @@ Expect 6 to 10 hours per 100 trades by hand, including logging. This is cheap co
 ## Sample selection
 Sample **randomly** across the window (for example, test the weeks starting on random dates) rather than only sections that look clean. Include trending and ranging years and at least one major volatility event.
 
-> Try it: Use [[Chart Lab|#lab]] to practise the discipline of taking every setup: define your rule, take 50 trades on synthetic data, and observe how a "good-looking" rule behaves on pure noise.
+> Try it: Use [[Chart Lab|#lab]] to practice the discipline of taking every setup: define your rule, take 50 trades on synthetic data, and observe how a "good-looking" rule behaves on pure noise.
 `,qs:[{q:'A hold-out sample is valuable only if you:',o:['Look at it often','Use it once after freezing the rules','Fit parameters to it','Ignore it'],a:1,e:'Repeated peeking turns hold-out data into in-sample data.'},{q:'Which is a look-ahead error?',o:['Using the close of a bar before it finished to decide an entry','Using spreads','Testing multiple pairs','Logging R'],a:0,e:'A decision made with information from the unfinished or future bar could not have been made live.'}]},
 
 {t:'Reading the results: statistics that matter',m:22,body:`
@@ -178,7 +178,7 @@ Resample your trades with replacement thousands of times. The fraction of resamp
 - A Sharpe ratio above about 2 in a discretionary retail backtest: investigate for errors.
 
 ## Run it on your numbers
-Paste your R-multiples into the validator below (or use the Workbench Verdict tab to analyse your logged trades).
+Paste your R-multiples into the validator below (or use the Workbench Verdict tab to analyze your logged trades).
 
 {{tool:validator}}
 
@@ -209,16 +209,16 @@ Resample or shuffle trades to see the spread of outcomes, including drawdown. Us
 Keep your **exits** (stop, target, management) but take entries at random. If random entries produce similar results, your entry has no edge: the profit came from the payoff structure or from the market's drift during the sample. Compare your expectancy with the distribution from 200 random-entry runs.
 
 ## 7. Different instruments and periods
-An edge that works on EUR/USD should show some positive signal on GBP/USD, AUD/USD and USD/CAD if it is capturing a general behaviour. If it works on exactly one pair in one period, be suspicious.
+An edge that works on EUR/USD should show some positive signal on GBP/USD, AUD/USD and USD/CAD if it is capturing a general behavior. If it works on exactly one pair in one period, be suspicious.
 
 ## 8. Walk-forward analysis
-Optimise on a rolling window, trade the next block untouched, then roll forward. The stitched out-of-sample results approximate what you would have lived through.
+Optimize on a rolling window, trade the next block untouched, then roll forward. The stitched out-of-sample results approximate what you would have lived through.
 
 ## Pass criteria (write them down before testing)
 Example: positive expectancy in ≥ 70% of years, plateau around chosen parameters, cost shock leaves expectancy > 0.05R, 95% CI lower bound > 0, bootstrap 95th-percentile drawdown ≤ 15R.
 
 > Rule: Define pass criteria before seeing results. Otherwise you will move them to fit what you saw.
-`,qs:[{q:'A "plateau" in a parameter sweep indicates:',o:['Overfit','Robustness','Slow execution','Too many trades'],a:1,e:'Similar performance across neighbouring values suggests the edge is not tied to a lucky setting.'},{q:'In a random-entry baseline test, similar results to your strategy suggest:',o:['The entry has real edge','The edge may come from exits or market drift, not your entry','The test failed','Costs are low'],a:1,e:'If random entries do as well, your entry rule adds no information.'}]},
+`,qs:[{q:'A "plateau" in a parameter sweep indicates:',o:['Overfit','Robustness','Slow execution','Too many trades'],a:1,e:'Similar performance across neighboring values suggests the edge is not tied to a lucky setting.'},{q:'In a random-entry baseline test, similar results to your strategy suggest:',o:['The entry has real edge','The edge may come from exits or market drift, not your entry','The test failed','Costs are low'],a:1,e:'If random entries do as well, your entry rule adds no information.'}]},
 
 {t:'Iterating without overfitting',m:20,body:`
 ## The overfitting problem
@@ -254,8 +254,8 @@ Killing a bad strategy early is a win: you saved capital.
 ## The iteration log in practice
 For each change record: hypothesis, the single change, before/after expectancy, decision (keep, revert, kill). Review the log monthly. If you have 30 entries and 25 are "keep", you are fitting.
 
-> Warning: "I'll optimise just a little" is how most retail backtests become fiction. Every free parameter is a degree of freedom you must pay for in sample size.
-`,qs:[{q:'You test 20 variants and keep the best. Its t-statistic of 2.3 is:',o:['Strong evidence','Not strong evidence after correcting for multiple tests','Proof','Irrelevant'],a:1,e:'With 20 variants a Bonferroni-style threshold is about 3.0, so 2.3 is not convincing.'},{q:'The best way to iterate is:',o:['Change several parameters at once','One hypothesis-driven change at a time, logged','Optimise on all data','Copy forum settings'],a:1,e:'Single, logged, hypothesis-driven changes preserve interpretability and limit data snooping.'}]},
+> Warning: "I'll optimize just a little" is how most retail backtests become fiction. Every free parameter is a degree of freedom you must pay for in sample size.
+`,qs:[{q:'You test 20 variants and keep the best. Its t-statistic of 2.3 is:',o:['Strong evidence','Not strong evidence after correcting for multiple tests','Proof','Irrelevant'],a:1,e:'With 20 variants a Bonferroni-style threshold is about 3.0, so 2.3 is not convincing.'},{q:'The best way to iterate is:',o:['Change several parameters at once','One hypothesis-driven change at a time, logged','Optimize on all data','Copy forum settings'],a:1,e:'Single, logged, hypothesis-driven changes preserve interpretability and limit data snooping.'}]},
 
 {t:'Forward testing, going live and monitoring',m:20,body:`
 ## Forward test (demo)
@@ -271,7 +271,7 @@ Go live with **0.25% to 0.5%** risk per trade for at least 30 trades. The aim is
 Create control limits from your bootstrap:
 - **Drawdown limit**: pause if live drawdown exceeds the 95th percentile of the bootstrap max drawdown.
 - **Rolling expectancy**: compute average R over the last 30 to 40 trades; flag if it falls two standard errors below the backtest expectancy.
-- **Adherence**: if below 90%, fix behaviour before judging the strategy.
+- **Adherence**: if below 90%, fix behavior before judging the strategy.
 - **Cost drift**: monitor spreads and slippage vs assumptions.
 
 ## Why edges decay
@@ -304,7 +304,7 @@ Two uncorrelated edges produce a smoother combined equity curve than either alon
 Diversification only works if strategies are genuinely different in **driver and timing**: a trend system and a range-reversal system, or one daily swing and one intraday session strategy on different pairs. Two EMA pullback variants on EUR/USD and GBP/USD are close to one strategy.
 
 ## Allocation
-Start with **equal risk** allocation. Cap combined open risk (portfolio heat) at your plan limit and count correlated trades together. Avoid over-optimising weights: estimation error swamps the benefit.
+Start with **equal risk** allocation. Cap combined open risk (portfolio heat) at your plan limit and count correlated trades together. Avoid over-optimizing weights: estimation error swamps the benefit.
 
 ## Retail capacity
 Capacity is not a constraint at retail size; your constraint is attention and discipline. One or two strategies you can execute perfectly beat five you execute poorly.
@@ -324,8 +324,8 @@ Complete in the Workbench:
 
 When all gates are green, you have what most traders never obtain: **evidence**. Keep monitoring. Edges are rented, not owned.
 
-> Try it: Open the [[Workbench|#bench]], click *Create from example*, and read through each tab. Then replace the example with your own idea. The example is a template for rigour, not a recommendation to trade it.
+> Try it: Open the [[Workbench|#bench]], click *Create from example*, and read through each tab. Then replace the example with your own idea. The example is a template for rigor, not a recommendation to trade it.
 `,qs:[{q:'Five strategies with equal volatility and pairwise correlation 0.7 reduce volatility to about:',o:['45%','67%','87%','100%'],a:2,e:'√((1+4×0.7)/5) = √0.76 ≈ 0.87, so diversification benefit is modest when correlation is high.'},{q:'Which combination provides the best diversification?',o:['Two EMA pullbacks on EUR/USD and GBP/USD','A trend strategy and a range-reversal strategy on different timeframes and pairs','Same strategy on 10 pairs','Same strategy with 10 indicators'],a:1,e:'Different drivers and regimes reduce correlation between strategy returns.'}]}
 ]});
 
-GLOSSARY=[['Ask (offer)','The price at which you can buy. Always higher than the bid.'],['ATR','Average True Range. Wilder-smoothed average of the true range, a volatility measure used for stops and sizing.'],['Base currency','The first currency in a pair; the one being bought or sold.'],['Basis (cross-currency)','Deviation from covered interest parity, reflecting USD funding demand.'],['Bid','The price at which you can sell.'],['Breakeven win rate','Win rate at which expectancy is zero for a given reward:risk: 1/(1+RR).'],['Carry trade','Borrowing a low-yield currency to hold a high-yield one, earning the rate differential.'],['CIP','Covered interest parity. The forward rate offsets the interest differential, leaving no arbitrage.'],['CFD','Contract for difference. A broker contract that tracks price without owning the asset.'],['CLS','Continuous Linked Settlement bank that settles both legs of FX trades simultaneously.'],['COT','Commitments of Traders report from the CFTC showing futures positioning.'],['Correlation','Statistical co-movement from −1 to +1.'],['Cross','A currency pair that excludes the US dollar (e.g. EUR/GBP).'],['Delta','Option sensitivity to a change in spot; roughly the hedge ratio.'],['Drawdown','Decline from an equity peak to a subsequent trough.'],['EMA','Exponential moving average, weighting recent prices more.'],['Expectancy','Average result per trade in R after costs.'],['FIFO','First in, first out. A US retail forex rule closing the oldest position first.'],['Fix (WM/Refinitiv)','Benchmark rate set around 4 pm London, used for valuation and benchmarked orders.'],['Forward points','The difference between forward and spot rates, reflecting the interest differential.'],['Gamma','Rate of change of delta with respect to spot.'],['Hawkish / dovish','Leaning toward tighter (hawkish) or looser (dovish) monetary policy.'],['Implementation shortfall','Difference between decision price and realised execution price, including costs.'],['Initial margin','Collateral required to open a position.'],['Kelly criterion','Growth-optimal bet fraction f* = p − (1−p)/b.'],['Last look','A liquidity provider\'s brief option to reject an order after receiving it.'],['Leverage','Notional divided by margin. Effective leverage is notional divided by equity.'],['Liquidity','Ease of trading size without moving price.'],['Lot','Standardised trade size: 100,000 (standard), 10,000 (mini), 1,000 (micro) units of base.'],['MAE / MFE','Maximum adverse / favourable excursion during a trade.'],['Margin call','Warning that equity relative to used margin is low; positions may be closed.'],['Market maker','Firm quoting two-way prices and earning the spread.'],['Monte Carlo simulation','Repeated random simulation of outcomes to estimate a distribution.'],['NDF','Non-deliverable forward, cash-settled in a convertible currency.'],['Notional','Full face value of a position.'],['OCO','One-cancels-other order pair.'],['OIS','Overnight index swap, used to infer expected policy rates.'],['Pip','Smallest standard price increment: 0.0001 (0.01 for JPY pairs).'],['Pipette','One tenth of a pip.'],['PPP','Purchasing power parity. Exchange rates adjust so price levels equalise over the long run.'],['Profit factor','Gross profits divided by gross losses.'],['Quote currency','The second currency in a pair; prices are expressed in it.'],['R-multiple','Trade result divided by initial risk.'],['Real yield','Nominal yield minus expected inflation.'],['Requote','A broker\'s new price offered when the original is no longer available.'],['Risk reversal','Price difference between equally out-of-the-money call and put; a gauge of skew and sentiment.'],['Rollover / swap','Interest credit or debit for holding past the daily cut-off.'],['RSI','Relative Strength Index. Momentum oscillator from 0 to 100.'],['Sharpe ratio','Mean excess return divided by standard deviation of returns.'],['Slippage','Difference between expected and executed price.'],['Spot','Trade settled in two business days (T+1 for USD/CAD).'],['Spread','Ask minus bid.'],['Stop-out','Forced closing of positions when margin level hits the broker\'s threshold.'],['Swap (FX swap)','Simultaneous spot and forward transaction in opposite directions.'],['Taylor rule','Benchmark policy rate formula based on inflation and output gaps.'],['t-statistic','Mean divided by its standard error.'],['Tick volume','Count of price changes in a bar; a proxy for activity in spot FX.'],['UIP','Uncovered interest parity: the high-yield currency should depreciate by the rate differential. It fails empirically.'],['VIX','Index of implied volatility on S&P 500 options.'],['Walk-forward analysis','Repeatedly optimise on a window and test on the next unseen block.'],['Yield curve','Yields across maturities. Its shape signals growth and policy expectations.']];
+GLOSSARY=[['Ask (offer)','The price at which you can buy. Always higher than the bid.'],['ATR','Average True Range. Wilder-smoothed average of the true range, a volatility measure used for stops and sizing.'],['Base currency','The first currency in a pair; the one being bought or sold.'],['Basis (cross-currency)','Deviation from covered interest parity, reflecting USD funding demand.'],['Bid','The price at which you can sell.'],['Breakeven win rate','Win rate at which expectancy is zero for a given reward:risk: 1/(1+RR).'],['Carry trade','Borrowing a low-yield currency to hold a high-yield one, earning the rate differential.'],['CIP','Covered interest parity. The forward rate offsets the interest differential, leaving no arbitrage.'],['CFD','Contract for difference. A broker contract that tracks price without owning the asset.'],['CLS','Continuous Linked Settlement bank that settles both legs of FX trades simultaneously.'],['COT','Commitments of Traders report from the CFTC showing futures positioning.'],['Correlation','Statistical co-movement from −1 to +1.'],['Cross','A currency pair that excludes the US dollar (e.g. EUR/GBP).'],['Delta','Option sensitivity to a change in spot; roughly the hedge ratio.'],['Drawdown','Decline from an equity peak to a subsequent trough.'],['EMA','Exponential moving average, weighting recent prices more.'],['Expectancy','Average result per trade in R after costs.'],['FIFO','First in, first out. A US retail forex rule closing the oldest position first.'],['Fix (WM/Refinitiv)','Benchmark rate set around 4 pm London, used for valuation and benchmarked orders.'],['Forward points','The difference between forward and spot rates, reflecting the interest differential.'],['Gamma','Rate of change of delta with respect to spot.'],['Hawkish / dovish','Leaning toward tighter (hawkish) or looser (dovish) monetary policy.'],['Implementation shortfall','Difference between decision price and realized execution price, including costs.'],['Initial margin','Collateral required to open a position.'],['Kelly criterion','Growth-optimal bet fraction f* = p − (1−p)/b.'],['Last look','A liquidity provider\'s brief option to reject an order after receiving it.'],['Leverage','Notional divided by margin. Effective leverage is notional divided by equity.'],['Liquidity','Ease of trading size without moving price.'],['Lot','Standardized trade size: 100,000 (standard), 10,000 (mini), 1,000 (micro) units of base.'],['MAE / MFE','Maximum adverse / favorable excursion during a trade.'],['Margin call','Warning that equity relative to used margin is low; positions may be closed.'],['Market maker','Firm quoting two-way prices and earning the spread.'],['Monte Carlo simulation','Repeated random simulation of outcomes to estimate a distribution.'],['NDF','Non-deliverable forward, cash-settled in a convertible currency.'],['Notional','Full face value of a position.'],['OCO','One-cancels-other order pair.'],['OIS','Overnight index swap, used to infer expected policy rates.'],['Pip','Smallest standard price increment: 0.0001 (0.01 for JPY pairs).'],['Pipette','One tenth of a pip.'],['PPP','Purchasing power parity. Exchange rates adjust so price levels equalize over the long run.'],['Profit factor','Gross profits divided by gross losses.'],['Quote currency','The second currency in a pair; prices are expressed in it.'],['R-multiple','Trade result divided by initial risk.'],['Real yield','Nominal yield minus expected inflation.'],['Requote','A broker\'s new price offered when the original is no longer available.'],['Risk reversal','Price difference between equally out-of-the-money call and put; a gauge of skew and sentiment.'],['Rollover / swap','Interest credit or debit for holding past the daily cut-off.'],['RSI','Relative Strength Index. Momentum oscillator from 0 to 100.'],['Sharpe ratio','Mean excess return divided by standard deviation of returns.'],['Slippage','Difference between expected and executed price.'],['Spot','Trade settled in two business days (T+1 for USD/CAD).'],['Spread','Ask minus bid.'],['Stop-out','Forced closing of positions when margin level hits the broker\'s threshold.'],['Swap (FX swap)','Simultaneous spot and forward transaction in opposite directions.'],['Taylor rule','Benchmark policy rate formula based on inflation and output gaps.'],['t-statistic','Mean divided by its standard error.'],['Tick volume','Count of price changes in a bar; a proxy for activity in spot FX.'],['UIP','Uncovered interest parity: the high-yield currency should depreciate by the rate differential. It fails empirically.'],['VIX','Index of implied volatility on S&P 500 options.'],['Walk-forward analysis','Repeatedly optimize on a window and test on the next unseen block.'],['Yield curve','Yields across maturities. Its shape signals growth and policy expectations.']];

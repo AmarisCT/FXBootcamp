@@ -28,4 +28,4 @@ To add a strategy, copy the pattern in `c-s1.js` (registry entry, page sections,
 
 ## Paper trading and journal
 
-`src/c-s4.js` is the paper trading platform (simulated market, orders, stops and targets). `src/c-s5.js` is the automatic journal: every closed paper trade and every TPC trainer chart is analysed with fixed rules, graded on process, and summarised in a coach report. Data stays in the browser (`fxbc:ptacct`, `fxbc:ptmkt`, `fxbc:praclog`, `fxbc:jnotes`).
+`src/c-s4.js` is the paper trading platform (simulated market, orders, stops and targets). `src/c-s5.js` is the automatic journal: every closed paper trade and every TPC trainer chart is analyzed with fixed rules, graded on process, and summarized in a coach report. Data stays in the browser (`fxbc:ptacct`, `fxbc:ptmkt`, `fxbc:praclog`, `fxbc:jnotes`).

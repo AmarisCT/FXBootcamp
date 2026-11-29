@@ -1,6 +1,6 @@
 COURSES.push({id:9,level:'P',title:'FX Options and Volatility',hours:7,
 blurb:'How professionals price and trade volatility: option mechanics, Garman-Kohlhagen pricing, Greeks, delta hedging, risk reversals and butterflies, and what the options market tells a spot trader.',
-outcomes:['Read FX option quotes, payoffs and conventions','Price vanilla options and compute Greeks','Explain gamma/theta and the realised-versus-implied volatility trade-off','Interpret 25-delta risk reversals, butterflies and the term structure','Convert implied volatility into expected ranges and touch probabilities'],
+outcomes:['Read FX option quotes, payoffs and conventions','Price vanilla options and compute Greeks','Explain gamma/theta and the realized-versus-implied volatility trade-off','Interpret 25-delta risk reversals, butterflies and the term structure','Convert implied volatility into expected ranges and touch probabilities'],
 lessons:[
 {t:'FX option basics and conventions',m:18,body:`
 ## Anatomy
@@ -22,7 +22,7 @@ An option gives the buyer the right, not the obligation, to exchange currencies 
 **Intrinsic value** = max(spot − strike, 0) for a call. **Time value** = premium − intrinsic value. **Moneyness**: in-the-money (ITM), at-the-money (ATM), out-of-the-money (OTM).
 
 ## Premium quoting
-Premium can be quoted in pips of the premium currency, percent of notional, or in volatility terms. Dealers quote **volatility**, not price: "EUR/USD one-month ATM at 7.2" means an implied annualised volatility of 7.2%, which maps to a price through the model.
+Premium can be quoted in pips of the premium currency, percent of notional, or in volatility terms. Dealers quote **volatility**, not price: "EUR/USD one-month ATM at 7.2" means an implied annualized volatility of 7.2%, which maps to a price through the model.
 
 ## Exotics you will encounter
 - **Barrier (knock-out/knock-in)** options: cheaper because they die or activate at a barrier. Large barriers near spot create **barrier risk**: dealers hedging them can push price into the barrier.
@@ -84,10 +84,10 @@ GK assumes constant volatility and lognormal returns. Real FX has **fat tails** 
 Higher-order: **vanna** (delta's sensitivity to vol), **volga/vomma** (vega's sensitivity to vol): important for pricing smile products.
 
 ## Delta hedging
-A dealer who sells you a call will hold roughly Δ units of the base currency to neutralise first-order spot risk. As spot moves, delta changes (gamma), requiring re-hedging: buy as spot rises, sell as it falls (for a short-gamma dealer, this is trend-following hedging that can amplify moves; for a long-gamma dealer, it dampens them).
+A dealer who sells you a call will hold roughly Δ units of the base currency to neutralize first-order spot risk. As spot moves, delta changes (gamma), requiring re-hedging: buy as spot rises, sell as it falls (for a short-gamma dealer, this is trend-following hedging that can amplify moves; for a long-gamma dealer, it dampens them).
 
 ## Gamma-theta trade-off
-A **delta-hedged long option** profits when realised volatility exceeds implied and loses time decay otherwise. Over a small interval:
+A **delta-hedged long option** profits when realized volatility exceeds implied and loses time decay otherwise. Over a small interval:
 > Formula: P&L ≈ ½ × Γ × S² × (σ_realised² − σ_implied²) × dt
 
 The break-even daily move is therefore σ_implied / √252 (or /√365 under calendar-day convention). If EUR/USD one-week implied is 7% (≈ 0.44% per day by 7/√252) and it moves 0.7% every day, the long-gamma holder earns; if it moves 0.2%, theta wins.
@@ -98,8 +98,8 @@ In FX, delta conventions vary: **spot delta**, **forward delta**, and **premium-
 ## Gamma and market dynamics
 Large option expiries and barriers near spot concentrate gamma. Dealers hedging a large short-gamma position near a strike must sell as price falls and buy as it rises, which can create sharp, mechanical moves around expiry or barrier touches. This is a flow explanation for pinning and for sudden breaks after a barrier is hit.
 
-> Key idea: Every option position is a bet on **realised volatility versus implied volatility** (plus direction if unhedged). Most of the options world's vocabulary reduces to that comparison.
-`,qs:[{q:'Gamma is largest for:',o:['Deep ITM long-dated','ATM short-dated options','Deep OTM long-dated','Futures'],a:1,e:'ATM options near expiry have rapidly changing delta.'},{q:'A delta-hedged long option profits when:',o:['Realised volatility exceeds implied','Implied equals zero','Spot never moves','Interest rates fall'],a:0,e:'Gamma gains from large realised moves exceed theta decay only if realised exceeds implied.'}]},
+> Key idea: Every option position is a bet on **realized volatility versus implied volatility** (plus direction if unhedged). Most of the options world's vocabulary reduces to that comparison.
+`,qs:[{q:'Gamma is largest for:',o:['Deep ITM long-dated','ATM short-dated options','Deep OTM long-dated','Futures'],a:1,e:'ATM options near expiry have rapidly changing delta.'},{q:'A delta-hedged long option profits when:',o:['Realized volatility exceeds implied','Implied equals zero','Spot never moves','Interest rates fall'],a:0,e:'Gamma gains from large realized moves exceed theta decay only if realized exceeds implied.'}]},
 
 {t:'The volatility surface: risk reversals and butterflies',m:22,body:`
 ## Beyond a single vol
@@ -123,8 +123,8 @@ Returns have fatter tails than the model's normal, so OTM options are priced at 
 - **Inverted** (short-dated higher): an event is near or the market is stressed. Event premium: the day of a central bank meeting, overnight vols spike.
 - **Event pricing**: a one-week vol ahead of a tier-1 event contains extra variance; you can back out the implied event move.
 
-## Implied versus realised
-Over long samples, implied volatility on average exceeds subsequent realised volatility (the **variance risk premium**): selling options earns that premium but suffers rare, large losses. Many retail option sellers show steady gains until a shock.
+## Implied versus realized
+Over long samples, implied volatility on average exceeds subsequent realized volatility (the **variance risk premium**): selling options earns that premium but suffers rare, large losses. Many retail option sellers show steady gains until a shock.
 
 ## Using the surface as a spot trader
 1. **Level**: ATM vol tells you how big a normal range is.
@@ -135,7 +135,7 @@ Over long samples, implied volatility on average exceeds subsequent realised vol
 
 {t:'Using volatility information in spot trading',m:20,body:`
 ## Expected move
-Implied volatility is an annualised standard deviation. Convert it to a one-standard-deviation expected move over a horizon:
+Implied volatility is an annualized standard deviation. Convert it to a one-standard-deviation expected move over a horizon:
 > Formula: 1σ move = S × σ_implied × √(days/365)   (daily using trading days: σ/√252)
 
 {{tool:expmove}}
@@ -149,7 +149,7 @@ Probability of **touching** a level is about twice the probability of finishing 
 1. **Target sanity**: is your 3R target inside or beyond the 1σ range for your holding period?
 2. **Stop sizing**: a stop narrower than the 1σ move for the holding period will be hit by noise often.
 3. **Event decisions**: if the event-implied move is 80 pips and your stop is 40, noise may stop you out.
-4. **Regime**: if realised vol is well below implied, ranges are likely tight (or the market is under-reacting). If realised exceeds implied, trends can persist.
+4. **Regime**: if realized vol is well below implied, ranges are likely tight (or the market is under-reacting). If realized exceeds implied, trends can persist.
 5. **Vol cones**: compare current vol with its historical percentile; very low vol percentiles tend to precede expansion (not timing, just a regime hint).
 
 ## Expiries and barriers
@@ -164,7 +164,7 @@ Buying options limits risk to premium but suffers theta; selling options collect
 
 COURSES.push({id:10,level:'P',title:'Intermarket Analysis, Rates and Cross-Asset Flows',hours:6,
 blurb:'Rate futures and curves, the dollar and the global funding system, commodity linkages, equity-volatility regimes, and relative-value construction across currencies.',
-outcomes:['Convert rate-futures prices into market-implied policy paths','Explain the dollar funding system, cross-currency basis and swap lines','Map commodities and terms of trade to currencies, with caveats','Detect risk regimes and recognise when correlations break','Construct relative-value trades using currency strength and pair selection'],
+outcomes:['Convert rate-futures prices into market-implied policy paths','Explain the dollar funding system, cross-currency basis and swap lines','Map commodities and terms of trade to currencies, with caveats','Detect risk regimes and recognize when correlations break','Construct relative-value trades using currency strength and pair selection'],
 lessons:[
 {t:'Rate futures, curves and implied policy paths',m:20,body:`
 ## Reading rate futures
@@ -283,8 +283,8 @@ JPY (and CHF) often serve as **funding currencies**: investors borrow them to bu
 
 ## Detecting regimes
 1. **Rolling correlation** between a pair and equities (e.g. 30 and 90 days).
-2. **Volatility percentiles**: compare current realised/implied vol to 1-year range.
-3. **Cluster behaviour**: do high-yielders fall together while JPY and CHF rise?
+2. **Volatility percentiles**: compare current realized/implied vol to 1-year range.
+3. **Cluster behavior**: do high-yielders fall together while JPY and CHF rise?
 4. Use rules: e.g. trade carry only when VIX < its 50-day average.
 
 ## When the playbook breaks

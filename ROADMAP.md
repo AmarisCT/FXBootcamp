@@ -14,6 +14,8 @@ This file is the instruction set for the scheduled weekly release and weekly mai
 8. **Do not publish if tests fail.** Fix the problem or skip the release and record why in CHANGELOG.md.
 9. **Money changes need the owner.** Scheduled sessions never create payment or hosting accounts, never handle API keys or secrets (never commit them), never set prices, and never turn on paywalls or change what is free. Build and test behind a flag, then record what is ready in CHANGELOG.md for the owner to approve.
 
+10. **American English spelling** everywhere (practice, practicing, analyze, behavior, color, favor, realized, center, license, program). Check every new lesson for British spellings before release.
+
 ## Course standard (every new course)
 
 - 5 to 6 lessons, 10 to 18 minutes each, plain language first, then precision. Short sections, lists and tables where they help. Use `> Key idea:`, `> Rule:`, `> Warning:` callouts (the lesson page builds a "Remember" box from Key idea and Rule lines, so include at least one per lesson).
