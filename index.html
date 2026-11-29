@@ -77,6 +77,7 @@ nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accen
 .cointoast{position:fixed;right:18px;bottom:22px;background:var(--ink);color:var(--paper);padding:10px 16px;font:700 1rem var(--f-mono);border-radius:var(--r);z-index:99;animation:ctp .4s ease-out}@keyframes ctp{from{transform:translateY(14px);opacity:0}}
 .coinhero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.coinbig{font:700 2.4rem var(--f-mono);color:var(--accent)}.coinhero .btn{margin-left:auto}
 .protag{font:700 .62rem var(--f-mono);border:1.5px solid var(--accent);color:var(--accent);padding:1px 5px;border-radius:var(--r);vertical-align:middle;margin-left:4px}
+.streak{font:700 .8rem var(--f-mono);color:var(--accent)}
 a.rankchip{text-decoration:none;color:var(--ink)}
 .rankchip{font-family:var(--f-mono);font-size:.78rem;border:1.5px solid var(--ink);padding:3px 8px;white-space:nowrap;background:var(--panel)}
 @media (max-width:520px){header.top .wrap{gap:8px}.brand{font-size:1.2rem}.rankchip{font-size:.66rem;padding:2px 5px}nav.main a{padding:6px 7px;font-size:.88rem}}
@@ -4707,7 +4708,7 @@ function viewRewards(){
   <div class="card coinhero"><div class="coinbig">● ${bal}</div><div><b>${pct?`You can unlock ${pct}% off`:'Keep learning to unlock a discount'}</b><div class="muted">${pct>=COIN.cap?'You have reached the maximum discount.':`${next} more coins for the next ${COIN.per}%.`}</div></div>
   <button class="btn primary big" id="redeem" ${pct?'':'disabled'}>Get my ${pct}% code</button></div>
   <div class="grid g3" style="margin-top:14px"><div class="card"><div class="eyebrow">Finish a lesson</div><p style="margin:0"><b>+${COIN.lesson}</b> coins</p></div><div class="card"><div class="eyebrow">Pass a course exam</div><p style="margin:0"><b>+${COIN.exam}</b> coins</p></div><div class="card"><div class="eyebrow">Score 100% on an exam</div><p style="margin:0"><b>+${COIN.perfect}</b> bonus coins</p></div></div>
-  <p class="muted small">${COIN.rate} coins = ${COIN.per}% off, up to ${COIN.cap}%. Free courses stay free. Coins are for the paid Advanced and Professional courses.</p>
+  <p class="muted small">${streakHTML()} </p><p class="muted small">${COIN.rate} coins = ${COIN.per}% off, up to ${COIN.cap}%. Free courses stay free. Coins are for the paid Advanced and Professional courses.</p>
   <div id="newcode"></div>
   ${codes.length?`<h2 style="margin-top:24px">Your codes</h2><div class="clist">${codes.map(c=>`<div class="crow"><b style="font-family:var(--f-mono)">${c.code}</b><span class="muted">${c.pct}% off · ${c.date}</span></div>`).join('')}</div>`:''}
   <h2 style="margin-top:24px">Where you can use them</h2>
@@ -4728,9 +4729,35 @@ function viewMembership(){
   <h2 style="margin-top:24px">Courses in membership</h2><div class="clist">${paid.map(courseRow).join('')||'<div class="muted">Coming soon.</div>'}</div>
   <p class="muted small" style="margin-top:18px">Education only, not financial advice. Learning does not promise profit.</p>`}
 
+/* ---- Study aids: streak, review of missed questions, lesson search, email sign-up (inactive until configured) ---- */
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function markActive(){const d=store.get('days',[]),t=todayStr();if(d[d.length-1]!==t){d.push(t);store.set('days',d.slice(-400))}}
+function streak(){const d=store.get('days',[]);if(!d.length)return 0;const s=new Set(d);let n=0,dt=new Date();if(!s.has(todayStr()))dt.setDate(dt.getDate()-1);
+  for(;;){const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');if(!s.has(k))break;n++;dt.setDate(dt.getDate()-1)}return n}
+const streakHTML=()=>{const n=streak();return n?`<span class="streak">${n}-day streak</span>`:''};
+function missedList(){const out=[];Object.keys(prog.c).forEach(k=>{if(prog.c[k]!==0)return;const m=k.split('-').map(Number),c=courseById(m[0]);if(!c)return;const L=c.lessons[m[1]-1],q=L&&L.qs&&L.qs[m[2]];if(q)out.push({k,c,q,l:m[1]})});return out}
+function viewReview(){
+  const M=missedList();
+  if(!M.length){APP().innerHTML=`<div class="crumbs">REVIEW</div><h1>Review</h1><div class="card"><p style="margin:0">Nothing to review. Questions you miss in lesson checks will show up here so you can try them again.</p></div><div class="row"><a class="btn primary" href="#courses">Back to courses</a></div>`;return}
+  APP().innerHTML=`<div class="crumbs">REVIEW</div><h1>Review missed questions</h1><p class="muted">Answer these again. Get one right and it leaves the list.</p>
+  <div id="rv">${M.map((m,i)=>`<div class="card flat" style="margin-bottom:12px"><div class="muted small">${esc(m.c.title)}, lesson ${m.l}</div>${qHTML(m.q,i)}</div>`).join('')}</div>`;
+  $$('#rv .q').forEach((b,i)=>{const m=M[i];$$('.opt',b).forEach(o=>o.addEventListener('click',()=>{if(b.dataset.done)return;b.dataset.done=1;const pick=+o.dataset.i;$$('.opt',b).forEach((x,k)=>{x.disabled=true;if(k===m.q.a)x.classList.add('right');else if(k===pick)x.classList.add('wrong')});
+    const ex=$('.exp',b);ex.hidden=false;ex.innerHTML=(pick===m.q.a?'<strong>Correct. Removed from review.</strong> ':'<strong>Not quite.</strong> ')+inline(m.q.e);if(pick===m.q.a){prog.c[m.k]=1;saveProg()}}))})}
+function viewSearch(){
+  APP().innerHTML=`<div class="crumbs">SEARCH</div><h1>Search lessons</h1><input id="sq" type="search" placeholder="Try: stop loss, spread, pip" aria-label="Search lessons" style="width:100%;max-width:520px;padding:12px;font-size:1rem"><div id="sr" class="clist" style="margin-top:16px"></div>`;
+  const run=()=>{const q=$('#sq').value.trim().toLowerCase();if(q.length<2){$('#sr').innerHTML='<div class="muted">Type at least two letters.</div>';return}
+    const hits=[];COURSES.forEach(c=>c.lessons.forEach((L,i)=>{const t=(L.t||'').toLowerCase(),b=(L.body||'').toLowerCase(),ct=c.title.toLowerCase();let s=0;if(t.includes(q))s+=3;if(ct.includes(q))s+=1;if(b.includes(q))s+=1;if(s)hits.push({c,i,L,s,ix:b.indexOf(q)})}));
+    hits.sort((a,b)=>b.s-a.s);
+    $('#sr').innerHTML=hits.slice(0,30).map(h=>{const sn=h.ix>=0?'…'+esc(h.L.body.slice(Math.max(0,h.ix-50),h.ix+90).replace(/[>#*\[\]{}]/g,' '))+'…':'';return `<a class="crow" href="#lesson-${h.c.id}-${h.i+1}"><span class="ct"><b>${esc(h.L.t)}</b><small>${esc(h.c.title)}${sn?' · '+sn:''}</small></span></a>`}).join('')||'<div class="muted">No lessons match.</div>'};
+  $('#sq').addEventListener('input',run);$('#sq').focus();run()}
+/* Email sign-up: set EMAIL_ENDPOINT to a form-handling URL from an email service the owner has chosen. Until then nothing is shown. */
+const EMAIL_ENDPOINT='';
+function emailBlock(){if(!EMAIL_ENDPOINT)return '';return `<div class="card" style="margin-top:22px"><div class="eyebrow">New courses weekly</div><p style="margin:4px 0 10px">Get a short email when a new course is added. No spam, unsubscribe any time.</p><form id="emf" class="row"><input type="email" required placeholder="you@example.com" aria-label="Email" style="flex:1;min-width:200px;padding:10px"><button class="btn primary">Notify me</button></form><div id="emr" class="muted small" role="status"></div></div>`}
+function emailWire(){const f=$('#emf');if(!f)return;f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value;fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(v)}).then(()=>{$('#emr').textContent='Thanks. Check your inbox to confirm.';f.hidden=true}).catch(()=>{$('#emr').textContent='Could not sign you up right now. Try again later.'})}}
+
 /* ================= app: progress, views, router ================= */
 let prog=store.get('prog',{l:{},c:{},x:{}});
-const saveProg=()=>store.set('prog',prog);
+const saveProg=()=>{store.set('prog',prog);if(typeof markActive==='function')markActive()};
 const APP=()=>$('#app');
 const LV={F:'Foundation',C:'Core',A:'Advanced',P:'Professional'};
 const RANKS=[[0,'Recruit'],[8,'Cadet'],[25,'Operator'],[45,'Specialist'],[70,'Sergeant'],[90,'Desk Head'],[100,'Graduate']];
@@ -4769,7 +4796,9 @@ function viewHome(){
   <a class="card step" href="#practice"><span class="stepn">2</span><h3>Practise</h3><p>Trade on a simulated market with stops and targets. No real money.</p><span class="go">Start practising →</span></a>
   <a class="card step" href="#journal"><span class="stepn">3</span><h3>Review</h3><p>Your journal analyses every trade and shows what to fix next.</p><span class="go">Open journal →</span></a></section>
   ${t.dl?`<p class="muted" style="margin:22px 0 0">Your progress: ${rank()} · ${t.dl} of ${t.tl} lessons done</p><div class="bar" style="margin-top:8px;max-width:420px"><i style="width:${t.pct}%"></i></div>`:''}
+  ${emailBlock()}
   <p class="muted small" style="margin-top:34px;max-width:62ch">Education only, not financial advice. Most retail traders lose money, so this site teaches risk control first.</p>`;
+  emailWire();
 }
 function viewPractice(){
   const G=[['Trade on a simulated market',[['paper','Paper trading','Place trades with stops and targets. $10,000 of pretend money.','Open paper trading'],['lab','Chart Lab','Practise reading charts and making decisions.','Open Chart Lab'],['strategy-tpc','Chart trainer','Slide to buy, wait or sell on practice charts.','Open the trainer']]],
@@ -4785,6 +4814,7 @@ function courseRow(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)])
 function viewCourses(){
   const groups=[['F','1. Start here'],['C','2. Build your toolkit'],['A','3. Go deeper'],['P','4. Advanced']],nx=nextLesson();
   APP().innerHTML=`<div class="crumbs">COURSES</div><h1>Courses</h1><p class="lede muted" style="max-width:56ch">Go in order, top to bottom. Each lesson takes about 15 minutes and ends with a quick check.</p>
+  <div class="row" style="gap:10px;align-items:center"><a class="btn sm" href="#search">Search lessons</a>${missedList().length?`<a class="btn sm" href="#review">Review missed questions (${missedList().length})</a>`:''}${streakHTML()}</div>
   ${nx?`<a class="card step" href="#lesson-${nx.c}-${nx.l}" style="border-left:6px solid var(--accent);margin:18px 0"><span class="stepn">NEXT UP</span><h3>${esc(courseById(nx.c).title)}</h3><p>Lesson ${nx.l}: ${esc(courseById(nx.c).lessons[nx.l-1].t)}</p><span class="go">${totals().dl?'Continue':'Start'} →</span></a>`:''}`+
   groups.map(g=>{const cs=COURSES.filter(c=>c.level===g[0]);return cs.length?`<h2 style="margin-top:26px;font-size:1.3rem">${g[1]}</h2><div class="clist">${cs.map(courseRow).join('')}</div>`:''}).join('');
 }
@@ -4969,7 +4999,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards',review:'courses',search:'courses'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   {const TT={home:'Home',courses:'Courses',course:'Course',lesson:'Lesson',exam:'Exam',practice:'Practice',paper:'Paper trading',journal:'Journal',discover:"What's your strategy?",plan:'My plan',rewards:'Coins',membership:'Membership',strategies:'Strategies',strategy:'Strategy',lab:'Lab',tools:'Tools',bench:'Workbench',glossary:'Glossary'};let t=TT[name]||'';if(name==='course'||name==='lesson'||name==='exam'){const c=courseById(+p[1]);if(c)t=c.title+(name==='lesson'?', lesson '+p[2]:name==='exam'?' exam':'')}document.title=(t&&name!=='home'?t+' | ':'')+'FX Boot Camp'}
   switch(name){
@@ -4987,6 +5017,8 @@ function route(){
     case 'journal':viewJournal();break;
     case 'rewards':viewRewards();break;
     case 'membership':viewMembership();break;
+    case 'review':viewReview();break;
+    case 'search':viewSearch();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;

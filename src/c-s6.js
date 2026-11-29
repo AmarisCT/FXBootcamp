@@ -19,7 +19,7 @@ function viewRewards(){
   <div class="card coinhero"><div class="coinbig">● ${bal}</div><div><b>${pct?`You can unlock ${pct}% off`:'Keep learning to unlock a discount'}</b><div class="muted">${pct>=COIN.cap?'You have reached the maximum discount.':`${next} more coins for the next ${COIN.per}%.`}</div></div>
   <button class="btn primary big" id="redeem" ${pct?'':'disabled'}>Get my ${pct}% code</button></div>
   <div class="grid g3" style="margin-top:14px"><div class="card"><div class="eyebrow">Finish a lesson</div><p style="margin:0"><b>+${COIN.lesson}</b> coins</p></div><div class="card"><div class="eyebrow">Pass a course exam</div><p style="margin:0"><b>+${COIN.exam}</b> coins</p></div><div class="card"><div class="eyebrow">Score 100% on an exam</div><p style="margin:0"><b>+${COIN.perfect}</b> bonus coins</p></div></div>
-  <p class="muted small">${COIN.rate} coins = ${COIN.per}% off, up to ${COIN.cap}%. Free courses stay free. Coins are for the paid Advanced and Professional courses.</p>
+  <p class="muted small">${streakHTML()} </p><p class="muted small">${COIN.rate} coins = ${COIN.per}% off, up to ${COIN.cap}%. Free courses stay free. Coins are for the paid Advanced and Professional courses.</p>
   <div id="newcode"></div>
   ${codes.length?`<h2 style="margin-top:24px">Your codes</h2><div class="clist">${codes.map(c=>`<div class="crow"><b style="font-family:var(--f-mono)">${c.code}</b><span class="muted">${c.pct}% off · ${c.date}</span></div>`).join('')}</div>`:''}
   <h2 style="margin-top:24px">Where you can use them</h2>

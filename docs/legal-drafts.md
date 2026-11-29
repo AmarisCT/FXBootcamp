@@ -17,3 +17,9 @@ These are plain-language starting points for the owner to review with a qualifie
 
 ## Refunds (outline)
 - Owner to choose: trial, refund window, and cancellation rules. State them in one short paragraph.
+
+## Not built yet because they need your accounts or decisions
+- Accounts and sync, payments, server-checked codes: need pricing and a Stripe account (see ROADMAP.md).
+- Email sign-up: the form is built and hidden. Pick an email service, create a sign-up form, and put its URL in EMAIL_ENDPOINT in src/c-s8.js.
+- Analytics: pick a privacy-friendly provider and decide the disclosure text before adding.
+- Real market data: needs a data provider key and a small server, since keys cannot live in a static site.

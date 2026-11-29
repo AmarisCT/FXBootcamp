@@ -1,6 +1,6 @@
 /* ================= app: progress, views, router ================= */
 let prog=store.get('prog',{l:{},c:{},x:{}});
-const saveProg=()=>store.set('prog',prog);
+const saveProg=()=>{store.set('prog',prog);if(typeof markActive==='function')markActive()};
 const APP=()=>$('#app');
 const LV={F:'Foundation',C:'Core',A:'Advanced',P:'Professional'};
 const RANKS=[[0,'Recruit'],[8,'Cadet'],[25,'Operator'],[45,'Specialist'],[70,'Sergeant'],[90,'Desk Head'],[100,'Graduate']];
@@ -39,7 +39,9 @@ function viewHome(){
   <a class="card step" href="#practice"><span class="stepn">2</span><h3>Practise</h3><p>Trade on a simulated market with stops and targets. No real money.</p><span class="go">Start practising →</span></a>
   <a class="card step" href="#journal"><span class="stepn">3</span><h3>Review</h3><p>Your journal analyses every trade and shows what to fix next.</p><span class="go">Open journal →</span></a></section>
   ${t.dl?`<p class="muted" style="margin:22px 0 0">Your progress: ${rank()} · ${t.dl} of ${t.tl} lessons done</p><div class="bar" style="margin-top:8px;max-width:420px"><i style="width:${t.pct}%"></i></div>`:''}
+  ${emailBlock()}
   <p class="muted small" style="margin-top:34px;max-width:62ch">Education only, not financial advice. Most retail traders lose money, so this site teaches risk control first.</p>`;
+  emailWire();
 }
 function viewPractice(){
   const G=[['Trade on a simulated market',[['paper','Paper trading','Place trades with stops and targets. $10,000 of pretend money.','Open paper trading'],['lab','Chart Lab','Practise reading charts and making decisions.','Open Chart Lab'],['strategy-tpc','Chart trainer','Slide to buy, wait or sell on practice charts.','Open the trainer']]],
@@ -55,6 +57,7 @@ function courseRow(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)])
 function viewCourses(){
   const groups=[['F','1. Start here'],['C','2. Build your toolkit'],['A','3. Go deeper'],['P','4. Advanced']],nx=nextLesson();
   APP().innerHTML=`<div class="crumbs">COURSES</div><h1>Courses</h1><p class="lede muted" style="max-width:56ch">Go in order, top to bottom. Each lesson takes about 15 minutes and ends with a quick check.</p>
+  <div class="row" style="gap:10px;align-items:center"><a class="btn sm" href="#search">Search lessons</a>${missedList().length?`<a class="btn sm" href="#review">Review missed questions (${missedList().length})</a>`:''}${streakHTML()}</div>
   ${nx?`<a class="card step" href="#lesson-${nx.c}-${nx.l}" style="border-left:6px solid var(--accent);margin:18px 0"><span class="stepn">NEXT UP</span><h3>${esc(courseById(nx.c).title)}</h3><p>Lesson ${nx.l}: ${esc(courseById(nx.c).lessons[nx.l-1].t)}</p><span class="go">${totals().dl?'Continue':'Start'} →</span></a>`:''}`+
   groups.map(g=>{const cs=COURSES.filter(c=>c.level===g[0]);return cs.length?`<h2 style="margin-top:26px;font-size:1.3rem">${g[1]}</h2><div class="clist">${cs.map(courseRow).join('')}</div>`:''}).join('');
 }
@@ -239,7 +242,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards',membership:'rewards',review:'courses',search:'courses'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   {const TT={home:'Home',courses:'Courses',course:'Course',lesson:'Lesson',exam:'Exam',practice:'Practice',paper:'Paper trading',journal:'Journal',discover:"What's your strategy?",plan:'My plan',rewards:'Coins',membership:'Membership',strategies:'Strategies',strategy:'Strategy',lab:'Lab',tools:'Tools',bench:'Workbench',glossary:'Glossary'};let t=TT[name]||'';if(name==='course'||name==='lesson'||name==='exam'){const c=courseById(+p[1]);if(c)t=c.title+(name==='lesson'?', lesson '+p[2]:name==='exam'?' exam':'')}document.title=(t&&name!=='home'?t+' | ':'')+'FX Boot Camp'}
   switch(name){
@@ -257,6 +260,8 @@ function route(){
     case 'journal':viewJournal();break;
     case 'rewards':viewRewards();break;
     case 'membership':viewMembership();break;
+    case 'review':viewReview();break;
+    case 'search':viewSearch();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;

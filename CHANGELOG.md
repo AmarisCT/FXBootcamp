@@ -13,3 +13,4 @@ Newest first. Each weekly release and maintenance session adds an entry: date, w
 
 ## 2026-11-29
 - Sharing and search: page description, link-preview image (og.png), per-page browser titles, robots.txt, sitemap.xml.
+- Study aids: daily streak, review of missed questions (#review), lesson search (#search), email sign-up block (hidden until EMAIL_ENDPOINT is set).
