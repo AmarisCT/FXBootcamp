@@ -66,6 +66,9 @@ nav.main{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav.main a{font-family:var(--f-display);font-weight:var(--navw);text-transform:var(--tt);font-size:var(--nav);padding:6px 9px;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
 nav.main a:hover{color:var(--ink)}
 nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.cointoast{position:fixed;right:18px;bottom:22px;background:var(--ink);color:var(--paper);padding:10px 16px;font:700 1rem var(--f-mono);border-radius:var(--r);z-index:99;animation:ctp .4s ease-out}@keyframes ctp{from{transform:translateY(14px);opacity:0}}
+.coinhero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.coinbig{font:700 2.4rem var(--f-mono);color:var(--accent)}.coinhero .btn{margin-left:auto}
+a.rankchip{text-decoration:none;color:var(--ink)}
 .rankchip{font-family:var(--f-mono);font-size:.78rem;border:1.5px solid var(--ink);padding:3px 8px;white-space:nowrap;background:var(--panel)}
 @media (max-width:520px){header.top .wrap{gap:8px}.brand{font-size:1.2rem}.rankchip{font-size:.66rem;padding:2px 5px}nav.main a{padding:6px 7px;font-size:.88rem}}
 main{padding:28px 0 64px;min-height:70vh}
@@ -227,7 +230,7 @@ body{line-height:1.65}
   <a class="brand" href="#home" aria-label="FX Boot Camp home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="8" width="6" height="12" fill="var(--up)"/><rect x="5.5" y="3" width="1" height="21" fill="var(--ink)"/><rect x="16" y="5" width="6" height="10" fill="var(--down)"/><rect x="18.5" y="2" width="1" height="20" fill="var(--ink)"/></svg>FX <b>Boot</b> Camp</a>
   <nav class="main" id="nav" aria-label="Primary"></nav>
   <select class="themesel" id="themesel" aria-label="Theme"><option value="paper">Soft paper</option><option value="blue">Clean blue</option><option value="warm">Warm</option><option value="dark">Dark study</option><option value="classic">Field manual</option></select>
-  <span class="rankchip" id="rankchip" title="Your rank"></span>
+  <a class="rankchip" id="coinchip" href="#rewards" title="Your coins"></a> <span class="rankchip" id="rankchip" title="Your rank"></span>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap"><p><strong>Education only, not financial advice.</strong> Leveraged trading carries a high risk of loss, and in some jurisdictions you can lose more than you deposit. Most retail accounts lose money; brokers in many regions must publish that figure. Nothing here is a recommendation to buy or sell anything, and no course can promise profits. Practice on a demo account first. Price data in the Chart Lab is synthetic. Tax and regulatory notes are general and vary by country; consult a qualified professional.</p><p>Your progress, journal and strategies are saved only in this browser, if it allows storage.</p></div></footer>

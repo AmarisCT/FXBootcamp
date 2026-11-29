@@ -66,6 +66,9 @@ nav.main{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav.main a{font-family:var(--f-display);font-weight:var(--navw);text-transform:var(--tt);font-size:var(--nav);padding:6px 9px;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
 nav.main a:hover{color:var(--ink)}
 nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.cointoast{position:fixed;right:18px;bottom:22px;background:var(--ink);color:var(--paper);padding:10px 16px;font:700 1rem var(--f-mono);border-radius:var(--r);z-index:99;animation:ctp .4s ease-out}@keyframes ctp{from{transform:translateY(14px);opacity:0}}
+.coinhero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.coinbig{font:700 2.4rem var(--f-mono);color:var(--accent)}.coinhero .btn{margin-left:auto}
+a.rankchip{text-decoration:none;color:var(--ink)}
 .rankchip{font-family:var(--f-mono);font-size:.78rem;border:1.5px solid var(--ink);padding:3px 8px;white-space:nowrap;background:var(--panel)}
 @media (max-width:520px){header.top .wrap{gap:8px}.brand{font-size:1.2rem}.rankchip{font-size:.66rem;padding:2px 5px}nav.main a{padding:6px 7px;font-size:.88rem}}
 main{padding:28px 0 64px;min-height:70vh}
@@ -227,7 +230,7 @@ body{line-height:1.65}
   <a class="brand" href="#home" aria-label="FX Boot Camp home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="8" width="6" height="12" fill="var(--up)"/><rect x="5.5" y="3" width="1" height="21" fill="var(--ink)"/><rect x="16" y="5" width="6" height="10" fill="var(--down)"/><rect x="18.5" y="2" width="1" height="20" fill="var(--ink)"/></svg>FX <b>Boot</b> Camp</a>
   <nav class="main" id="nav" aria-label="Primary"></nav>
   <select class="themesel" id="themesel" aria-label="Theme"><option value="paper">Soft paper</option><option value="blue">Clean blue</option><option value="warm">Warm</option><option value="dark">Dark study</option><option value="classic">Field manual</option></select>
-  <span class="rankchip" id="rankchip" title="Your rank"></span>
+  <a class="rankchip" id="coinchip" href="#rewards" title="Your coins"></a> <span class="rankchip" id="rankchip" title="Your rank"></span>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap"><p><strong>Education only, not financial advice.</strong> Leveraged trading carries a high risk of loss, and in some jurisdictions you can lose more than you deposit. Most retail accounts lose money; brokers in many regions must publish that figure. Nothing here is a recommendation to buy or sell anything, and no course can promise profits. Practice on a demo account first. Price data in the Chart Lab is synthetic. Tax and regulatory notes are general and vary by country; consult a qualified professional.</p><p>Your progress, journal and strategies are saved only in this browser, if it allows storage.</p></div></footer>
@@ -4674,6 +4677,37 @@ function ptCard(){const n=(PT.a?PT.a.closed.length:store.get('ptacct',{closed:[]
   return `<div class="grid g2" style="margin:0 0 24px"><a class="card" href="#paper" style="text-decoration:none;color:inherit"><div class="eyebrow">New</div><h3 style="margin:.1em 0">Paper trading</h3><p style="margin:0">Practise execution on a simulated market with a TradingView-style chart, real stops and targets, and $10,000 of pretend money.</p></a>
   <a class="card" href="#journal" style="text-decoration:none;color:inherit"><div class="eyebrow">Automatic</div><h3 style="margin:.1em 0">Trading journal</h3><p style="margin:0">Every trade and practice chart is analysed for you: process grades, habits, and what to fix next.${n?` You have ${n} trade${n>1?'s':''} logged.`:''}</p></a></div>`}
 
+/* ---- Coins: earned by learning, redeemed for a discount on paid Advanced and Professional courses ----
+   Coins are derived from progress (never double-counted). Spent coins are stored separately.
+   NOTE: this is client-side only. A real checkout must verify codes on a server. */
+const COIN={lesson:5,exam:50,perfect:25,rate:100,per:5,cap:40}; /* 100 coins = 5% off, up to 40% */
+const PAID_LEVELS=['A','P'];
+const coinsEarned=()=>{let n=0;COURSES.forEach(c=>{c.lessons.forEach((_,i)=>{if(prog.l[lkey(c.id,i+1)])n+=COIN.lesson});const x=prog.x[c.id];if(x&&x.best/x.total>=.7){n+=COIN.exam;if(x.best===x.total)n+=COIN.perfect}});return n};
+const coinsSpent=()=>store.get('coinspent',0);
+const coinBalance=()=>Math.max(0,coinsEarned()-coinsSpent());
+const coinCodes=()=>store.get('coincodes',[]);
+function coinChip(){const e=$('#coinchip');if(e)e.textContent='● '+coinBalance()}
+let _coinPrev=null;
+function coinToast(){const now=coinsEarned();if(_coinPrev===null){_coinPrev=now;coinChip();return}const d=now-_coinPrev;_coinPrev=now;coinChip();if(d<=0)return;
+  const t=document.createElement('div');t.className='cointoast';t.textContent='+'+d+' coins';document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function coinSig(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase().padStart(6,'0')}
+function viewRewards(){
+  const bal=coinBalance(),pct=Math.min(COIN.cap,Math.floor(bal/COIN.rate)*COIN.per),next=COIN.rate-bal%COIN.rate,codes=coinCodes();
+  const paid=COURSES.filter(c=>PAID_LEVELS.includes(c.level));
+  APP().innerHTML=`<div class="crumbs">REWARDS</div><h1>Your coins</h1>
+  <div class="card coinhero"><div class="coinbig">● ${bal}</div><div><b>${pct?`You can unlock ${pct}% off`:'Keep learning to unlock a discount'}</b><div class="muted">${pct>=COIN.cap?'You have reached the maximum discount.':`${next} more coins for the next ${COIN.per}%.`}</div></div>
+  <button class="btn primary big" id="redeem" ${pct?'':'disabled'}>Get my ${pct}% code</button></div>
+  <div class="grid g3" style="margin-top:14px"><div class="card"><div class="eyebrow">Finish a lesson</div><p style="margin:0"><b>+${COIN.lesson}</b> coins</p></div><div class="card"><div class="eyebrow">Pass a course exam</div><p style="margin:0"><b>+${COIN.exam}</b> coins</p></div><div class="card"><div class="eyebrow">Score 100% on an exam</div><p style="margin:0"><b>+${COIN.perfect}</b> bonus coins</p></div></div>
+  <p class="muted small">${COIN.rate} coins = ${COIN.per}% off, up to ${COIN.cap}%. Free courses stay free. Coins are for the paid Advanced and Professional courses.</p>
+  <div id="newcode"></div>
+  ${codes.length?`<h2 style="margin-top:24px">Your codes</h2><div class="clist">${codes.map(c=>`<div class="crow"><b style="font-family:var(--f-mono)">${c.code}</b><span class="muted">${c.pct}% off · ${c.date}</span></div>`).join('')}</div>`:''}
+  <h2 style="margin-top:24px">Where you can use them</h2>
+  <p class="muted">Advanced and Professional courses are part of the paid plan. Paid plan checkout is not open yet, so your codes will be kept for when it opens.</p>
+  <div class="clist">${paid.map(c=>`<a class="crow" href="#course-${c.id}"><span>${esc(c.title)}</span><span class="muted">${c.level==='P'?'Professional':'Advanced'}</span></a>`).join('')||'<div class="muted">Paid courses will appear here.</div>'}</div>`;
+  $('#redeem').onclick=()=>{const b=coinBalance(),p=Math.min(COIN.cap,Math.floor(b/COIN.rate)*COIN.per);if(!p)return;const spend=p/COIN.per*COIN.rate,date=new Date().toISOString().slice(0,10),code='FXBC-'+p+'-'+coinSig(p+date+coinsSpent()+Math.random());
+    store.set('coinspent',coinsSpent()+spend);store.set('coincodes',codes.concat([{code,pct:p,date,spent:spend}]));coinChip();viewRewards();
+    $('#newcode').innerHTML=`<div class="call Rule"><b class="lab">Your code</b><span style="font-family:var(--f-mono);font-size:1.2rem">${code}</span> · ${p}% off. It cost ${spend} coins and is saved below.</div>`}}
+
 /* ================= app: progress, views, router ================= */
 let prog=store.get('prog',{l:{},c:{},x:{}});
 const saveProg=()=>store.set('prog',prog);
@@ -4701,7 +4735,7 @@ function wireCheck(box,q,key){
 /* ---- header / nav ---- */
 const NAV=[['home','Home'],['courses','Courses'],['practice','Practice'],['journal','Journal'],['discover','My Strategy']];
 function drawNav(active){const items=store.get('profile',null)?NAV.concat([['plan','My Plan']]):NAV;$('#nav').innerHTML=items.map(n=>`<a href="#${n[0]}"${n[0]===active?' aria-current="page"':''}>${n[1]}</a>`).join('');
-  const t=totals();$('#rankchip').textContent=`${rank()} · ${t.pct}%`}
+  const t=totals();$('#rankchip').textContent=`${rank()} · ${t.pct}%`;if(typeof coinToast==='function')coinToast()}
 
 /* ---- HOME ---- */
 function courseCard(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]).length,p=Math.round(done/c.lessons.length*100);
@@ -4915,7 +4949,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   switch(name){
     case 'courses':viewCourses();break;
@@ -4930,6 +4964,7 @@ function route(){
     case 'practice':viewPractice();break;
     case 'paper':viewPaper();break;
     case 'journal':viewJournal();break;
+    case 'rewards':viewRewards();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;

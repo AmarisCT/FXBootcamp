@@ -25,7 +25,7 @@ function wireCheck(box,q,key){
 /* ---- header / nav ---- */
 const NAV=[['home','Home'],['courses','Courses'],['practice','Practice'],['journal','Journal'],['discover','My Strategy']];
 function drawNav(active){const items=store.get('profile',null)?NAV.concat([['plan','My Plan']]):NAV;$('#nav').innerHTML=items.map(n=>`<a href="#${n[0]}"${n[0]===active?' aria-current="page"':''}>${n[1]}</a>`).join('');
-  const t=totals();$('#rankchip').textContent=`${rank()} · ${t.pct}%`}
+  const t=totals();$('#rankchip').textContent=`${rank()} · ${t.pct}%`;if(typeof coinToast==='function')coinToast()}
 
 /* ---- HOME ---- */
 function courseCard(c){const done=c.lessons.filter((_,i)=>prog.l[lkey(c.id,i+1)]).length,p=Math.round(done/c.lessons.length*100);
@@ -239,7 +239,7 @@ function route(){
   if(!location.hash&&!store.get('profile',null)&&!store.get('skipdisc',false)){location.hash='discover';return}
   timers.forEach(clearInterval);timers=[];redraws=[];
   const h=(location.hash||'#home').slice(1),p=h.split('-'),name=p[0];
-  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
+  const act={discover:'discover',plan:'plan',home:'home',courses:'courses',course:'courses',lesson:'courses',exam:'courses',journal:'journal',rewards:'rewards'}[name]||(['practice','strategies','strategy','lab','paper','tools','bench','glossary'].includes(name)?'practice':'home');
   drawNav(act);
   switch(name){
     case 'courses':viewCourses();break;
@@ -254,6 +254,7 @@ function route(){
     case 'practice':viewPractice();break;
     case 'paper':viewPaper();break;
     case 'journal':viewJournal();break;
+    case 'rewards':viewRewards();break;
     case 'tools':viewTools();break;
     case 'bench':viewBench();break;
     case 'glossary':viewGlossary();break;
