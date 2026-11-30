@@ -183,7 +183,7 @@ Spreads in major pairs widened, and exotic pairs became nearly untradable at tim
 `,qs:[{q:'The primary driver of the March 2020 dollar surge was:',o:['Trade surplus','A global scramble for dollar liquidity','Lower US rates','Oil'],a:1,e:'Dollar funding needs and risk aversion pushed the dollar higher.'},{q:'Which action eased the dollar squeeze?',o:['Banning short selling','Expanded Fed swap lines','Higher margin','Lower VIX'],a:1,e:'Swap lines allowed foreign central banks to supply dollars to their banks.'}]}
 ]});
 
-COURSES.push({id:13,level:'C',title:'Trading as a Business: Regulation, Tax, Scams and Careers',hours:4,
+COURSES.push({id:13,level:'C',title:'Trading as a Business: Regulation, Tax, Scams and Careers',hours:4,reviewed:'2026-11-30',volatile:true,
 blurb:'The non-chart half of trading: regulators and protections, tax treatment, realistic return and capital planning, how to spot scams and prop-firm traps, and the institutional career landscape.',
 outcomes:['Verify a broker\'s regulatory status and understand what protection it gives','Understand the broad shape of US forex tax treatment and what records to keep','Plan capital, expectations and drawdown budgets realistically','Recognize the common scams and sales patterns in retail trading','Map institutional FX roles and the skills they require'],
 lessons:[
@@ -191,12 +191,14 @@ lessons:[
 *General information, not legal advice. Rules change; verify with the regulator.*
 
 ## Who regulates what
+*As of November 2026. Regulators revise these rules, so confirm current limits on the regulator's own site.*
+
 | Region | Main bodies | Notable retail rules |
 |---|---|---|
 | United States | CFTC and NFA | Retail forex dealers must register as RFEDs, minimum capital, leverage caps (50:1 majors, 20:1 minors), many brokers apply FIFO and no-hedging rules |
 | United Kingdom | FCA | Leverage limits (30:1 majors), negative balance protection, standard risk warnings |
 | European Union | National regulators under ESMA rules (e.g. CySEC, BaFin) | Leverage limits, negative balance protection, bonus ban, standardized risk warnings |
-| Australia | ASIC | Leverage limits introduced in 2021, protections for retail clients |
+| Australia | ASIC | Leverage limits introduced in 2021, protections for retail clients. As of November 2026 ASIC has consulted on extending its CFD order beyond its current May 2027 expiry; this was a proposal, not a final decision |
 | Offshore jurisdictions | Varied, often weak | High leverage, limited recourse |
 
 ## What regulation does and does not do
@@ -297,6 +299,7 @@ Fill in the business plan table in a document, store it with your [[Workbench|#b
 ## Prop firms
 Proprietary trading "challenge" firms let traders pay a fee to attempt an evaluation (profit target, max drawdown) and then receive a share of profits on a funded account.
 - **The model**: many evaluation fees are paid and most participants fail; the firm's revenue often comes largely from fees. Check how the firm actually earns and whether "funded" accounts are real or simulated.
+- **Regulation is unsettled**: as of November 2026 no official rule written specifically for challenge-style programs was identified in the sources reviewed, and the UK FCA has listed at least one prop-style firm on its unauthorized-firm warning list. Check the regulator's warning list and the firm's legal entity.
 - **Read the rules**: daily loss limits, trailing drawdowns, consistency rules, restricted news trading, payout conditions.
 - **Do the math**: if the pass probability is p and the fee is F, the expected cost of getting funded is roughly F ÷ p, before considering payout thresholds.
 - Treat it as a **paid test**, not an investment, and never let it replace sound risk practice.
