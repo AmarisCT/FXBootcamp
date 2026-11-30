@@ -2,6 +2,13 @@
 
 Newest first. Each weekly release and maintenance session adds an entry: date, what changed, sources used (URLs), and anything left out because it could not be verified.
 
+## 2026-11-30
+
+- Released course 17, Building a Trading Plan (level C, 5 lessons): purpose and plan parts, goals/market/schedule, checkable entry/stop/exit/no-trade rules, risk limits and stop-trading rule, routine/checklist/journal, testing and review. Reuses the sessions figure and the expectancy, position size and Monte Carlo tools. Links to Paper trading and the Journal. Build printed "syntax ok"; audit reported no bad routes except the expected #plan.
+- Sources: CFTC customer advisory "Eight Things You Should Know Before Trading Forex" https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html (about two-thirds of retail customers at registered dealers lost money after costs in the period the CFTC measured; leverage can cause losses beyond a deposit); SEC Investor.gov bulletin on forex for individual investors https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/foreign (dated 2011; used only for the point that commission-free is not cost-free).
+- Left out: exact percentages and the measurement quarters from the CFTC page (page shows no publication date, so the lesson says "roughly two-thirds" in the period measured). The one percent per trade figure is described as a common teaching convention, not a regulatory rule, because no official source was opened for it.
+- For owner review: the course is not marked volatile; consider whether you want the CFTC statistic refreshed in maintenance.
+
 ## 2026-11-30 (weekly maintenance)
 
 Checked: course 13 (regulation, tax, scams; now flagged volatile with a reviewed date), course 15 (event and central bank playbook), course 11-12 time-sensitive passages by search. No course shipped in the last 8 weeks.
