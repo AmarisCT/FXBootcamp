@@ -1,4 +1,4 @@
-COURSES.push({id:1,level:'F',title:'Forex Foundations',hours:4,
+COURSES.push({id:1,level:'F',title:'Forex Foundations',hours:4,reviewed:'2026-12-04',volatile:true,
 blurb:'How the currency market is actually built: participants, pairs, pips, lots, costs, leverage, margin, sessions and brokers. Everything else rests on this.',
 outcomes:['Explain who trades FX, why, and where retail traders sit in the structure','Quote any pair, compute pip values, cross rates and trade costs','Calculate margin, effective leverage and the point where a margin call arrives','Time your trading around sessions, rollover and liquidity','Vet a broker before depositing a cent'],
 lessons:[
@@ -6,14 +6,14 @@ lessons:[
 ## A market with no address
 Foreign exchange is an over-the-counter (OTC) market. There is no single exchange and no single price. Trades are agreed bilaterally between counterparties, mostly electronically, through a network of banks, non-bank market makers and matching platforms. It trades continuously from Monday morning in Asia-Pacific to Friday afternoon in New York.
 
-The Bank for International Settlements (BIS) runs the Triennial Survey, the standard source for turnover. It has reported daily volume above **$7 trillion**, with the US dollar on one side of close to nine in ten trades. In the 2022 survey the currency shares (out of 200%, because every trade has two sides) were roughly USD 88%, EUR 31%, JPY 17% and GBP 13%.
+The Bank for International Settlements (BIS) runs the Triennial Survey, the standard source for turnover. As of December 2026 the latest survey covers April 2025: about **$9.6 trillion** a day, up from $7.5 trillion in 2022, with the US dollar on one side of close to nine in ten trades. The currency shares (out of 200%, because every trade has two sides) were roughly USD 89%, EUR 29%, JPY 17% and GBP 10%.
 
 ## What actually trades
 | Instrument | Share of turnover (approx.) | Who uses it |
 |---|---|---|
-| FX swaps | about half | Banks funding in other currencies, hedgers rolling positions |
-| Spot | about 30% | Corporates, asset managers, speculators, retail |
-| Outright forwards | about 15% | Hedgers, importers/exporters |
+| FX swaps | about 42% | Banks funding in other currencies, hedgers rolling positions |
+| Spot | about 31% | Corporates, asset managers, speculators, retail |
+| Outright forwards | about 19% | Hedgers, importers/exporters |
 | Options and others | the rest | Corporates, hedge funds, banks |
 
 Most volume is **not** directional speculation. It is funding and hedging. That matters because the largest flows are price-insensitive: a pension fund hedging its foreign bonds does not care about your support level.
@@ -30,7 +30,7 @@ Most volume is **not** directional speculation. It is funding and hedging. That 
 > Key idea: You are a price-taker. You do not move the market, so your edge cannot come from size. It has to come from selectivity, patience and risk control.
 
 > Warning: Because there is no central tape, volume data for spot FX is incomplete. Broker "tick volume" counts price changes, not traded size. Treat it as a rough activity gauge only.
-`,qs:[{q:'Which statement best describes where most FX turnover comes from?',o:['Retail speculators trading spot','Funding and hedging activity, with FX swaps about half of turnover','Central bank intervention','Exchange-traded futures'],a:1,e:'BIS surveys show FX swaps are roughly half of turnover, reflecting funding and hedging needs rather than directional bets.'},{q:'Why can a retail trader not rely on position size for an edge?',o:['Brokers forbid large positions','Retail is a price-taker in a market of trillions per day','Spot FX has no leverage','Only banks can trade majors'],a:1,e:'Retail flow is a small fraction of turnover. Edge must come from selection, timing and risk management.'}]},
+`,qs:[{q:'Which statement best describes where most FX turnover comes from?',o:['Retail speculators trading spot','Funding and hedging activity, with FX swaps the largest share of turnover','Central bank intervention','Exchange-traded futures'],a:1,e:'The April 2025 BIS survey shows FX swaps as the largest instrument, about 42% of turnover, reflecting funding and hedging needs rather than directional bets.'},{q:'Why can a retail trader not rely on position size for an edge?',o:['Brokers forbid large positions','Retail is a price-taker in a market of trillions per day','Spot FX has no leverage','Only banks can trade majors'],a:1,e:'Retail flow is a small fraction of turnover. Edge must come from selection, timing and risk management.'}]},
 
 {t:'Pairs, quotes, pips and lots',m:15,body:`
 ## Reading a quote
@@ -116,6 +116,8 @@ A broker's maximum leverage is irrelevant to your risk. Your **position size and
 When floating losses shrink equity, your margin level falls. Brokers typically issue a **margin call** warning at around 100% margin level and **force-close** positions at a stop-out level that varies by broker (commonly 20 to 50%). Forced closes occur at whatever the market offers.
 
 ## Regulation caps leverage
+*As of December 2026. Confirm current limits on the regulator's own site.*
+
 | Region | Typical retail cap on majors |
 |---|---|
 | United States (CFTC/NFA) | 50:1 majors, 20:1 others |
@@ -137,7 +139,7 @@ Activity follows the sun: Sydney, Tokyo, London, New York. Liquidity peaks when 
 - **Asian session range**: often a compression that London breaks out of (or fails to).
 - **London open (about 3:00 am New York)**: the first big liquidity wave in European pairs.
 - **US data at 8:30 am New York**: non-farm payrolls (first Friday of the month), CPI, retail sales.
-- **WM/Refinitiv fix, 4:00 pm London**: a one-minute benchmark window around which large month-end and rebalancing orders concentrate.
+- **WMR fix, 4:00 pm London**: a five-minute benchmark window (3:57:30 to 4:02:30) around which large month-end and rebalancing orders concentrate.
 - **5:00 pm New York**: daily roll and day-count boundary. Thin liquidity, wide spreads.
 - **Sunday open and Friday close**: gap risk and thin books.
 

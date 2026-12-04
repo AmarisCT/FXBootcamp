@@ -2,6 +2,31 @@
 
 Newest first. Each weekly release and maintenance session adds an entry: date, what changed, sources used (URLs), and anything left out because it could not be verified.
 
+## 2026-12-04 (weekly maintenance)
+
+Scope: volatile course 13, course 17, and the time-sensitive passages (found by text search) in the other courses, all of which went live within the last 8 weeks. Plus a news search on regulators, platforms, central banks and prop firms.
+
+Changed:
+- Course 1 (now flagged volatile, reviewed 2026-12-04): turnover figures moved from the 2022 BIS survey to April 2025 (about $9.6 trillion a day; USD 89%, EUR 29%, JPY 17%, GBP 10%; FX swaps about 42%, spot 31%, forwards 19%). Updated the matching quiz answer. Added "as of December 2026" to the leverage table. Source: https://www.bis.org/statistics/rpfx25_fx.htm (published 30 Sep 2025).
+- Courses 1 and 6 area and glossary (src/c-a.js, c-c.js, c-d.js): the 4pm London WMR fix window is five minutes (3:57:30 to 4:02:30), not one minute; widened 15 Feb 2015. Name now "WMR". Sources: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/wmr-fx-benchmarks-June-2025.pdf and https://www.fca.org.uk/publication/occasional-papers/occasional-paper-46.pdf
+- Course 13 (reviewed 2026-12-04): added a New Zealand row (30:1 major, 20:1 minor pairs, effective 18 Nov 2027): https://www.fma.govt.nz/assets/Compliance/Leverage-condition-for-derivatives-issuers.pdf . Added ESMA's 24 Feb 2026 reminder that perpetual-style products can fall under CFD measures: https://www.esma.europa.eu/press-news/esma-news/esma-reminds-firms-their-obligations-under-cfd-product-intervention-measures . "As of" wording updated.
+
+Checked, no changes:
+- US retail forex deposit minimums of 2% major and 5% other currencies, from the 2010 final rules (consistent with 50:1 and 20:1): https://www.cftc.gov/sites/default/files/idc/groups/public/@newsroom/documents/file/forexfinalrule_qa.pdf
+- UK FCA CFD limits (30:1 to 2:1), 50% margin close-out, negative balance protection (page does not itself name the 30:1 majors tier): https://www.fca.org.uk/publications/policy-statements/ps19-18-restricting-contract-difference-products
+- Section 1256 60/40 and year-end mark-to-market: https://www.irs.gov/pub/irs-pdf/f6781.pdf
+- Bank of Japan raised to about 1.25% in September 2026; no lesson states a current BoJ rate: https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf
+- Course 17: no changes (CFTC statistic checked 2026-11-30, not re-opened).
+- Build printed "syntax ok"; audit: only the expected #plan.
+
+Could not verify (left out or unchanged):
+- A blog claim of a new NFA notice on prop-firm marketing (I-26-12), and claimed SEC and CFTC prop-firm actions: no official source found.
+- ASIC extension: official page could not be fetched this run; search results showed no final decision, so the 2026-11-30 wording is kept (proposal).
+- ASIC and EU 30:1 figures, Section 988 election detail and UK spread-betting tax treatment were not re-confirmed on official pages.
+- Historical case-study figures and other non-volatile content were not re-checked.
+
+Needs professional review: tax lesson (course 13) and the legal drafts.
+
 ## 2026-11-30
 
 - Released course 17, Building a Trading Plan (level C, 5 lessons): purpose and plan parts, goals/market/schedule, checkable entry/stop/exit/no-trade rules, risk limits and stop-trading rule, routine/checklist/journal, testing and review. Reuses the sessions figure and the expectancy, position size and Monte Carlo tools. Links to Paper trading and the Journal. Build printed "syntax ok"; audit reported no bad routes except the expected #plan.

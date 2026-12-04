@@ -262,7 +262,7 @@ Spreads widen with **volatility**, **uncertainty** (news), and **thin liquidity*
 | 5:00 pm | Daily rollover / day-count boundary | Spreads spike, thin books |
 | 8:30 am | US data | Violent short-term moves |
 | 10:00 am | NY option cut (large expiries) | Pin/pull to big strikes, volatility |
-| 11:00 am (4:00 pm London) | **WM/Refinitiv benchmark fix** (window around 3:59:30 to 4:00:30 London) | Large client orders concentrate; month-end rebalancing can move prices |
+| 11:00 am (4:00 pm London) | **WMR benchmark fix** (window 3:57:30 to 4:02:30 London) | Large client orders concentrate; month-end rebalancing can move prices |
 | Month-end | Portfolio rebalancing | Directional flows against recent equity moves |
 | 9:15 am Beijing time | PBoC daily fixing | Sets CNH/CNY reference |
 
