@@ -183,7 +183,7 @@ Spreads in major pairs widened, and exotic pairs became nearly untradable at tim
 `,qs:[{q:'The primary driver of the March 2020 dollar surge was:',o:['Trade surplus','A global scramble for dollar liquidity','Lower US rates','Oil'],a:1,e:'Dollar funding needs and risk aversion pushed the dollar higher.'},{q:'Which action eased the dollar squeeze?',o:['Banning short selling','Expanded Fed swap lines','Higher margin','Lower VIX'],a:1,e:'Swap lines allowed foreign central banks to supply dollars to their banks.'}]}
 ]});
 
-COURSES.push({id:13,level:'C',title:'Trading as a Business: Regulation, Tax, Scams and Careers',hours:4,reviewed:'2026-12-04',volatile:true,
+COURSES.push({id:13,level:'C',title:'Trading as a Business: Regulation, Tax, Scams and Careers',hours:4,reviewed:'2026-12-11',volatile:true,
 blurb:'The non-chart half of trading: regulators and protections, tax treatment, realistic return and capital planning, how to spot scams and prop-firm traps, and the institutional career landscape.',
 outcomes:['Verify a broker\'s regulatory status and understand what protection it gives','Understand the broad shape of US forex tax treatment and what records to keep','Plan capital, expectations and drawdown budgets realistically','Recognize the common scams and sales patterns in retail trading','Map institutional FX roles and the skills they require'],
 lessons:[
@@ -198,7 +198,7 @@ lessons:[
 | United States | CFTC and NFA | Retail forex dealers must register as RFEDs, minimum capital, leverage caps (50:1 majors, 20:1 minors), many brokers apply FIFO and no-hedging rules |
 | United Kingdom | FCA | Leverage limits (30:1 majors), negative balance protection, standard risk warnings |
 | European Union | National regulators under ESMA rules (e.g. CySEC, BaFin) | Leverage limits, negative balance protection, bonus ban, standardized risk warnings. In February 2026 ESMA reminded firms that newer products such as perpetual futures can fall under these CFD rules |
-| Australia | ASIC | Leverage limits introduced in 2021, protections for retail clients. In late 2026 ASIC consulted on extending its CFD order beyond its current May 2027 expiry; this was a proposal, not a final decision |
+| Australia | ASIC | Leverage limits introduced in 2021, protections for retail clients. In late 2026 ASIC consulted (closed 16 November 2026) on extending its CFD order beyond its current May 2027 expiry; as of December 2026 this was a proposal, not a final decision |
 | New Zealand | FMA | New leverage caps for retail derivatives (30:1 major pairs, 20:1 minor pairs) are due to take effect on 18 November 2027 |
 | Offshore jurisdictions | Varied, often weak | High leverage, limited recourse |
 

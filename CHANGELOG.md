@@ -2,6 +2,27 @@
 
 Newest first. Each weekly release and maintenance session adds an entry: date, what changed, sources used (URLs), and anything left out because it could not be verified.
 
+## 2026-12-11 (weekly maintenance)
+
+Scope: volatile courses 1, 13 and 18 (18 shipped within 8 weeks; 17 checked 2026-11-30 and not time-sensitive), plus a news scan on regulators, platforms, central banks and prop firms.
+
+Changed:
+- Courses 13 and 18 (reviewed 2026-12-11): ASIC wording now says the consultation closed on 16 November 2026 and that, as of December 2026, no final decision on extending the CFD order (expires 23 May 2027) was published. Sources: https://asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-239mr-asic-moves-to-extend-and-strengthen-cfd-consumer-protections and https://asic.gov.au/regulatory-resources/find-a-document/consultations/cs-64-protecting-retail-investors-proposed-extension-and-amendments-to-the-cfd-product-intervention-order
+
+Checked, no changes:
+- Fed raised the target range by a quarter point to 4 to 4-1/4 percent on 9 Dec 2026 (12-0): https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm . No lesson states a current Fed rate, so no edit.
+- FCA release of 25 Sep 2026 on CFD firms closing (enforcement, no rule change): https://www.fca.org.uk/news/press-releases/twenty-four-cfd-firms-closing-crackdown-misuse-uk-authorisation
+- CFTC release 9333-26 (3 Dec 2026), proposed rulemaking on retail protections at clearing organizations; proposal only, does not mention forex leverage: https://www.cftc.gov/PressRoom/PressReleases/9333-26
+- Course 1 (reviewed 2026-12-04, BIS 2025 data is still the latest survey) left as is.
+- Build printed "syntax ok"; audit: only the expected #plan.
+
+Could not verify:
+- ASIC's proposed extension would run to 1 April 2031 per the consultation page; the draft instrument PDF (leverage details) was not read, so no change to course text.
+- Trade-press items on prop-firm regulation and MetaTrader 5 news were search leads only; no official source opened, nothing added.
+- US/UK/EU leverage figures and tax points were not re-opened this run.
+
+Needs professional review: tax lesson (course 13), protection-by-region lesson (course 18) and the planned legal drafts.
+
 ## 2026-12-07
 
 - Released course 18, Demo to Live: Brokers, Platforms and Orders (level C, 6 lessons, volatile, reviewed 2026-12-07): demo vs live, checking a firm on a register, client money and compensation by region, comparing cost and platforms, order types, first live month. Adds a pending-order figure and a two-account cost calculator (both in src/c-n18.js). Reuses the position size tool. Links to Paper trading and the Journal. No broker is named or ranked. Build printed "syntax ok"; audit reported no bad routes except the expected #plan. A separate fact-check pass found no outright errors; its wording fixes were applied.

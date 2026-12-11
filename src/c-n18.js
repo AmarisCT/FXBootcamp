@@ -16,7 +16,7 @@ TOOLS.costcompare=function(el){const K=kit(el);
       const cost=lots*(s*pv+c+w*nights),ok=Number.isFinite(cost)&&lots>0&&pv>0;
       K.set('t'+x,ok?'$'+fmt(cost):'—');K.set('m'+x,ok&&n>=0?'$'+fmt(cost*n):'—');K.set('r'+x,ok&&stop>0?fmt(cost/(lots*stop*pv),3)+' R':'—')})})};
 
-COURSES.push({id:18,level:'C',title:'Demo to Live: Brokers, Platforms and Orders',hours:4,reviewed:'2026-12-07',volatile:true,
+COURSES.push({id:18,level:'C',title:'Demo to Live: Brokers, Platforms and Orders',hours:4,reviewed:'2026-12-11',volatile:true,
 blurb:'Move from practice to a real account carefully. Check who you are dealing with, learn what protects your money and what does not, place orders correctly, and start small.',
 outcomes:['Explain what changes between a demo account and a live one','Verify a firm on its regulator register and spot common warning signs','Tell apart segregated money, compensation schemes and negative balance protection in your region','Compare accounts on total cost and terms without relying on rankings','Place market, limit and stop orders and run a careful first live month'],
 lessons:[
@@ -117,7 +117,7 @@ The required risk disclosure says that your deposits with a retail forex dealer 
 **CFD** stands for contract for difference, the product much retail forex uses here. Retail clients get leverage caps (30:1 on major currency pairs), automatic closing of positions when account funds fall to 50% of the required margin, and negative balance protection. In the EU these limits began as temporary ESMA measures in 2018 and are now applied by national regulators. Compensation applies when a firm fails and cannot return what it owes. Whether a particular claim qualifies depends on the scheme's rules, so check them.
 
 ### Australia
-ASIC's order for CFDs sold to retail clients is due to expire on 23 May 2027. As of December 2026 ASIC has proposed extending it, which needs ministerial approval. ASIC's Moneysmart site warns that you may still lose money if the provider fails. Do not assume any fund will make up the difference.
+ASIC's order for CFDs sold to retail clients is due to expire on 23 May 2027. As of December 2026 ASIC has proposed extending it (its consultation closed on 16 November 2026), and the extension needs ministerial approval; no final decision had been published when this was last checked. ASIC's Moneysmart site warns that you may still lose money if the provider fails. Do not assume any fund will make up the difference.
 
 ### Canada
 CIPF, the Canadian Investor Protection Fund, covers property missing when a CIRO member firm is insolvent, not losses in value. Eligible accounts are those used for securities or commodity and futures business. Do not assume a forex or CFD account qualifies. Ask the firm and CIPF in writing.
